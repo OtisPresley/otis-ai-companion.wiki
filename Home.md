@@ -1,6 +1,13 @@
 # 🤖 Otis AI Companion Documentation
 
-<!-- IMAGE PLACEHOLDER: [Hero screenshot of the Otis AI Companion card on a Home Assistant dashboard showing status badges, interactive floor plan, and active chat interface] -->
+<div align="center">
+  <img width="300" alt="image" src="https://github.com/user-attachments/assets/00fb154f-bd84-42c3-afb2-cd754dde8e35" />
+  
+  <img width="300" alt="image" src="https://github.com/user-attachments/assets/6471e905-5c87-4edc-ab68-188123532666" />
+  
+  <img width="300" alt="image" src="https://github.com/user-attachments/assets/2a5f83a8-f360-47bd-8909-8f840263c8e4" />
+
+</div>
 
 Welcome to the comprehensive user guide and reference manual for **Otis AI Companion**—an autonomous smart home co-pilot, spatial intelligence engine, and self-healing system administrator for **Home Assistant**.
 
