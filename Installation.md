@@ -97,9 +97,8 @@ Once Home Assistant has restarted:
 
 To verify that all components are functioning normally:
 
-1. **Check the Sidebar**: Look for the **Otis AI** icon in your Home Assistant sidebar. Opening it will reveal the companion interface in full-width Panel Mode.
+1. **Check the Sidebar**: Look for the **Otis AI** icon in your Home Assistant sidebar. Opening it will reveal the companion interface in full-width Panel Mode. <img width="60" alt="image" src="https://github.com/user-attachments/assets/4b8f2891-7748-4f59-a6d6-5ee365d83fbb" />
 
-<!-- IMAGE PLACEHOLDER: [Home Assistant sidebar showing the newly mounted Otis AI icon leading to the /otis-ai full-width dashboard] -->
 
 2. **Inspect Integration Diagnostics**:
    Go to **Developer Tools → Services** and run:
