@@ -55,7 +55,16 @@ views:
 
 ## 🧭 Interactive Tabs & Navigation
 
-The card header provides tabbed access to all key companion capabilities:
+### 🚀 Studio Subviews Launchpad
+Located directly above the main tab bar, the card features interactive launchpad chips for instantaneous navigation into specialized domain subviews (`subview: true`):
+* 🎵 **Media Studio** (`/otis-ai/media`): Multi-zone matrix amplifier routing, upstream audio streamer bridges, and cinema displays.
+* 🛡️ **Security Center** (`/otis-ai/security`): Alarm panel controls, smart locks, garage doors, live cameras, and presence sensors.
+* 🌡️ **Climate & Pool** (`/otis-ai/climate`): HVAC thermostats, ceiling fans, pool equipment telemetry, and sleep comfort.
+* 🗺️ **Floor Plan** (`/otis-ai/floorplan`): Full-page architectural vector SVG floor plan view.
+
+> [!TIP]
+> **Native Zero-Reload Back Navigation**  
+> Because these domain subpages utilize Home Assistant's native `subview: true`, they remain hidden from the top dashboard tabs while displaying an automatic `←` back arrow in the header to return to the AI Command Center instantly.
 
 ### 1. 🏠 Status & Maturity Tab
 * **Smart Home Maturity Progress Bar**: Real-time score (0–100) with drill-down metrics across Spatial, Hygiene, Automations, Security, and Media.

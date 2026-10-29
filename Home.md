@@ -32,6 +32,7 @@ Otis AI Companion replaces fragile Jinja2 templates, hardcoded entity mappings, 
 * 📊 **Smart Home Maturity Scoring & 1-Click Repair**: Continuously audits your setup across 5 key dimensions (**Spatial**, **Hygiene**, **Automations**, **Security**, **Media**), identifying orphaned entities, broken entity typos, and unassigned devices.
 * 📋 **Scoped Automation Repair**: Uses multiline regular expressions to safely fix broken YAML strings, line breaks, and mismatched `input_select` options while protecting vital triggers, conditions, and actions.
 * 🎛️ **Admin-Only Co-Pilot Dashboard & Panel Mode**: Automatically creates the `/otis-ai` dashboard in full-width Panel Mode (`ha_native` theme default), synchronizing with Home Assistant's live `DashboardsCollection` so generated views can be edited or deleted cleanly.
+* 🧭 **Hub-and-Spoke Subview Architecture**: Generates specialized domain subviews (`subview: true`) for **Media Studio** (`/otis-ai/media`), **Security Center** (`/otis-ai/security`), **Climate & Pool** (`/otis-ai/climate`), and **Floor Plan Studio** (`/otis-ai/floorplan`) with native header back navigation (`←`) and card launchpad chips.
 * 💬 **Assist AI Co-Pilot with Real-Time Audio Streaming**: Interactive multi-turn chat co-pilot (`otis_ai.chat`) with direct Web Speech microphone input, 5-bar animated audio waveform visualizer, and instant Markdown live preview.
 
 ---
