@@ -15,6 +15,10 @@ This page is the definitive technical reference for all services registered by *
 | `otis_ai.get_spatial_map` | Retrieve the spatial adjacency topology graph of all rooms and connections. | Returns graph nodes, edges, and transition types. |
 | `otis_ai.update_spatial_map` | Connect or disconnect two physical rooms in the spatial topology. | None. |
 | `otis_ai.generate_floorplan` | Synthesize an interactive vector SVG floor plan from spatial graph and walkthrough video. | Returns path to generated SVG and card YAML. |
+| `otis_ai.generate_theme` | Synthesize and write custom theme definitions into `/config/themes/otis_<theme_name>.yaml` from prompts or presets. | Returns theme key, colors preview, file path, and CSS definition. |
+| `otis_ai.apply_theme` | Live activate a Home Assistant theme without restarting. | Returns success status. |
+| `otis_ai.list_themes` | List all discovered Otis custom themes with color swatches and style properties. | Returns array of theme profiles. |
+| `otis_ai.delete_theme` | Remove a custom theme file from `/config/themes/` and reload frontend themes. | Returns success status. |
 
 ---
 
@@ -125,4 +129,71 @@ action: otis_ai.generate_floorplan
 data:
   theme: "blueprint"
   output_path: "www/otis_floorplan.svg"
+```
+
+---
+
+## 8. Service: `otis_ai.generate_theme`
+
+Generates custom Home Assistant theme definitions directly into `/config/themes/otis_<theme_name>.yaml` from collaborative natural language prompts or master presets, immediately triggering `frontend.reload_themes`.
+
+### Parameters:
+* `prompt` *(string, required)*: Natural language styling instruction (e.g. `'Glowing neon cyan and magenta dark mode with 16px rounded cards'`).
+* `name` *(string, optional)*: Display name for the theme.
+* `base_palette` *(string, optional)*: Master preset baseline (`cyberpunk`, `midnight_slate`, `oled_black`, `sunset_amber`, `emerald_luxury`, `nordic_frost`, `high_contrast`).
+* `dark_mode` *(boolean, default: true)*: Whether the theme is dark or light mode.
+* `border_radius` *(string, optional)*: Border radius override (e.g. `'16px'`, `'8px'`, `'0px'`).
+* `glow_effect` *(boolean, optional)*: Injects neon/luminous box-shadow borders.
+* `apply_immediately` *(boolean, default: false)*: Immediately activate across Home Assistant frontend.
+
+### YAML Example:
+```yaml
+action: otis_ai.generate_theme
+data:
+  prompt: "Glowing neon cyan with midnight glass cards and 14px rounded corners"
+  name: "Cyber Neon Glass"
+  base_palette: "cyberpunk"
+  apply_immediately: true
+```
+
+---
+
+## 9. Service: `otis_ai.apply_theme`
+
+Instantly switches the active Home Assistant frontend theme live without a restart.
+
+### Parameters:
+* `name` *(string, required)*: Theme identifier (e.g. `'otis_cyberpunk'`, `'otis_midnight_slate'`).
+* `mode` *(select: `dark`, `light`, `auto`, optional)*: Theme display mode.
+
+### YAML Example:
+```yaml
+action: otis_ai.apply_theme
+data:
+  name: "otis_midnight_slate"
+```
+
+---
+
+## 10. Service: `otis_ai.list_themes`
+
+Returns all custom Otis themes found in `/config/themes/` along with color swatches and style properties.
+
+### YAML Example:
+```yaml
+action: otis_ai.list_themes
+response_variable: otis_themes
+```
+
+---
+
+## 11. Service: `otis_ai.delete_theme`
+
+Deletes an Otis theme YAML file from `/config/themes/` and reloads the frontend theme registry.
+
+### YAML Example:
+```yaml
+action: otis_ai.delete_theme
+data:
+  name: "otis_old_theme"
 ```

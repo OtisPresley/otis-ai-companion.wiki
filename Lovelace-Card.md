@@ -56,12 +56,15 @@ views:
 ## 🧭 Interactive Tabs & Navigation
 
 ### 🚀 Studio & Room Subviews Launchpad
-Located directly above the main tab bar, the card features interactive launchpad chips for instantaneous navigation into specialized domain subviews and dynamic room subviews (`subview: true`):
-* 🎵 **Media Studio** (`/otis-ai/media`): Multi-zone matrix amplifier routing, upstream audio streamer bridges, and cinema displays.
-* 🛡️ **Security Center** (`/otis-ai/security`): Alarm panel controls, smart locks, garage doors, live cameras, and presence sensors.
-* 🌡️ **Climate & Pool** (`/otis-ai/climate`): HVAC thermostats, ceiling fans, pool equipment telemetry, and sleep comfort.
-* 🗺️ **Floor Plan** (`/otis-ai/floorplan`): Full-page architectural vector SVG floor plan view.
-* 📍 **Dynamic Room Subviews** (`/otis-ai/area_<slug>`): Generated dynamically for each registered area with active entities, categorized into Lighting & Power, Media & Audio, Climate & Comfort, and Access & Sensors.
+Located directly above the main tab bar, the card organizes navigation into two dedicated visual rows:
+* **Row 1 — Studios**:
+  * 🎵 **Media Studio** (`/otis-ai/media`): Multi-zone matrix amplifier routing, upstream audio streamer bridges, and cinema displays.
+  * 🛡️ **Security Center** (`/otis-ai/security`): Alarm panel controls, smart locks, garage doors, live cameras, and presence sensors.
+  * 🌡️ **Climate & Pool** (`/otis-ai/climate`): HVAC thermostats, ceiling fans, pool equipment telemetry, and sleep comfort.
+  * 🗺️ **Floor Plan** (`/otis-ai/floorplan`): Full-page architectural vector SVG floor plan view.
+  * 🎨 **Themes**: Opens the Dynamic AI Theme Studio modal for collaborative styling and 1-click theme switching.
+* **Row 2 — Dynamic Rooms**:
+  * 📍 **Dynamic Room Subviews** (`/otis-ai/area_<slug>`): Arranged on a dedicated row beneath Studios, generated dynamically for each registered area with active entities, categorized into Lighting & Power, Media & Audio, Climate & Comfort, and Access & Sensors.
 
 > [!TIP]
 > **Native Zero-Reload Back Navigation**  
