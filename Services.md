@@ -269,3 +269,33 @@ Retrieves currently active Sentinel anomalies, severity classifications, and rem
 action: otis_ai.get_sentinel_telemetry
 response_variable: sentinel_telemetry
 ```
+
+---
+
+## 15. Service: `otis_ai.ignore_sentinel_alert`
+
+Mutes a specific Sentinel alert or an entire alert category (e.g., `battery`, `offline_node`) so that it no longer appears in the Proactive Feed. Persisted across Home Assistant restarts in `.storage/otis_ai_sentinel_prefs`.
+
+### Parameters:
+* `anomaly_id` *(string, optional)*: Specific anomaly ID to mute.
+* `category` *(string, optional)*: Alert category to mute (`battery`, `offline_node`).
+* `all_in_category` *(boolean, optional)*: When true, mutes all current and future alerts in that category.
+
+### YAML Example:
+```yaml
+action: otis_ai.ignore_sentinel_alert
+data:
+  category: "battery"
+  all_in_category: true
+```
+
+---
+
+## 16. Service: `otis_ai.create_command_center`
+
+Creates or updates the non-admin **User Command Center Dashboard** (`/command-center`). Designed for family members and standard User role accounts, it connects Studios (Floor Plan, Media, Security, Climate) and Room views with `require_admin: false` and zero exposure to AI assistant or blueprint editor controls.
+
+### YAML Example:
+```yaml
+action: otis_ai.create_command_center
+```
