@@ -59,6 +59,21 @@ Before performing updates, modifying YAML files, or running heavy maintenance jo
   - Native Home Assistant backup configuration in `.storage/backup`.
   - Cloud and remote backup integrations: `pcloud_backup`, `google_drive_backup`, `samba_backup`, `auto_backup`, `onedrive`.
 
+---
+
+## 🛡️ Otis Sentinel: Continuous Watchdog & 1-Click Self-Healing
+
+Starting in **v1.5.9**, **Otis Sentinel** (`sentinel_manager.py`) provides continuous telemetry anomaly monitoring and proactive self-healing across 5 critical domains:
+
+1. **Climate Short-Cycling & Extreme Runaway Deltas**: Detects rapid compressor cycling (< 4m) or extreme divergence (> 25°) between ambient sensor readings and thermostat targets to avoid HVAC compressor damage.
+2. **Battery Depletion Watchdog**: Monitors battery percentages, alerting at **Critical** (<= 10%) and **Low** (<= 20%) before key sensors or door locks drop offline unexpectedly.
+3. **Security Perimeter Watchdog**: Detects smart locks left unlocked or garage doors left open for > 60 minutes, generating instant 1-click **Secure Perimeter** cards.
+4. **Failed Integration Detection**: Automatically audits `config_entries` for `SETUP_ERROR` or `SETUP_RETRY` states and provides 1-click live reloads without Home Assistant restarts.
+5. **Offline Infrastructure Nodes**: Identifies unavailable switches, access points, and media players.
+
+### ⚡ 1-Click Self-Healing Remediation
+All detected anomalies surface with high priority at the top of the **Proactive Feed** in the Companion Card. Tapping **Apply with 1-Click** executes the corresponding self-healing remediation (e.g. `lock.lock`, `cover.close_cover`, `config_entries.async_reload`, or setting safe climate targets).
+
 ### 4. Supervisor Safe Rollback & Bootloop Watchdog
 * When updates are applied, Otis AI monitors Home Assistant startup logs for 5 minutes.
 * If a fatal bootloop or critical component crash is detected, the integration can trigger an emergency rollback to the latest pre-flight backup snapshot.

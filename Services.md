@@ -19,6 +19,9 @@ This page is the definitive technical reference for all services registered by *
 | `otis_ai.apply_theme` | Live activate a Home Assistant theme without restarting. | Returns success status. |
 | `otis_ai.list_themes` | List all discovered Otis custom themes with color swatches and style properties. | Returns array of theme profiles. |
 | `otis_ai.delete_theme` | Remove a custom theme file from `/config/themes/` and reload frontend themes. | Returns success status. |
+| `otis_ai.run_sentinel_watchdog` | Run comprehensive Otis Sentinel telemetry audit across climate, battery, security, and integration nodes. | Returns active anomalies list and count. |
+| `otis_ai.remediate_anomaly` | Execute 1-click self-healing remediation for a detected Sentinel anomaly. | Returns execution status and remaining anomalies. |
+| `otis_ai.get_sentinel_telemetry` | Retrieve live Sentinel anomaly monitoring status and remediation history. | Returns active anomalies and counts. |
 
 ---
 
@@ -196,4 +199,45 @@ Deletes an Otis theme YAML file from `/config/themes/` and reloads the frontend 
 action: otis_ai.delete_theme
 data:
   name: "otis_old_theme"
+```
+
+---
+
+## 12. Service: `otis_ai.run_sentinel_watchdog`
+
+Runs an on-demand Otis Sentinel telemetry scan across climate short-cycling, runaway temperature deltas, battery health depletion, stuck perimeter locks/garages (> 60m), and failed integrations.
+
+### YAML Example:
+```yaml
+action: otis_ai.run_sentinel_watchdog
+response_variable: sentinel_report
+```
+
+---
+
+## 13. Service: `otis_ai.remediate_anomaly`
+
+Executes atomic 1-click self-healing remediation for an active Sentinel anomaly (e.g., auto-locking doors, closing garages, reloading failed integration config entries, adjusting runaway thermostat targets).
+
+### Parameters:
+* `anomaly_id` *(string, required)*: Identifier of the anomaly to remediate.
+* `action` *(string, optional)*: Remediation action override (`secure_perimeter_entity`, `reload_config_entry`, `adjust_climate_target`, `notify_battery_replacement`, `dismiss`).
+
+### YAML Example:
+```yaml
+action: otis_ai.remediate_anomaly
+data:
+  anomaly_id: "sentinel_lock_unsecured_lock.front_door"
+```
+
+---
+
+## 14. Service: `otis_ai.get_sentinel_telemetry`
+
+Retrieves currently active Sentinel anomalies, severity classifications, and remediation history.
+
+### YAML Example:
+```yaml
+action: otis_ai.get_sentinel_telemetry
+response_variable: sentinel_telemetry
 ```
