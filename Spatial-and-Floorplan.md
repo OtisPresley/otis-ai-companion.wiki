@@ -108,8 +108,11 @@ The generated SVG is fully interactive:
 
 In addition to automated video walkthrough compilation, Otis AI includes a real-time, interactive **Canvas Editor**:
 
-* **Floor Plan Studio View**: Dedicated subview (`/otis-ai/floorplan`) configured in full-width panel mode (`mode: "floorplan_studio"`).
-* **Live Drag-and-Drop Pin Repositioning**:
+* **Floor Plan Studio View**: Dedicated subview (`/otis-ai/floorplan` and `/command-center/floorplan`) configured in full-width panel mode with Home Assistant's native **`picture-elements`** card:
+  - **Vector Blueprint Rendering**: Blueprints are served with timestamp cache-busting query strings (`/local/otis_floorplan.svg?v={mtime}`) and standard XML headers for reliable WebKit and Chromium rendering.
+  - **Clickable Room Labels**: Styled room title labels navigate instantly to dedicated room subviews (`/{dashboard_url}/area_{slug}`).
+  - **Live State Badges & Toggles**: Interactive light toggles (`state-icon`), outlet/switch toggles (`state-icon`), and climate badges (`state-badge`) placed over each room on the blueprint for full household control without exposing admin tools.
+* **Live Drag-and-Drop Pin Repositioning (Admin Editor Mode)**:
   - Click **✏️ Canvas Editor** in the toolbar.
   - Drag any device pin/badge across the vector SVG. Coordinates calculate in real time using inverted SVG CTM matrix transforms.
   - A live HUD display (`📐 Pointer: X, Y`) monitors exact pixel coordinates.
