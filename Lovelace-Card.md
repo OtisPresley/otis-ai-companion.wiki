@@ -61,10 +61,10 @@ Located directly above the main tab bar, the card organizes navigation into two 
   * 🎵 **Media Studio** (`/otis-ai/media`): Multi-zone matrix amplifier routing, upstream audio streamer bridges, and cinema displays.
   * 🛡️ **Security Center** (`/otis-ai/security`): Alarm panel controls, smart locks, garage doors, live cameras, and presence sensors.
   * 🌡️ **Climate & Pool** (`/otis-ai/climate`): HVAC thermostats, ceiling fans, pool equipment telemetry, and sleep comfort.
-  * 🗺️ **Floor Plan** (`/otis-ai/floorplan`): Full-page architectural vector SVG floor plan view.
+  * 🗺️ **Floor Plan** (`/otis-ai/floorplan` & `/command-center/floorplan`): Full-page native Lovelace `picture-elements` control surface rendering the architectural blueprint with live interactive light/switch toggles, climate badges, and room navigation labels.
   * 🎨 **Themes**: Opens the Dynamic AI Theme Studio modal for collaborative styling and 1-click theme switching.
 * **Row 2 — Dynamic Rooms**:
-  * 📍 **Dynamic Room Subviews** (`/otis-ai/area_<slug>`): Arranged on a dedicated row beneath Studios, generated dynamically for each registered area with active entities, categorized into Lighting & Power, Media & Audio, Climate & Comfort, and Access & Sensors.
+  * 📍 **Dynamic Room Subviews** (`/otis-ai/area_<slug>` & `/command-center/area_<slug>`): Arranged on a dedicated row beneath Studios, generated dynamically with contextual room icons for each registered area with active entities, categorized with high-intelligence filters into Lighting, Power & Outlets, Pool & Spa Controls, Media & Audio, Climate & Comfort, Access & Covers, Cameras (deduplicated), and Occupancy & Sensors.
 
 > [!TIP]
 > **Native Zero-Reload Back Navigation**  
