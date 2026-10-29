@@ -101,3 +101,23 @@ The generated SVG is fully interactive:
 <!-- IMAGE PLACEHOLDER: [Room inspection drawer open after clicking an architectural room boundary, showing live temperature, occupancy sensors, and light switches] -->
 
 * **Copy Lovelace YAML**: Click the **Lovelace YAML** button in the card toolbar to copy a ready-to-paste `picture-elements` card definition for any custom dashboard.
+
+---
+
+## 🛠️ Phase 4: Visual Canvas Editor & Boundary Adjuster
+
+In addition to automated video walkthrough compilation, Otis AI includes a real-time, interactive **Canvas Editor**:
+
+* **Floor Plan Studio View**: Dedicated subview (`/otis-ai/floorplan`) configured in full-width panel mode (`mode: "floorplan_studio"`).
+* **Live Drag-and-Drop Pin Repositioning**:
+  - Click **✏️ Canvas Editor** in the toolbar.
+  - Drag any device pin/badge across the vector SVG. Coordinates calculate in real time using inverted SVG CTM matrix transforms.
+  - A live HUD display (`📐 Pointer: X, Y`) monitors exact pixel coordinates.
+* **Area Boundary Resizing & Polygons**:
+  - Click any room boundary to reveal interactive corner resize handles (`nw`, `ne`, `se`, `sw`).
+  - Drag handles to expand, shrink, or shape room footprints.
+  - Use the built-in **Boundary Inspector** to bind the SVG polygon directly to any registered Home Assistant `area_id` or adjust dimensions numerically.
+* **Persistent Layout Storage**:
+  - Click **💾 Save Layout** to invoke `otis_ai.update_floorplan_layout`, updating the SVG markup on disk and syncing metadata to `spatial_graph.json` and `_store`.
+* **Add Device Pins**:
+  - Click **➕ Add Pin** to select any registered Home Assistant light, switch, climate, media player, camera, or sensor and drop it onto the floor plan canvas.

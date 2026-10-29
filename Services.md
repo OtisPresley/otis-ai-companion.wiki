@@ -136,7 +136,35 @@ data:
 
 ---
 
-## 8. Service: `otis_ai.generate_theme`
+## 8. Service: `otis_ai.update_floorplan_layout`
+
+Persists repositioned device marker badges and modified room boundary coordinates directly back into the SVG blueprint markup and spatial metadata.
+
+### Parameters:
+* `badges` *(list of objects, optional)*: List of badges with `entity_id`, `x`, and `y` coordinates.
+* `rooms` *(list of objects, optional)*: List of rooms with `id`, `x`, `y`, `width`, `height`, or polygon `points`.
+* `svg_path` *(string, default: `'www/otis_floorplan.svg'`)*: Path to target SVG relative to config.
+
+### YAML Example:
+```yaml
+action: otis_ai.update_floorplan_layout
+data:
+  badges:
+    - entity_id: "light.foyer_lights"
+      x: 520
+      y: 460
+  rooms:
+    - id: "foyer"
+      x: 450
+      y: 400
+      width: 180
+      height: 160
+      name: "Grand Foyer"
+```
+
+---
+
+## 9. Service: `otis_ai.generate_theme`
 
 Generates custom Home Assistant theme definitions directly into `/config/themes/otis_<theme_name>.yaml` from collaborative natural language prompts or master presets, immediately triggering `frontend.reload_themes`.
 
