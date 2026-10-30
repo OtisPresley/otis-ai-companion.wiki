@@ -112,15 +112,22 @@ In addition to automated video walkthrough compilation, Otis AI includes a real-
   - **Vector Blueprint Rendering**: Blueprints are served with timestamp cache-busting query strings (`/local/otis_floorplan.svg?v={mtime}`) and standard XML headers for reliable WebKit and Chromium rendering.
   - **Clickable Room Labels**: Styled room title labels navigate instantly to dedicated room subviews (`/{dashboard_url}/area_{slug}`).
   - **Live State Badges & Toggles**: Interactive light toggles (`state-icon`), outlet/switch toggles (`state-icon`), and climate badges (`state-badge`) placed over each room on the blueprint for full household control without exposing admin tools.
-* **Live Drag-and-Drop Pin Repositioning (Admin Editor Mode)**:
-  - Click **✏️ Canvas Editor** in the toolbar.
+* **Live Drag-and-Drop Pin Repositioning (Admin / Owner Only)**:
+  - Restricted to Home Assistant Admins and Owners (`is_admin` / `is_owner`). Normal users have a clean, read-only viewing and control surface.
+  - Click **✏️ Edit Floor Plan** in the card toolbar (or toggle dashboard edit mode).
   - Drag any device pin/badge across the vector SVG. Coordinates calculate in real time using inverted SVG CTM matrix transforms.
   - A live HUD display (`📐 Pointer: X, Y`) monitors exact pixel coordinates.
-* **Area Boundary Resizing & Polygons**:
-  - Click any room boundary to reveal interactive corner resize handles (`nw`, `ne`, `se`, `sw`).
+* **Inspect, Fine-Tune & Remove Pins**:
+  - Click on any pin while in Edit Mode to open the **Entity Pin Inspector Modal**.
+  - Review friendly name, entity ID, domain, and current state.
+  - Nudge coordinates numerically (`X` and `Y` in pixels) or click **`🗑️ Remove Pin`** to delete the entity from the floor plan canvas.
+* **Area Boundary Resizing & Magnetic Adjustments**:
+  - Click any room boundary to reveal interactive 8-point resize handles (`nw`, `n`, `ne`, `e`, `se`, `s`, `sw`, `w`).
   - Drag handles to expand, shrink, or shape room footprints.
   - Use the built-in **Boundary Inspector** to bind the SVG polygon directly to any registered Home Assistant `area_id` or adjust dimensions numerically.
+* **Add Device Pins with Live Search**:
+  - Click **➕ Add Entity** in the editor toolbar.
+  - Type in the real-time search bar to filter devices by friendly name, entity ID, or domain.
+  - Click any device to drop its pin onto the blueprint at the current viewport center.
 * **Persistent Layout Storage**:
-  - Click **💾 Save Layout** to invoke `otis_ai.update_floorplan_layout`, updating the SVG markup on disk and syncing metadata to `spatial_graph.json` and `_store`.
-* **Add Device Pins**:
-  - Click **➕ Add Pin** to select any registered Home Assistant light, switch, climate, media player, camera, or sensor and drop it onto the floor plan canvas.
+  - Click **💾 Save Changes** to invoke `otis_ai.update_floorplan_layout`, updating the SVG markup on disk and syncing metadata to `spatial_graph.json` and storage.
