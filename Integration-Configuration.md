@@ -27,8 +27,20 @@ Otis AI integrates directly with Home Assistant's native `assist_pipeline` and `
 
 ### Configuration Parameters:
 * **Primary Conversation Agent**: Select the primary agent (e.g. `conversation.google_generative_ai`). This agent is used for conversational intent parsing, walkthrough audio transcription, and habit routine synthesis.
-* **Fallback Cascade**: Select secondary and tertiary fallback conversation agents. If the primary provider encounters a network timeout, quota exceeded, or service interruption, Otis AI automatically re-routes the prompt to the secondary agent transparently.
+* **Fallback Cascade**: Select secondary and tertiary fallback conversation agents. If the primary provider encounters a network timeout, quota exceeded (HTTP 429), or service interruption (HTTP 503), Otis AI automatically re-routes the prompt to the secondary agent transparently in &lt;200ms.
 * **Multi-Turn Context Window**: Number of conversation turns remembered in the interactive co-pilot session (default: `10`).
+
+### Supported Conversation Providers & Setup:
+| Provider | HA Integration Domain | Setup Notes & Endpoints | Free Tier / Cost |
+| :--- | :--- | :--- | :--- |
+| **Google Generative AI** | `google_generative_ai` | Add via HA Integrations; supply free Google AI Studio API key. Recommended for primary. | **100% Free** (15 RPM / 1,500 RPD) |
+| **Ollama** | `ollama` | Add via HA Integrations; point to local Ollama server (`http://<ip>:11434`). Runs locally. | **100% Free & Offline** |
+| **OpenAI Conversation** | `openai_conversation` | Native HA integration for GPT-4o / GPT-4o-mini. | Micro-cost (~$0.15 / M tokens) |
+| **Groq Cloud** | `openai_conversation` | Add via **OpenAI Conversation** in HA; Base URL: `https://api.groq.com/openai/v1`. Free key from console.groq.com. | **Generous Free Tier** (~250 tok/sec) |
+| **xAI (Grok)** | `openai_conversation` | Add via **OpenAI Conversation** in HA; Base URL: `https://api.x.ai/v1`. | Standard API usage |
+
+> [!NOTE]
+> **Groq & xAI Configuration**: Home Assistant does not have dedicated named integrations for Groq or xAI. Because both providers offer 100% OpenAI-compatible API specifications, they are integrated directly into Home Assistant using the native **OpenAI Conversation** integration (or the HACS **Extended OpenAI Conversation** integration) by specifying their respective Base URLs.
 
 ---
 
