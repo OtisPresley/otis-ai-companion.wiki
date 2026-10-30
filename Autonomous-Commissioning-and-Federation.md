@@ -102,3 +102,4 @@ data:
 The **Capabilities** tab of `custom:otis-companion-card` renders interactive commissioning and federation cards:
 * **Autonomous Room Commissioning Hub**: Shows total unassigned entities, high-confidence ready items, room distribution chips, and a 1-click **"Auto-Commission Rooms"** action button.
 * **Multi-Node Federation Hub**: Lists all satellite nodes with live online/offline pills, latency badges (e.g. `14.2 ms`), synchronized entity counts, and a **"Resync Edge Nodes"** button.
+

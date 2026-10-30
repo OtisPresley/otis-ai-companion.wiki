@@ -97,3 +97,4 @@ Otis AI automatically generates and provisions an **Energy Studio** dashboard vi
 * Battery/UPS charge percentages with estimated runtime.
 * Top consuming circuits and high-draw device badges.
 * 1-click **"Engage Load Shedding"** and **"Restore Normal Operations"** controls.
+

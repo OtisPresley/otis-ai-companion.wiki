@@ -87,3 +87,4 @@ The discovery engine continuously audits exterior access points against darkness
 * Unattended open garage doors while residents are asleep or away.
 * Gates left unlatched past sunset.
 * Exterior locks unsecured after bedtime.
+
