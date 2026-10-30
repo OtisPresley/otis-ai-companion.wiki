@@ -6,24 +6,9 @@ The **Multi-Modal Vision & Presence Intelligence** subsystem combines multi-sens
 
 ## 🏛️ Perception Pipeline
 
-```
-+--------------------------------------------------------------------------+
-|                  Otis AI Companion: Vision & Presence                    |
-+--------------------------------------------------------------------------+
-                                     |
-         +---------------------------+---------------------------+
-         |                                                       |
-         v                                                       v
-+-----------------------------------+   +------------------------------------+
-|    Multi-Sensor Occupancy Fusion  |   |    Vision & Camera Intelligence    |
-|-----------------------------------|   |------------------------------------|
-| - mmWave micro-radar (weight 0.40)|   | - RTSP Stream Deduplication        |
-| - PIR motion sensors (weight 0.25)|   |   (clear vs fluent vs sub)         |
-| - Active media playback (0.20)    |   | - Live snapshot capture            |
-| - Micro-BLE beacon RSSI (0.15)    |   | - Gemini Vision scene analysis     |
-| - Unified room probability (0-1.0)|   | - Perimeter security alerts        |
-+-----------------------------------+   +------------------------------------+
-```
+<p align="center">
+  <img alt="Vision & Multi-Sensor Presence Fusion Architecture" src="https://raw.githubusercontent.com/wiki/OtisPresley/otis-ai-companion/images/vision-presence-architecture.png" width="850" />
+</p>
 
 ---
 

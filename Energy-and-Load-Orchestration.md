@@ -6,24 +6,9 @@ The **Energy & Predictive Load Orchestrator** integrates time-of-use (TOU) elect
 
 ## 🏛️ Architectural Overview
 
-```
-+--------------------------------------------------------------------------+
-|                  Otis AI Companion: Energy Orchestration                 |
-+--------------------------------------------------------------------------+
-                                     |
-         +---------------------------+---------------------------+
-         |                                                       |
-         v                                                       v
-+-----------------------------------+   +------------------------------------+
-|     Energy Topology Discovery     |   |       Tiered Load Shedding         |
-|-----------------------------------|   |------------------------------------|
-| - Live power (Watts/kW) meters    |   | - Tier 1: Deferrable high-draw     |
-| - Cumulative energy (kWh) sensors |   |   (EV chargers, pool pumps, water) |
-| - Solar inverter generation       |   | - Tier 2: Comfort setbacks         |
-| - Battery & UPS storage levels    |   |   (HVAC setback, AV amplifiers)    |
-| - External tariff or default TOU  |   | - Atomic restore of prior states   |
-+-----------------------------------+   +------------------------------------+
-```
+<p align="center">
+  <img alt="Predictive Energy & Load Orchestration Architecture" src="https://raw.githubusercontent.com/wiki/OtisPresley/otis-ai-companion/images/energy-orchestration-architecture.png" width="850" />
+</p>
 
 ---
 

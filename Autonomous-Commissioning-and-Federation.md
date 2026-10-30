@@ -8,24 +8,9 @@ The **Autonomous Home Commissioning & Multi-Node Federation** subsystem gives Ot
 
 ## 🏛️ Architecture & Functional Blocks
 
-```
-+--------------------------------------------------------------------------+
-|                  Otis AI Companion: Phase 10 Architecture               |
-+--------------------------------------------------------------------------+
-                                     |
-         +---------------------------+---------------------------+
-         |                                                       |
-         v                                                       v
-+-----------------------------------+   +------------------------------------+
-|  AutonomousCommissioningManager   |   |        FederationManager           |
-|-----------------------------------|   |------------------------------------|
-| - Registry audit (er & dr)        |   | - Remote Node Registry (Store)     |
-| - Multi-tier spatial heuristics   |   | - Token-authenticated HTTP API     |
-| - Synonym & compound matching     |   | - Non-blocking REST edge state sync|
-| - Parent device inheritance       |   | - Real-time latency tracking (ms)  |
-| - 1-Click atomic room assignment  |   | - Cross-instance remote service RPC|
-+-----------------------------------+   +------------------------------------+
-```
+<p align="center">
+  <img alt="Autonomous Commissioning & Federation Architecture" src="https://raw.githubusercontent.com/wiki/OtisPresley/otis-ai-companion/images/autonomous-commissioning-federation.png" width="850" />
+</p>
 
 ---
 
