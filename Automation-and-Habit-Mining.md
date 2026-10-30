@@ -1,21 +1,29 @@
-# 🔄 Automation Engine & Continuous Habit Mining
+# 🔄 Automation Engine & Continuous Habit Mining (Phase 9)
 
-Otis AI Companion replaces hardcoded scripts and trial-and-error automation writing with an autonomous **continuous habit mining** engine and a safety-gated **YAML repair** system.
+Otis AI Companion replaces hardcoded scripts and trial-and-error automation writing with an autonomous **continuous habit mining** engine, **behavioral baseline modeling**, and a safety-gated **YAML repair** system.
 
 ---
 
 ## 🧠 Non-Blocking SQLite Habit Mining
 
-Home Assistant's recorder stores every state change in SQLite (`home-assistant_v2.db`). In large smart homes, this file often exceeds 5–10 GB. Reading this database synchronously would freeze Home Assistant's event loop and cause watchdog crashes.
+Home Assistant's recorder stores every state change in SQLite (`home-assistant_v2.db`). In large smart homes, this database often exceeds 5–15 GB. Reading this database synchronously would freeze Home Assistant's event loop and trigger watchdog crashes.
 
-Otis AI solves this by executing read-only, index-assisted queries inside an asynchronous executor job (`hass.async_add_executor_job`):
+Otis AI executes high-speed, read-only, index-assisted queries inside an asynchronous executor job (`hass.async_add_executor_job`):
 * Queries complete in under **50 milliseconds**.
-* Extracts transition timestamps and entity states across a rolling 14-day analysis window.
-* Groupings are filtered by domain (`binary_sensor`, `light`, `switch`, `media_player`, `climate`, `lock`).
+* Analyzes a rolling 14-day history with a 15-minute TTL caching layer.
+* Extracts state transitions across controllable domains (`binary_sensor`, `light`, `switch`, `media_player`, `climate`, `lock`, `cover`, `fan`, `select`).
+
+```yaml
+action: otis_ai.mine_habits
+data:
+  days: 14
+  min_occurrences: 3
+response_variable: habits
+```
 
 ---
 
-## ⏱️ Temporal Sequence Clustering
+## ⏱️ Temporal Sequence Clustering (`cluster_sequences_to_routines`)
 
 Once state transitions are collected, the clustering algorithm identifies recurring multi-step user habits:
 
@@ -28,6 +36,44 @@ Once state transitions are collected, the clustering algorithm identifies recurr
    To prevent frivolous automations, every proposed routine **must** include at least one controllable actuator (`light`, `switch`, `media_player`, `climate`, `cover`, `lock`, `fan`, `select`). Sequences consisting entirely of sensor state changes (e.g., motion sensor A followed by motion sensor B) are rejected.
 2. **Opposite-Perimeter Rejection**:
    Sensors on opposing exterior perimeters (e.g., `backyard` motion followed by `frontdoor` lock) are rejected from automatic clustering to avoid false correlations caused by environmental noise (wind, wildlife, delivery trucks).
+3. **Spatial Adjacency Verification**:
+   The clustering algorithm cross-references the in-memory spatial graph to ensure trigger and action entities are either co-located in the same area or directly connected rooms.
+
+---
+
+## 🛡️ Habit Pattern Deviation Guards
+
+The behavioral modeling engine continuously evaluates live house states against learned routines to identify anomalies before they become security or comfort issues:
+
+### 1. Missed Bedtime Routine Guard
+Between 11:00 PM and 5:00 AM, if common area lights remain energized or exterior perimeter doors are left unlocked while bedroom presence indicates residents are asleep:
+* Flags a high-priority deviation alert in the Proactive Suggestions Feed.
+* Provides a 1-click **"Secure Home for Bedtime"** remediation action.
+
+### 2. Morning Natural Daylight & Shades Guard
+In the morning (7:00 AM – 11:00 AM) after sunrise, if motorized window shades remain closed while bedrooms or living areas are occupied:
+* Suggests opening daylight shades to reduce artificial lighting loads and harmonize with outdoor circadian rhythms.
+
+```yaml
+action: otis_ai.audit_habit_deviations
+response_variable: deviations
+```
+
+---
+
+## ☀️ Dynamic Circadian Lighting & Seasonal HVAC Curves
+
+Calculates smooth mathematical curves tailored to your home's latitude and live solar elevation:
+
+* **Morning (Dawn $\to$ 9 AM)**: Warm color temperature (2700K–3200K) at moderate brightness (40%–60%) for gentle waking.
+* **Midday (10 AM $\to$ 4 PM)**: Cool white daylight (5000K–5700K) at full brightness (80%–100%) to enhance focus and energy.
+* **Evening (5 PM $\to$ 9 PM)**: Warm relaxing ambiance (2400K–2700K) with blue light suppression.
+* **Night (10 PM $\to$ Dawn)**: Ultra-warm amber nightlight (2000K–2200K) at low intensity (5%–15%).
+
+```yaml
+action: otis_ai.get_circadian_curves
+response_variable: circadian_curves
+```
 
 ---
 
@@ -67,8 +113,6 @@ Automations with multiple triggers configured in default `mode: single` risk dro
 ---
 
 ## ⚡ 1-Click Execution via Proactive Suggestions
-
-<!-- IMAGE PLACEHOLDER: [Proactive Suggestions Feed in the Lovelace card displaying a newly mined 'Morning Routine' habit card with priority badge, trigger summary, and 1-click 'Apply' button] -->
 
 All discovered routines, entity typo fixes, and automation repairs appear as interactive cards in the **Proactive Suggestions Feed**:
 * Each card shows the exact rationale, affected entities, and a one-click **Apply** button.

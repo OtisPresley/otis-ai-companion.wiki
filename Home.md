@@ -15,8 +15,13 @@ This wiki is your complete documentation for:
 - 🧠 The **Otis AI Home Assistant Integration** (`custom_components/otis_ai`)
 - 🎛️ The custom **Otis Companion Lovelace Card** (`otis-companion-card.js`)
 - 🗺️ The **Spatial Adjacency Graph & Vector Floor Plan Engine**
-- 🔄 The **Habit Mining & Autonomous Automation Engine**
+- 🛡️ The **Otis Sentinel Watchdog & Self-Healing Engine**
+- ⚡ The **Dynamic Macro Orchestrator & Assist Pipelines**
 - 🔊 The **Presence-Aware Audio & Speaker Routing Architecture**
+- ⚡ The **Energy & Predictive Load Orchestration Studio**
+- 👁️ The **Multi-Modal Vision & Presence Intelligence Subsystem**
+- 🔄 The **Habit Mining, Behavioral Modeling & Circadian Curves Engine**
+- 🌐 The **Autonomous Commissioning & Multi-Node Federation Hub**
 
 ---
 
@@ -24,15 +29,15 @@ This wiki is your complete documentation for:
 
 Otis AI Companion replaces fragile Jinja2 templates, hardcoded entity mappings, and rigid automations with a local-first, proactive intelligence engine:
 
-* 🗺️ **Zero-Hardcoding Spatial Graph**: Discovers all areas, devices, and entities dynamically. Maintains a physical topological adjacency graph with Breadth-First Search (BFS) pathfinding between rooms.
-* 🎥 **Walkthrough Video-to-Vector Floor Plan**: Upload mobile video walkthroughs of your home; the integrated multimodal pipeline parses spoken room callouts, transcribes audio via Gemini, calculates architectural layouts, and generates interactive SVG floor plans and Lovelace `picture-elements` YAML.
-* 🔄 **SQLite Habit Mining & Routine Discovery**: Executes non-blocking historical queries against `home-assistant_v2.db` to uncover recurring lifestyle patterns (morning routines, gym transitions, bedtime habits) and proposes 1-click executable automations.
-* 🛡️ **Actuator-Verified Safety Clustering**: Enforces strict safety rules on routine proposals—requiring controllable actuators (`light`, `switch`, `media_player`, `climate`, `cover`) and rejecting senseless cross-house or opposite-perimeter pairings.
-* 🔊 **Contextual Audio & Speaker Routing**: Dynamically directs text-to-speech announcements (`notify_router`) and media playback to currently occupied rooms using real-time presence, with smart fallback and matrix amplifier power management.
-* 📊 **Smart Home Maturity Scoring & 1-Click Repair**: Continuously audits your setup across 5 key dimensions (**Spatial**, **Hygiene**, **Automations**, **Security**, **Media**), identifying orphaned entities, broken entity typos, and unassigned devices.
-* 📋 **Scoped Automation Repair**: Uses multiline regular expressions to safely fix broken YAML strings, line breaks, and mismatched `input_select` options while protecting vital triggers, conditions, and actions.
-* 🎛️ **Admin-Only Co-Pilot Dashboard & Panel Mode**: Automatically creates the `/otis-ai` dashboard in full-width Panel Mode (`ha_native` theme default), synchronizing with Home Assistant's live `DashboardsCollection` so generated views can be edited or deleted cleanly.
-* 🧭 **Hub-and-Spoke Subview Architecture**: Generates specialized domain subviews (`subview: true`) for **Media Studio** (`/otis-ai/media`), **Security Center** (`/otis-ai/security`), **Climate & Pool** (`/otis-ai/climate`), and **Floor Plan Studio** (`/otis-ai/floorplan`) with native header back navigation (`←`) and card launchpad chips.
+* 🗺️ **Zero-Hardcoding Spatial Graph & Canvas Editor (Phases 1 & 4)**: Discovers all areas, devices, and entities dynamically. Maintains a physical topological adjacency graph with Breadth-First Search (BFS) pathfinding between rooms. Full visual canvas editor (`mode: "floorplan_studio"`) with drag-and-drop pin repositioning and interactive boundary resizing.
+* 🎨 **Dynamic AI Themes Studio (Phase 2)**: Natural language theme generator synthesizing modern CSS variables with instant zero-profile-switching live activation and robust dark/light contrast.
+* 🛡️ **Otis Sentinel Watchdog & Self-Healing (Phase 3)**: Continuous background telemetry watchdog monitoring battery depletion, short-cycling climate compressors, unattended garage doors, and failed integrations with 1-click atomic remediation.
+* ⚡ **Dynamic Macro Orchestrator & Assist Pipelines (Phase 5)**: Multi-step atomic lifestyle macros (Movie Night, Goodnight, Party Mode, Lockdown) with prior state snapshotting, pre-flight safety gates, and 1-click state rollback.
+* 🔊 **Voice Feedback & Dynamic Audio Follow-Me (Phase 6)**: Presence-based TTS notifications (`notify_router`) and seamless multi-room audio handoff across matrix amplifiers (e.g. Control4) with idle amplifier power guards.
+* ⚡ **Energy & Predictive Load Orchestrator (Phase 7)**: TOU tariff awareness, solar surplus utilization, battery/UPS storage monitoring, and tiered dynamic load shedding during grid peak hours.
+* 👁️ **Multi-Modal Vision & Presence Intelligence (Phase 8)**: Multi-sensor room occupancy fusion combining mmWave radar, PIR, media playback, and micro-BLE beacons; RTSP camera stream deduplication and Gemini Vision anomaly detection.
+* 🔄 **Self-Supervised Habit Learning & Behavioral Modeling (Phase 9)**: Non-blocking SQLite recorder habit sequence mining, habit deviation guards (e.g. missed bedtime routine), and dynamic circadian lighting & seasonal temperature curves.
+* 🌐 **Autonomous Home Commissioning & Multi-Node Federation (Phase 10)**: Zero-config heuristic spatial assignment for unassigned entities and multi-instance Home Assistant edge node synchronization with remote service orchestration.
 * 💬 **Assist AI Co-Pilot with Real-Time Audio Streaming**: Interactive multi-turn chat co-pilot (`otis_ai.chat`) with direct Web Speech microphone input, 5-bar animated audio waveform visualizer, and instant Markdown live preview.
 
 ---
@@ -53,10 +58,16 @@ Otis AI Companion is architected as an asynchronous, non-blocking pipeline divid
 | :--- | :--- | :--- |
 | **Discovery & Maturity** | `__init__.py` (`DiscoveryEngine`) | Scans registries, calculates 0–100 maturity score, detects orphans, filters disabled/unavailable entities. |
 | **Spatial Graph & Floorplan** | `spatial_manager.py`, `floorplan_parser.py` | Maps physical room adjacencies, processes video walkthroughs, renders interactive SVG floor plans. |
-| **Automation & Habit Mining** | `automation_manager.py`, `__init__.py` | Mines `home-assistant_v2.db` without table locks, clusters temporal routines, repairs multiline YAML typos. |
-| **Dashboard Management** | `dashboard_manager.py` | Syncs in-memory `DashboardsCollection`, generates domain command centers, mounts `/otis-ai`. |
-| **Media & Audio Routing** | `__init__.py`, `scripts.yaml` | Manages presence-aware TTS announcements, VLC Telnet queues, Control4 matrix amplifier power state. |
-| **Frontend Lovelace Card** | `frontend/otis-companion-card.js` | Glassmorphic UI, voice recording visualizer, Markdown live preview, visual card editor. |
+| **Themes Studio** | `theme_manager.py` | Natural language theme synthesizer, CSS variable generation, live profile theme application. |
+| **Sentinel Watchdog** | `sentinel_manager.py` | Detects climate short-cycling, battery depletion, unsecured perimeter locks, and failing integrations. |
+| **Macro Orchestrator** | `macro_manager.py` | Multi-step lifestyle pipelines, atomic state snapshotting, pre-flight safety checks, 1-click rollback. |
+| **Audio & Voice Routing** | `audio_manager.py` | Presence-aware audio follow-me, matrix amplifier handoff, idle source release, `notify_router` TTS. |
+| **Energy & Load Shedding** | `energy_manager.py` | TOU tariff period calculation, power telemetry, solar surplus tracking, tiered dynamic load shedding. |
+| **Vision & Presence Fusion** | `vision_manager.py` | mmWave + PIR + media occupancy fusion, RTSP stream deduplication, Gemini Vision snapshot analysis. |
+| **Habit Learning & Circadian** | `habit_manager.py` | Non-blocking SQLite recorder habit mining, bedtime deviation guards, circadian lighting curves. |
+| **Autonomous Commissioning & Federation** | `commissioning_manager.py`, `federation_manager.py` | Zero-config spatial heuristics, parent device inheritance, multi-node HA edge sync, remote service RPC. |
+| **Dashboard Management** | `dashboard_manager.py` | Generates User Command Center (`/command-center`) and Admin Otis AI (`/otis-ai`) with Studios and Room subviews. |
+| **Frontend Lovelace Card** | `frontend/otis-companion-card.js` | Glassmorphic UI, voice recording visualizer, Markdown live preview, visual floor plan canvas editor. |
 
 ---
 
@@ -66,5 +77,8 @@ Otis AI Companion is architected as an asynchronous, non-blocking pipeline divid
 - **Configure Providers**: Learn about LLM and system options in [Integration Configuration](Integration-Configuration).
 - **Create Your Floor Plan**: Record a walkthrough video using the [Spatial Topology & Floor Plan](Spatial-and-Floorplan) guide.
 - **Understand Habit Mining**: Explore routine discovery in [Automation & Habit Mining](Automation-and-Habit-Mining).
+- **Explore Energy Studio**: Read about TOU tariffs and load shedding in [Energy & Load Orchestration](Energy-and-Load-Orchestration).
+- **Multi-Sensor Presence**: Read about occupancy fusion in [Vision & Presence Intelligence](Vision-and-Presence-Intelligence).
+- **Auto-Commissioning & Federation**: Setup rooms and satellite nodes in [Autonomous Commissioning & Federation](Autonomous-Commissioning-and-Federation).
 - **Master the Card**: Customize themes and visual properties in the [Otis Companion Lovelace Card](Lovelace-Card) guide.
 - **Automate with Services**: Integrate Otis into scripts with the complete [Services Reference](Services).

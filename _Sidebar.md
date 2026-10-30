@@ -10,6 +10,9 @@
 - 🗺️ [Spatial Topology & Floor Plan](Spatial-and-Floorplan)
 - 🔄 [Automation & Habit Mining](Automation-and-Habit-Mining)
 - 🔊 [Media & Speaker Routing](Media-and-Speaker-Routing)
+- ⚡ [Energy & Load Orchestration](Energy-and-Load-Orchestration)
+- 👁️ [Vision & Presence Intelligence](Vision-and-Presence-Intelligence)
+- 🌐 [Autonomous Commissioning & Federation](Autonomous-Commissioning-and-Federation)
 - 🛡️ [Diagnostics & System Health](Diagnostics-and-System-Health)
 
 ## 🎛️ User Interface

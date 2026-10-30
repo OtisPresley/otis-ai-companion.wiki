@@ -1,27 +1,91 @@
 # 🏷️ Services Reference Guide
 
-This page is the definitive technical reference for all services registered by **Otis AI Companion** in Home Assistant (`services.yaml`).
+This page is the definitive technical reference for all **41 services** registered by **Otis AI Companion** in Home Assistant (`services.yaml`).
 
 ---
 
 ## 📋 Service Summary
 
+### AI Co-Pilot & Suggestion Engine
 | Service Name | Description | Response Data |
 | :--- | :--- | :--- |
-| `otis_ai.chat` | Query the conversational smart home co-pilot with spatial context. | Returns assistant response text and session ID. |
-| `otis_ai.get_capability_map` | Retrieve the complete system capability map, maturity score, and suggestions. | Returns structured system capability dictionary. |
-| `otis_ai.get_suggestions` | Retrieve currently pending proactive recommendations. | Returns array of suggestion items. |
-| `otis_ai.apply_suggestion` | Atomically execute a proactive recommendation (e.g., write automation or clean orphans). | Returns execution status. |
-| `otis_ai.get_spatial_map` | Retrieve the spatial adjacency topology graph of all rooms and connections. | Returns graph nodes, edges, and transition types. |
-| `otis_ai.update_spatial_map` | Connect or disconnect two physical rooms in the spatial topology. | None. |
-| `otis_ai.generate_floorplan` | Synthesize an interactive vector SVG floor plan from spatial graph and walkthrough video. | Returns path to generated SVG and card YAML. |
-| `otis_ai.generate_theme` | Synthesize and write custom theme definitions into `/config/themes/otis_<theme_name>.yaml` from prompts or presets. | Returns theme key, colors preview, file path, and CSS definition. |
-| `otis_ai.apply_theme` | Live activate a Home Assistant theme without restarting. | Returns success status. |
-| `otis_ai.list_themes` | List all discovered Otis custom themes with color swatches and style properties. | Returns array of theme profiles. |
-| `otis_ai.delete_theme` | Remove a custom theme file from `/config/themes/` and reload frontend themes. | Returns success status. |
-| `otis_ai.run_sentinel_watchdog` | Run comprehensive Otis Sentinel telemetry audit across climate, battery, security, and integration nodes. | Returns active anomalies list and count. |
-| `otis_ai.remediate_anomaly` | Execute 1-click self-healing remediation for a detected Sentinel anomaly. | Returns execution status and remaining anomalies. |
-| `otis_ai.get_sentinel_telemetry` | Retrieve live Sentinel anomaly monitoring status and remediation history. | Returns active anomalies and counts. |
+| `otis_ai.chat` | Query the conversational co-pilot with spatial context and LLM failover. | Response text, session ID. |
+| `otis_ai.get_capability_map` | Retrieve capability map, maturity score, and proactive suggestions. | Capability dictionary. |
+| `otis_ai.get_suggestions` | Retrieve currently pending proactive recommendations. | Array of suggestion items. |
+| `otis_ai.apply_suggestion` | Execute recommendation (YAML automation, script, or cleanup). | Execution status. |
+
+### Spatial Topology & Floor Plan Studio
+| Service Name | Description | Response Data |
+| :--- | :--- | :--- |
+| `otis_ai.get_spatial_map` | Retrieve spatial adjacency topology graph of all rooms. | Graph nodes, edges, transitions. |
+| `otis_ai.update_spatial_map` | Connect or disconnect two physical rooms in spatial topology. | Updated edge state. |
+| `otis_ai.generate_floorplan` | Synthesize interactive vector SVG floor plan. | SVG path, card YAML. |
+| `otis_ai.update_floorplan_layout` | Update room bounds, dimensions, and device pin coordinates. | Layout update status. |
+
+### Dynamic Themes & Dashboard Studio
+| Service Name | Description | Response Data |
+| :--- | :--- | :--- |
+| `otis_ai.generate_theme` | Synthesize and write custom CSS theme into `/config/themes/`. | Theme key, preview colors, CSS. |
+| `otis_ai.apply_theme` | Live activate a Home Assistant theme globally or per-profile. | Success status. |
+| `otis_ai.list_themes` | List all discovered Otis custom themes with color swatches. | Array of theme profiles. |
+| `otis_ai.delete_theme` | Remove custom theme file from `/config/themes/` and reload. | Success status. |
+| `otis_ai.create_command_center` | Generate or refresh the non-admin User Command Center dashboard. | Dashboard URL, creation status. |
+| `otis_ai.sync_dashboards` | Resynchronize Studios and Room views with live entity registries. | Dashboard sync status. |
+
+### Otis Sentinel Watchdog & Self-Healing
+| Service Name | Description | Response Data |
+| :--- | :--- | :--- |
+| `otis_ai.run_sentinel_watchdog` | Run comprehensive system anomaly watchdog audit. | Detected anomalies list. |
+| `otis_ai.remediate_anomaly` | Execute 1-click self-healing remediation for detected anomaly. | Remediation status. |
+| `otis_ai.get_sentinel_telemetry` | Retrieve live Sentinel anomaly monitoring and remediation history. | Telemetry and health metrics. |
+| `otis_ai.ignore_sentinel_alert` | Mute a specific Sentinel alert or category (e.g., battery). | Mutation status. |
+
+### Dynamic Macro Orchestrator
+| Service Name | Description | Response Data |
+| :--- | :--- | :--- |
+| `otis_ai.execute_macro` | Execute multi-step atomic macro with prior state snapshotting. | Execution report, snapshot ID. |
+| `otis_ai.rollback_macro` | Roll back most recent macro and restore prior entity states. | Rollback report. |
+| `otis_ai.list_macros` | List built-in macro templates and recent execution history. | Macro catalogue and history. |
+
+### Voice Feedback & Multi-Room Audio Routing
+| Service Name | Description | Response Data |
+| :--- | :--- | :--- |
+| `otis_ai.audio_handoff` | Transfer or mirror playing audio between rooms across matrix amplifiers. | Audio routing status. |
+| `otis_ai.media_follow_me` | Dynamically follow user audio into newly occupied rooms. | Follow-me status. |
+| `otis_ai.release_idle_sources` | Power down idle multi-zone amplifier channels and streamers. | Released zones count. |
+| `otis_ai.notify_voice` | Broadcast targeted presence-aware TTS announcement via `notify_router`. | Delivery status. |
+
+### Energy & Predictive Load Orchestrator
+| Service Name | Description | Response Data |
+| :--- | :--- | :--- |
+| `otis_ai.get_energy_summary` | Discover power meters, solar surplus, batteries, and TOU tariff period. | Energy topology and telemetry. |
+| `otis_ai.load_shed` | Shed Tier 1 (EV, pool) or Tier 2 (climate, AV) electrical loads. | Shedding execution report. |
+| `otis_ai.restore_shed_loads` | Restore previously shed appliances and HVAC setpoints. | Restoration report. |
+
+### Multi-Modal Vision & Presence Intelligence
+| Service Name | Description | Response Data |
+| :--- | :--- | :--- |
+| `otis_ai.get_presence_states` | Return fused occupancy probabilities (mmWave + PIR + media + BLE). | Room occupancy probabilities. |
+| `otis_ai.analyze_camera` | Capture camera snapshot and analyze visual scene via Gemini Vision. | Visual analysis and tags. |
+| `otis_ai.evaluate_contextual_alerts` | Audit perimeter security context and suspicious occupancy anomalies. | Perimeter alert feed. |
+
+### Self-Supervised Habit Learning & Behavioral Modeling
+| Service Name | Description | Response Data |
+| :--- | :--- | :--- |
+| `otis_ai.mine_habits` | Mine SQLite recorder transitions for recurring routine proposals. | Mined habit routine proposals. |
+| `otis_ai.get_circadian_curves` | Compute dynamic solar circadian lighting and seasonal climate curves. | Circadian curves per room. |
+| `otis_ai.audit_habit_deviations` | Audit home state against behavioral baselines (e.g. Missed bedtime). | Detected habit deviations. |
+
+### Autonomous Home Commissioning & Multi-Node Federation
+| Service Name | Description | Response Data |
+| :--- | :--- | :--- |
+| `otis_ai.audit_unassigned_entities` | Audit unassigned entities and infer room mappings with confidence scores. | Suggested room mappings. |
+| `otis_ai.auto_commission_entities` | 1-click batch assign eligible unassigned entities into their rooms. | Commissioning execution report. |
+| `otis_ai.register_federated_node` | Register remote Home Assistant edge node with host, port, and token. | Node registry entry. |
+| `otis_ai.remove_federated_node` | Unregister a remote federated node. | Removal status. |
+| `otis_ai.sync_federated_nodes` | Synchronize state machines from all registered satellite nodes. | Synchronized node status. |
+| `otis_ai.call_remote_service` | Execute a Home Assistant service call on a satellite edge node. | Remote execution status. |
+| `otis_ai.get_federation_status` | Retrieve connectivity, latency, entity counts, and version across nodes. | Federation topology status. |
 
 ---
 
@@ -50,42 +114,47 @@ Generates a complete snapshot of your Home Assistant system: active areas, contr
 ### YAML Example:
 ```yaml
 action: otis_ai.get_capability_map
-response_variable: otis_capabilities
+response_variable: capabilities
 ```
 
 ---
 
 ## 3. Service: `otis_ai.get_suggestions`
 
-Retrieves all active proactive recommendations discovered by the background engine.
+Queries the proactive intelligence engine for pending recommendations across hygiene, lighting, media, security, habit routines, and autonomous commissioning.
+
+### Parameters:
+* `category` *(string, optional)*: Filter by category (`lighting`, `media`, `security`, `energy`, `cleanup`, `habits`, `all`).
 
 ### YAML Example:
 ```yaml
 action: otis_ai.get_suggestions
-response_variable: pending_suggestions
+data:
+  category: "habits"
+response_variable: habit_suggestions
 ```
 
 ---
 
 ## 4. Service: `otis_ai.apply_suggestion`
 
-Executes a recommendation discovered by Otis AI. This performs atomic file modification (with timestamped pre-flight backup) and triggers dynamic configuration reloads.
+Executes a recommendation by ID. Depending on the suggestion type, this writes a new native automation or script to YAML, patches an existing automation, or cleans up orphaned entity registry records.
 
 ### Parameters:
-* `suggestion_id` *(string, required)*: The unique ID string of the suggestion (found in the suggestion payload or card feed).
+* `suggestion_id` *(string, required)*: The unique ID of the suggestion to apply.
 
 ### YAML Example:
 ```yaml
 action: otis_ai.apply_suggestion
 data:
-  suggestion_id: "habit_morning_coffee_routine"
+  suggestion_id: "habit_routine_binary_sensor_bedroom_motion_1730000000"
 ```
 
 ---
 
 ## 5. Service: `otis_ai.get_spatial_map`
 
-Returns the active physical room adjacency topology graph, including all room nodes, edge connections, and transition types (`door`, `open`, `hallway`, `stairs`).
+Returns the full in-memory topological adjacency graph of your home, including areas, connected neighbors, connection types (`door`, `open`, `hallway`, `stairs`), and path distances.
 
 ### YAML Example:
 ```yaml
@@ -97,172 +166,161 @@ response_variable: spatial_graph
 
 ## 6. Service: `otis_ai.update_spatial_map`
 
-Creates or removes a physical connection between two rooms in your home.
+Connects or disconnects two physical rooms in the spatial adjacency topology.
 
 ### Parameters:
-* `area_1` *(string, required)*: First room ID or name (e.g. `'foyer'`).
-* `area_2` *(string, required)*: Second room ID or name (e.g. `'great_room'`).
-* `connected` *(boolean, default: `true`)*: Whether the areas are connected.
-* `connection_type` *(select: `door`, `open`, `hallway`, `stairs`, default: `open`)*: Physical transition type.
+* `area_1` *(string, required)*: Area ID or name of the first room.
+* `area_2` *(string, required)*: Area ID or name of the second room.
+* `connection_type` *(string, optional)*: Type of transition (`open`, `door`, `hallway`, `stairs`). Default: `open`.
+* `action` *(string, optional)*: Operation to perform (`connect`, `disconnect`). Default: `connect`.
 
 ### YAML Example:
 ```yaml
 action: otis_ai.update_spatial_map
 data:
-  area_1: "foyer"
-  area_2: "study"
-  connected: true
+  area_1: "kitchen"
+  area_2: "patio"
   connection_type: "door"
+  action: "connect"
 ```
 
 ---
 
 ## 7. Service: `otis_ai.generate_floorplan`
 
-Triggers vector SVG floor plan compilation using your spatial adjacency graph, floor registry, and processed walkthrough video data.
+Generates a vector SVG architectural floor plan and matching Lovelace `picture-elements` card YAML.
 
 ### Parameters:
-* `theme` *(select: `cyberpunk`, `blueprint`, `emerald`, default: `cyberpunk`)*: Visual color aesthetic for the floor plan.
-* `output_path` *(string, default: `'www/otis_floorplan.svg'`)*: Destination path relative to Home Assistant `/config`.
-* `video_path` *(string, optional)*: Path to an uploaded walkthrough video to extract room callouts.
+* `theme` *(string, optional)*: Visual theme preset (`ha_native`, `cyberpunk`, `midnight`, `emerald`, `sunset`, `light_frost`). Default: `ha_native`.
+* `regenerate` *(boolean, optional)*: Force complete recalculation of layout coordinates. Default: `false`.
 
 ### YAML Example:
 ```yaml
 action: otis_ai.generate_floorplan
 data:
-  theme: "blueprint"
-  output_path: "www/otis_floorplan.svg"
+  theme: "ha_native"
+  regenerate: true
 ```
 
 ---
 
 ## 8. Service: `otis_ai.update_floorplan_layout`
 
-Persists repositioned device marker badges and modified room boundary coordinates directly back into the SVG blueprint markup and spatial metadata.
+Interactive canvas layout updater: saves room footprint dimensions, boundary coordinates, and device marker pin locations directly from the visual Lovelace editor canvas.
 
 ### Parameters:
-* `badges` *(list of objects, optional)*: List of badges with `entity_id`, `x`, and `y` coordinates.
-* `rooms` *(list of objects, optional)*: List of rooms with `id`, `x`, `y`, `width`, `height`, or polygon `points`.
-* `svg_path` *(string, default: `'www/otis_floorplan.svg'`)*: Path to target SVG relative to config.
+* `updates` *(list, required)*: Array of layout updates specifying area ID, x, y, width, height, or pin coordinates.
 
 ### YAML Example:
 ```yaml
 action: otis_ai.update_floorplan_layout
 data:
-  badges:
-    - entity_id: "light.foyer_lights"
-      x: 520
-      y: 460
-  rooms:
-    - id: "foyer"
-      x: 450
-      y: 400
-      width: 180
-      height: 160
-      name: "Grand Foyer"
+  updates:
+    - area_id: "office"
+      x: 120
+      y: 200
+      width: 280
+      height: 220
 ```
 
 ---
 
 ## 9. Service: `otis_ai.generate_theme`
 
-Generates custom Home Assistant theme definitions directly into `/config/themes/otis_<theme_name>.yaml` from collaborative natural language prompts or master presets, immediately triggering `frontend.reload_themes`.
+Synthesizes a complete Home Assistant theme file from natural language styling prompts or preset templates.
 
 ### Parameters:
-* `prompt` *(string, required)*: Natural language styling instruction (e.g. `'Glowing neon cyan and magenta dark mode with 16px rounded cards'`).
-* `name` *(string, optional)*: Display name for the theme.
-* `base_palette` *(string, optional)*: Master preset baseline (`cyberpunk`, `midnight_slate`, `oled_black`, `sunset_amber`, `emerald_luxury`, `nordic_frost`, `high_contrast`).
-* `dark_mode` *(boolean, default: true)*: Whether the theme is dark or light mode.
-* `border_radius` *(string, optional)*: Border radius override (e.g. `'16px'`, `'8px'`, `'0px'`).
-* `glow_effect` *(boolean, optional)*: Injects neon/luminous box-shadow borders.
-* `apply_immediately` *(boolean, default: false)*: Immediately activate across Home Assistant frontend.
+* `prompt` *(string, optional)*: Styling description (e.g. "Nordic forest with pine green accents and mist gray background").
+* `preset` *(string, optional)*: Preset theme key (`cyberpunk`, `midnight`, `emerald`, `sunset`, `light_frost`).
+* `theme_name` *(string, optional)*: Custom name for the generated theme YAML.
 
 ### YAML Example:
 ```yaml
 action: otis_ai.generate_theme
 data:
-  prompt: "Glowing neon cyan with midnight glass cards and 14px rounded corners"
-  name: "Cyber Neon Glass"
-  base_palette: "cyberpunk"
-  apply_immediately: true
+  prompt: "Deep space obsidian with neon cyan glow and high contrast inputs"
+  theme_name: "deep_space_cyan"
 ```
 
 ---
 
-## 9. Service: `otis_ai.apply_theme`
+## 10. Service: `otis_ai.apply_theme`
 
-Instantly switches the active Home Assistant frontend theme live without a restart.
+Activates a theme dynamically in Home Assistant without restarting Core.
 
 ### Parameters:
-* `name` *(string, required)*: Theme identifier (e.g. `'otis_cyberpunk'`, `'otis_midnight_slate'`).
-* `mode` *(select: `dark`, `light`, `auto`, optional)*: Theme display mode.
+* `theme_name` *(string, required)*: Name of the theme to apply.
+* `user_id` *(string, optional)*: Optional Home Assistant user ID to apply theme per-user.
 
 ### YAML Example:
 ```yaml
 action: otis_ai.apply_theme
 data:
-  name: "otis_midnight_slate"
+  theme_name: "deep_space_cyan"
 ```
 
 ---
 
-## 10. Service: `otis_ai.list_themes`
+## 11. Service: `otis_ai.list_themes`
 
-Returns all custom Otis themes found in `/config/themes/` along with color swatches and style properties.
+Returns a list of all installed Otis themes, including preview swatches, primary/accent colors, and dark mode status.
 
 ### YAML Example:
 ```yaml
 action: otis_ai.list_themes
-response_variable: otis_themes
+response_variable: themes
 ```
 
 ---
 
-## 11. Service: `otis_ai.delete_theme`
+## 12. Service: `otis_ai.delete_theme`
 
-Deletes an Otis theme YAML file from `/config/themes/` and reloads the frontend theme registry.
+Deletes a custom Otis theme file from `/config/themes/` and reloads Home Assistant frontend themes.
+
+### Parameters:
+* `theme_name` *(string, required)*: Theme name to delete.
 
 ### YAML Example:
 ```yaml
 action: otis_ai.delete_theme
 data:
-  name: "otis_old_theme"
+  theme_name: "deep_space_cyan"
 ```
 
 ---
 
-## 12. Service: `otis_ai.run_sentinel_watchdog`
+## 13. Service: `otis_ai.run_sentinel_watchdog`
 
-Runs an on-demand Otis Sentinel telemetry scan across climate short-cycling, runaway temperature deltas, battery health depletion, stuck perimeter locks/garages (> 60m), and failed integrations.
+Executes a full diagnostic audit across HVAC compressors, battery sensors, security perimeter locks, and failing integrations.
 
 ### YAML Example:
 ```yaml
 action: otis_ai.run_sentinel_watchdog
-response_variable: sentinel_report
+response_variable: anomalies
 ```
 
 ---
 
-## 13. Service: `otis_ai.remediate_anomaly`
+## 14. Service: `otis_ai.remediate_anomaly`
 
-Executes atomic 1-click self-healing remediation for an active Sentinel anomaly (e.g., auto-locking doors, closing garages, reloading failed integration config entries, adjusting runaway thermostat targets).
+Executes 1-click self-healing remediation for an anomaly flagged by Otis Sentinel (e.g. Auto-securing an unlocked perimeter lock, reloading a failed integration config entry, or adjusting runaway thermostat delta).
 
 ### Parameters:
-* `anomaly_id` *(string, required)*: Identifier of the anomaly to remediate.
-* `action` *(string, optional)*: Remediation action override (`secure_perimeter_entity`, `reload_config_entry`, `adjust_climate_target`, `notify_battery_replacement`, `dismiss`).
+* `anomaly_id` *(string, required)*: Unique anomaly identifier.
+* `action` *(string, optional)*: Explicit remediation action override.
 
 ### YAML Example:
 ```yaml
 action: otis_ai.remediate_anomaly
 data:
-  anomaly_id: "sentinel_lock_unsecured_lock.front_door"
+  anomaly_id: "sentinel_lock_unsecured_lock_front_door"
 ```
 
 ---
 
-## 14. Service: `otis_ai.get_sentinel_telemetry`
+## 15. Service: `otis_ai.get_sentinel_telemetry`
 
-Retrieves currently active Sentinel anomalies, severity classifications, and remediation history.
+Retrieves health score, active anomalies count, and recent self-healing remediation history.
 
 ### YAML Example:
 ```yaml
@@ -272,13 +330,13 @@ response_variable: sentinel_telemetry
 
 ---
 
-## 15. Service: `otis_ai.ignore_sentinel_alert`
+## 16. Service: `otis_ai.ignore_sentinel_alert`
 
-Mutes a specific Sentinel alert or an entire alert category (e.g., `battery`, `offline_node`) so that it no longer appears in the Proactive Feed. Persisted across Home Assistant restarts in `.storage/otis_ai_sentinel_prefs`.
+Mutes a specific Sentinel alert or category (e.g., `battery`, `offline_node`) so it is hidden from the Proactive Feed. Persisted in `.storage/otis_ai_sentinel_prefs`.
 
 ### Parameters:
 * `anomaly_id` *(string, optional)*: Specific anomaly ID to mute.
-* `category` *(string, optional)*: Alert category to mute (`battery`, `offline_node`).
+* `category` *(string, optional)*: Category to mute (`battery`, `offline_node`).
 * `all_in_category` *(boolean, optional)*: When true, mutes all current and future alerts in that category.
 
 ### YAML Example:
@@ -291,11 +349,399 @@ data:
 
 ---
 
-## 16. Service: `otis_ai.create_command_center`
+## 17. Service: `otis_ai.create_command_center`
 
-Creates or updates the non-admin **User Command Center Dashboard** (`/command-center`). Designed for family members and standard User role accounts, it connects Studios (Floor Plan, Media, Security, Climate) and Room views with `require_admin: false` and zero exposure to AI assistant or blueprint editor controls.
+Provisions or refreshes the non-admin **User Command Center Dashboard** (`/command-center`). Generates Studios and Room subviews with `require_admin: false` for family and standard user roles.
 
 ### YAML Example:
 ```yaml
 action: otis_ai.create_command_center
+```
+
+---
+
+## 18. Service: `otis_ai.sync_dashboards`
+
+Synchronizes Studios (Floor Plan, Media, Security, Climate) and Room views across `/command-center` and `/otis-ai` with current Home Assistant entity registries, preserving view 0 card configurations.
+
+### Parameters:
+* `force_overwrite` *(boolean, optional)*: Force overwrite view configurations. Default: `false`.
+
+### YAML Example:
+```yaml
+action: otis_ai.sync_dashboards
+data:
+  force_overwrite: false
+```
+
+---
+
+## 19. Service: `otis_ai.execute_macro`
+
+Executes a multi-step smart home macro sequence with pre-flight safety validation and prior state snapshotting.
+
+### Parameters:
+* `macro_name` *(string, required)*: Built-in macro template (`movie_night`, `goodnight`, `party_mode`, `lockdown`, `welcome_home`, `energy_saver`).
+* `target_area` *(string, optional)*: Scoped target area (e.g. `theater`, `master_bedroom`).
+
+### YAML Example:
+```yaml
+action: otis_ai.execute_macro
+data:
+  macro_name: "movie_night"
+  target_area: "theater"
+```
+
+---
+
+## 20. Service: `otis_ai.rollback_macro`
+
+Rolls back the most recently executed macro (or specified macro ID), restoring all altered entities back to their exact prior operational states.
+
+### Parameters:
+* `macro_id` *(string, optional)*: Specific macro execution ID to roll back. If omitted, rolls back the most recent macro.
+
+### YAML Example:
+```yaml
+action: otis_ai.rollback_macro
+```
+
+---
+
+## 21. Service: `otis_ai.list_macros`
+
+Returns the catalogue of available macro templates and the execution history stack with timestamps and altered entities count.
+
+### YAML Example:
+```yaml
+action: otis_ai.list_macros
+response_variable: macros
+```
+
+---
+
+## 22. Service: `otis_ai.audio_handoff`
+
+Transfers or mirrors playing audio between rooms across multi-zone matrix amplifiers (e.g. Control4) using spatial topology.
+
+### Parameters:
+* `source_area` *(string, required)*: Origin area ID or name.
+* `target_area` *(string, required)*: Destination area ID or name.
+* `mode` *(string, optional)*: Routing mode (`handoff` to transfer and power down source, `follow` / `mirror` to expand multi-room playback). Default: `handoff`.
+* `idle_power_guard` *(boolean, optional)*: Automatically power down idle amplifier zones. Default: `true`.
+
+### YAML Example:
+```yaml
+action: otis_ai.audio_handoff
+data:
+  source_area: "living_room"
+  target_area: "patio"
+  mode: "handoff"
+```
+
+---
+
+## 23. Service: `otis_ai.media_follow_me`
+
+Evaluates real-time presence sensors and dynamically follows user audio playback into newly occupied rooms.
+
+### Parameters:
+* `target_area` *(string, optional)*: Destination area. If omitted, auto-detected from newest presence.
+
+### YAML Example:
+```yaml
+action: otis_ai.media_follow_me
+data:
+  target_area: "kitchen"
+```
+
+---
+
+## 24. Service: `otis_ai.release_idle_sources`
+
+Audits multi-zone matrix amplifier channels and powers down unmonitored zones where playback has ceased.
+
+### Parameters:
+* `idle_threshold_minutes` *(integer, optional)*: Minimum idle duration before zone release. Default: `15`.
+
+### YAML Example:
+```yaml
+action: otis_ai.release_idle_sources
+data:
+  idle_threshold_minutes: 10
+```
+
+---
+
+## 25. Service: `otis_ai.notify_voice`
+
+Delivers presence-aware voice TTS announcements dynamically routed only to currently occupied rooms via `notify_router`.
+
+### Parameters:
+* `message` *(string, required)*: Spoken text message.
+* `area_id` *(string, optional)*: Specific target room. If omitted, auto-routes to occupied rooms.
+* `title` *(string, optional)*: Notification title.
+
+### YAML Example:
+```yaml
+action: otis_ai.notify_voice
+data:
+  message: "Perimeter gate motion detected."
+  title: "Security Alert"
+```
+
+---
+
+## 26. Service: `otis_ai.get_energy_summary`
+
+Discovers electrical power meters, live wattages, solar inverter generation, battery storage levels, and current TOU grid tariff period.
+
+### YAML Example:
+```yaml
+action: otis_ai.get_energy_summary
+response_variable: energy_summary
+```
+
+---
+
+## 27. Service: `otis_ai.load_shed`
+
+Drives dynamic load shedding during grid peak hours or battery discharge, deferring Tier 1 (EV chargers, pool pumps, water heaters) or Tier 2 (climate setback, entertainment amplifiers).
+
+### Parameters:
+* `tier` *(integer, optional)*: Load tier to shed (`1` = deferrable appliances, `2` = comfort/climate). Default: `1`.
+
+### YAML Example:
+```yaml
+action: otis_ai.load_shed
+data:
+  tier: 1
+```
+
+---
+
+## 28. Service: `otis_ai.restore_shed_loads`
+
+Restores previously shedded appliances, EV chargers, and thermostat setpoints back to their pre-shed configurations.
+
+### Parameters:
+* `tier` *(integer, optional)*: Load tier to restore (`1` or `2`). If omitted, restores all tiers.
+
+### YAML Example:
+```yaml
+action: otis_ai.restore_shed_loads
+data:
+  tier: 1
+```
+
+---
+
+## 29. Service: `otis_ai.get_presence_states`
+
+Returns fused room occupancy probability states (0.0 to 1.0) synthesized from mmWave micro-radar, PIR motion sensors, media playback, and BLE beacon RSSI.
+
+### YAML Example:
+```yaml
+action: otis_ai.get_presence_states
+response_variable: presence_states
+```
+
+---
+
+## 30. Service: `otis_ai.analyze_camera`
+
+Captures a live snapshot from a security camera, executes deduplication across multi-stream camera channels (main/sub/clear/fluent), and evaluates scene context via Gemini Vision.
+
+### Parameters:
+* `camera_entity_id` *(string, required)*: Camera entity ID.
+* `prompt` *(string, optional)*: Custom visual prompt override.
+
+### YAML Example:
+```yaml
+action: otis_ai.analyze_camera
+data:
+  camera_entity_id: "camera.frontdoor"
+  prompt: "Is a delivery package or person present on the porch?"
+response_variable: camera_analysis
+```
+
+---
+
+## 31. Service: `otis_ai.evaluate_contextual_alerts`
+
+Audits perimeter access points against occupancy and darkness baselines (e.g., garage doors open while away, exterior gates left ajar after sunset).
+
+### YAML Example:
+```yaml
+action: otis_ai.evaluate_contextual_alerts
+response_variable: perimeter_alerts
+```
+
+---
+
+## 32. Service: `otis_ai.mine_habits`
+
+Mines Home Assistant's SQLite recorder database (`home-assistant_v2.db`) in read-only mode to extract recurring trigger-action sequences and generate native routine proposals.
+
+### Parameters:
+* `days` *(integer, optional)*: Historical lookback window in days. Default: `14`.
+* `min_occurrences` *(integer, optional)*: Minimum recurrence threshold. Default: `3`.
+
+### YAML Example:
+```yaml
+action: otis_ai.mine_habits
+data:
+  days: 14
+  min_occurrences: 3
+response_variable: mined_habits
+```
+
+---
+
+## 33. Service: `otis_ai.get_circadian_curves`
+
+Computes adaptive solar circadian lighting curves (color temperature and brightness percentage) and seasonal HVAC curves tailored to your latitude and current sun elevation.
+
+### YAML Example:
+```yaml
+action: otis_ai.get_circadian_curves
+response_variable: circadian_curves
+```
+
+---
+
+## 34. Service: `otis_ai.audit_habit_deviations`
+
+Audits active home state against learned behavioral baselines to detect pattern anomalies (e.g. Missed bedtime routine with exterior lights on and unlocked perimeter doors late at night).
+
+### YAML Example:
+```yaml
+action: otis_ai.audit_habit_deviations
+response_variable: habit_deviations
+```
+
+---
+
+## 35. Service: `otis_ai.audit_unassigned_entities`
+
+Audits entity and device registries for unassigned rooms, computing heuristic spatial match scores (0.0 to 1.0) and human-readable rationales.
+
+### Parameters:
+* `min_confidence` *(float, optional)*: Minimum confidence threshold. Default: `0.85`.
+
+### YAML Example:
+```yaml
+action: otis_ai.audit_unassigned_entities
+data:
+  min_confidence: 0.85
+response_variable: commissioning_audit
+```
+
+---
+
+## 36. Service: `otis_ai.auto_commission_entities`
+
+Executes 1-click autonomous room assignment for all unassigned entities and parent devices meeting the confidence threshold.
+
+### Parameters:
+* `min_confidence` *(float, optional)*: Minimum confidence threshold for auto-commissioning. Default: `0.85`.
+
+### YAML Example:
+```yaml
+action: otis_ai.auto_commission_entities
+data:
+  min_confidence: 0.85
+```
+
+---
+
+## 37. Service: `otis_ai.register_federated_node`
+
+Registers a remote Home Assistant edge instance (e.g. Guest House, Workshop, Camper / Marine node) into the local node federation registry.
+
+### Parameters:
+* `node_id` *(string, required)*: Unique slug identifier for the remote node.
+* `name` *(string, required)*: Friendly display name.
+* `host` *(string, required)*: IP address or hostname.
+* `port` *(integer, optional)*: HTTP port. Default: `8123`.
+* `token` *(string, optional)*: Long-Lived Access Token for authentication.
+* `ssl` *(boolean, optional)*: Use HTTPS. Default: `false`.
+* `enabled` *(boolean, optional)*: Enable state synchronization. Default: `true`.
+
+### YAML Example:
+```yaml
+action: otis_ai.register_federated_node
+data:
+  node_id: "guest_house"
+  name: "Guest House Outbuilding"
+  host: "10.0.12.247"
+  port: 8123
+  token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  ssl: false
+  enabled: true
+```
+
+---
+
+## 38. Service: `otis_ai.remove_federated_node`
+
+Deregisters a remote Home Assistant instance from the federation registry and clears its cached state machines.
+
+### Parameters:
+* `node_id` *(string, required)*: Identifier of the node to remove.
+
+### YAML Example:
+```yaml
+action: otis_ai.remove_federated_node
+data:
+  node_id: "guest_house"
+```
+
+---
+
+## 39. Service: `otis_ai.sync_federated_nodes`
+
+Synchronizes state machines from all registered satellite nodes into local namespaced entities (`federated.<node_id>.<entity_id>`) and tracks round-trip network latency.
+
+### Parameters:
+* `node_id` *(string, optional)*: Target specific node, or omit to synchronize all active nodes.
+
+### YAML Example:
+```yaml
+action: otis_ai.sync_federated_nodes
+```
+
+---
+
+## 40. Service: `otis_ai.call_remote_service`
+
+Dispatches a service call to be executed on a remote federated Home Assistant edge node.
+
+### Parameters:
+* `node_id` *(string, required)*: Target remote node ID.
+* `domain` *(string, required)*: Service domain (e.g., `light`, `switch`, `lock`).
+* `service` *(string, required)*: Service name (e.g., `turn_on`, `turn_off`, `lock`).
+* `service_data` *(dict, optional)*: Payload parameters passed to the remote service call.
+
+### YAML Example:
+```yaml
+action: otis_ai.call_remote_service
+data:
+  node_id: "guest_house"
+  domain: "light"
+  service: "turn_off"
+  service_data:
+    entity_id: "light.guest_porch"
+```
+
+---
+
+## 41. Service: `otis_ai.get_federation_status`
+
+Retrieves live health status, network latency (ms), entity counts, and core version across all registered federated edge nodes.
+
+### YAML Example:
+```yaml
+action: otis_ai.get_federation_status
+response_variable: federation_status
 ```
