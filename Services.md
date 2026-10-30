@@ -1,6 +1,6 @@
 # 🏷️ Services Reference Guide
 
-This page is the definitive technical reference for all **41 services** registered by **Otis AI Companion** in Home Assistant (`services.yaml`).
+This page is the definitive technical reference for all **43 services** registered by **Otis AI Companion** in Home Assistant (`services.yaml`).
 
 ---
 
@@ -86,6 +86,12 @@ This page is the definitive technical reference for all **41 services** register
 | `otis_ai.sync_federated_nodes` | Synchronize state machines from all registered satellite nodes. | Synchronized node status. |
 | `otis_ai.call_remote_service` | Execute a Home Assistant service call on a satellite edge node. | Remote execution status. |
 | `otis_ai.get_federation_status` | Retrieve connectivity, latency, entity counts, and version across nodes. | Federation topology status. |
+
+### User Behavioral Rules & Persona Management
+| Service Name | Description | Response Data |
+| :--- | :--- | :--- |
+| `otis_ai.get_user_rules` | Retrieve persisted user behavioral rules, persona guidelines, and onboarding preferences. | Dictionary of user behavioral rules. |
+| `otis_ai.set_user_rules` | Save or update persona profile, autonomy policies, quiet hours, and household instructions. | Persisted rules dictionary. |
 
 ---
 
@@ -744,4 +750,76 @@ Retrieves live health status, network latency (ms), entity counts, and core vers
 ```yaml
 action: otis_ai.get_federation_status
 response_variable: federation_status
+```
+
+---
+
+## 42. Service: `otis_ai.get_user_rules`
+
+Retrieves the currently persisted user behavioral rules, persona guidelines, quiet hours settings, autonomy safeguards, and onboarding completion status from `.storage/otis_ai_rules`.
+
+### Response Data:
+Returns a dictionary containing:
+* `onboarding_completed` *(boolean)*: Whether initial onboarding wizard was completed.
+* `persona` *(string)*: Active persona profile (`concierge`, `butler`, `minimalist`, `custom`).
+* `persona_name` *(string)*: Name of the persona assistant (default: `Otis`).
+* `tone` *(string)*: Conversational style (`friendly`, `formal`, `concise`, `warm`).
+* `response_length` *(string)*: Preferred verbosity (`concise`, `balanced`, `detailed`).
+* `autonomy_level` *(string)*: Autonomy policy (`strict`, `balanced`, `high`).
+* `require_lock_confirmation` *(boolean)*: Explicit confirmation required for smart door deadbolts.
+* `require_security_confirmation` *(boolean)*: Explicit confirmation required for security alarms.
+* `quiet_hours_enabled` *(boolean)*: Quiet hours active.
+* `quiet_hours_start` *(string)*: Quiet hours start time in HH:MM (e.g. `22:00`).
+* `quiet_hours_end` *(string)*: Quiet hours end time in HH:MM (e.g. `07:00`).
+* `quiet_hours_volume` *(integer)*: Maximum volume cap percentage (0–100%) during quiet hours.
+* `preferred_speaker` *(string)*: Entity ID of preferred nighttime feedback speaker.
+* `custom_instructions` *(string)*: Custom plain-text household rules injected into prompts.
+
+### YAML Example:
+```yaml
+action: otis_ai.get_user_rules
+response_variable: user_rules
+```
+
+---
+
+## 43. Service: `otis_ai.set_user_rules`
+
+Saves or updates user behavioral rules, persona guidelines, autonomy safeguards, and custom household instructions to persistent storage.
+
+### Parameters:
+* `rules` *(object, required)*: Key-value map of behavioral preferences to update. Can include any subset of:
+  * `persona` *(string)*: `concierge`, `butler`, `minimalist`, or `custom`.
+  * `persona_name` *(string)*: Friendly persona name.
+  * `tone` *(string)*: `friendly`, `formal`, `concise`, or `warm`.
+  * `response_length` *(string)*: `concise`, `balanced`, or `detailed`.
+  * `autonomy_level` *(string)*: `strict`, `balanced`, or `high`.
+  * `require_lock_confirmation` *(boolean)*: Require confirmation for lock actuators.
+  * `require_security_confirmation` *(boolean)*: Require confirmation for alarm systems.
+  * `quiet_hours_enabled` *(boolean)*: Enable quiet hours volume constraints.
+  * `quiet_hours_start` *(string)*: Start time (e.g. `"22:00"`).
+  * `quiet_hours_end` *(string)*: End time (e.g. `"07:00"`).
+  * `quiet_hours_volume` *(integer)*: Maximum volume percent (0–100).
+  * `preferred_speaker` *(string)*: Target speaker entity ID.
+  * `custom_instructions` *(string)*: Freeform household guidelines.
+  * `onboarding_completed` *(boolean)*: Mark onboarding wizard complete.
+
+### YAML Example:
+```yaml
+action: otis_ai.set_user_rules
+data:
+  rules:
+    persona: "butler"
+    persona_name: "Alfred"
+    tone: "formal"
+    response_length: "concise"
+    autonomy_level: "strict"
+    require_lock_confirmation: true
+    require_security_confirmation: true
+    quiet_hours_enabled: true
+    quiet_hours_start: "22:30"
+    quiet_hours_end: "06:30"
+    quiet_hours_volume: 20
+    custom_instructions: "Address family members formally. Never turn off exterior floodlights when security is armed."
+    onboarding_completed: true
 ```

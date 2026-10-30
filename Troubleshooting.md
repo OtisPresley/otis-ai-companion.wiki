@@ -63,6 +63,41 @@ This guide covers common issues, debugging procedures, and diagnostic steps for 
 
 ---
 
+### 6. Groq or OpenAI Returns HTTP 413 "Payload Too Large"
+* **Symptom**: Assist Co-Pilot returns an error: *"Primary AI agent returned provider error: HTTP 413 (Payload Too Large)"*.
+* **Fix**:
+  - Update Otis AI Companion to v1.11.10 or newer. Otis AI automatically compacts entity representations and strips static topology on subsequent turns (`turn > 1`).
+  - Configure a secondary fallback agent (such as Google Generative AI / Gemini) in the Options Flow. Otis AI will automatically and transparently fail over in <200ms when payload or rate limit errors occur.
+  - In Home Assistant **Settings → Voice Assistants → Assist**, ensure conversation agent exposure is restricted to actionable entities rather than passing all background diagnostic entities.
+
+---
+
+### 7. User Behavioral Rules & Onboarding Modal Re-Triggering
+* **Symptom**: The first-run onboarding banner (`Welcome to Otis AI Companion!`) continues to appear or you want to change persona rules.
+* **Fix**:
+  - Click the **`⚙️ Rules`** chip in the Studio Launchpad (Row 1) at any time.
+  - Review your persona, tone, response length, and autonomy settings, then click **Save Guidelines**. This sets `onboarding_completed: true` in `.storage/otis_ai_rules` and dismisses the first-run callout banner.
+  - You can also invoke `otis_ai.set_user_rules` directly with `data: { rules: { onboarding_completed: true } }`.
+
+---
+
+### 8. Command Center Weather & Calendar Glance Strip Missing or Empty
+* **Symptom**: Weather or calendar strip does not show data on the Command Center home view.
+* **Fix**:
+  - Verify that a valid weather entity exists (e.g. `weather.home` from NWS, Open-Meteo, or AccuWeather). Otis AI defaults to `weather.home` and falls back to any available entity in the `weather` domain.
+  - Ensure calendar integration (e.g. Google Calendar, CalDAV, Local Calendar) has at least one active entity in the `calendar` domain with read access.
+  - Run the `otis_ai.sync_dashboards` service with `data: { force_overwrite: false }` to refresh dashboard cards against active registries without overwriting custom dashboard edits.
+
+---
+
+### 9. Floor Plan Device Pins Misaligned on Wall Tablets or Rotated Screens
+* **Symptom**: Pins appear shifted or detached from their rooms after rotating a tablet or resizing a browser window.
+* **Fix**:
+  - Otis AI Companion v1.11.13 uses native SVG `getScreenCTM().inverse()` matrix transforms with a dual `ResizeObserver`. Hard refresh your browser cache (`Ctrl + F5` or `Cmd + Shift + R`) to ensure the latest card script (`otis-companion-card.js`) is running.
+  - If a pin was manually nudged to incorrect coordinates, click **✏️ Edit Floor Plan** in the card toolbar, tap the pin to open the **Pin Inspector Modal**, and adjust its X/Y coordinates or click **Remove Pin** and re-add it from **➕ Add Entity**.
+
+---
+
 ## 📋 Enabling Debug Logging
 
 To capture detailed trace logs for Otis AI Companion, add the following to your `/config/configuration.yaml`:

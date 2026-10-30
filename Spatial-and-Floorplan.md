@@ -112,6 +112,12 @@ In addition to automated video walkthrough compilation, Otis AI includes a real-
   - **Vector Blueprint Rendering**: Blueprints are served with timestamp cache-busting query strings (`/local/otis_floorplan.svg?v={mtime}`) and standard XML headers for reliable WebKit and Chromium rendering.
   - **Clickable Room Labels**: Styled room title labels navigate instantly to dedicated room subviews (`/{dashboard_url}/area_{slug}`).
   - **Live State Badges & Toggles**: Interactive light toggles (`state-icon`), outlet/switch toggles (`state-icon`), and climate badges (`state-badge`) placed over each room on the blueprint for full household control without exposing admin tools.
+* **Zero-Drift Dynamic Pin Tracking & Matrix Transforms**:
+  - Device pins and interactive badges calculate their visual positioning via native SVG Current Transformation Matrix (`getScreenCTM().inverse()`) transforms.
+  - A dual `ResizeObserver` monitors both the outer Lovelace card container and the inner SVG canvas element. When window dimensions shift, tablets rotate between portrait/landscape, or panels collapse, the matrix recalculates instantly—ensuring device pins remain pixel-locked to their exact architectural room locations without coordinate drift.
+* **Native `ha-state-icon` Badges**:
+  - Device pins render using Home Assistant's native `<ha-state-icon>` components rather than static SVGs or emoji text.
+  - Automatically inherit live state colors (e.g. glowing amber/yellow for active lights, theme-accented toggles for switches) and respect custom entity icon overrides.
 * **Live Drag-and-Drop Pin Repositioning (Admin / Owner Only)**:
   - Restricted to Home Assistant Admins and Owners (`is_admin` / `is_owner`). Normal users have a clean, read-only viewing and control surface.
   - Click **✏️ Edit Floor Plan** in the card toolbar (or toggle dashboard edit mode).

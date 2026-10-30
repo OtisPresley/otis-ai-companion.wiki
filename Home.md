@@ -22,6 +22,7 @@ This wiki is your complete documentation for:
 - 👁️ The **Multi-Modal Vision & Presence Intelligence Subsystem**
 - 🔄 The **Habit Mining, Behavioral Modeling & Circadian Curves Engine**
 - 🌐 The **Autonomous Commissioning & Multi-Node Federation Hub**
+- ⚙️ The **User Behavioral Rules & Persona Customization Engine**
 
 ---
 
@@ -29,8 +30,8 @@ This wiki is your complete documentation for:
 
 Otis AI Companion replaces fragile Jinja2 templates, hardcoded entity mappings, and rigid automations with a local-first, proactive intelligence engine:
 
-* 🗺️ **Zero-Hardcoding Spatial Graph & Canvas Editor (Phases 1 & 4)**: Discovers all areas, devices, and entities dynamically. Maintains a physical topological adjacency graph with Breadth-First Search (BFS) pathfinding between rooms. Full visual canvas editor (`mode: "floorplan_studio"`) with drag-and-drop pin repositioning and interactive boundary resizing.
-* 🎨 **Dynamic AI Themes Studio (Phase 2)**: Natural language theme generator synthesizing modern CSS variables with instant zero-profile-switching live activation and robust dark/light contrast.
+* 🗺️ **Zero-Hardcoding Spatial Graph & Canvas Editor (Phases 1 & 4)**: Discovers all areas, devices, and entities dynamically. Maintains a physical topological adjacency graph with Breadth-First Search (BFS) pathfinding between rooms. Full visual canvas editor (`mode: "floorplan_studio"`) with dynamic SVG matrix transforms (`getScreenCTM()`), dual `ResizeObserver`, drag-and-drop pin repositioning, and interactive boundary resizing.
+* 🎨 **Dynamic AI Themes Studio (Phase 2)**: Natural language theme generator synthesizing modern CSS variables with instant zero-profile-switching live activation, live STT voice microphone input with animated waveform equalizer, and robust dark/light contrast.
 * 🛡️ **Otis Sentinel Watchdog & Self-Healing (Phase 3)**: Continuous background telemetry watchdog monitoring battery depletion, short-cycling climate compressors, unattended garage doors, and failed integrations with 1-click atomic remediation.
 * ⚡ **Dynamic Macro Orchestrator & Assist Pipelines (Phase 5)**: Multi-step atomic lifestyle macros (Movie Night, Goodnight, Party Mode, Lockdown) with prior state snapshotting, pre-flight safety gates, and 1-click state rollback.
 * 🔊 **Voice Feedback & Dynamic Audio Follow-Me (Phase 6)**: Presence-based TTS notifications (`notify_router`) and seamless multi-room audio handoff across matrix amplifiers (e.g. Control4) with idle amplifier power guards.
@@ -38,7 +39,9 @@ Otis AI Companion replaces fragile Jinja2 templates, hardcoded entity mappings, 
 * 👁️ **Multi-Modal Vision & Presence Intelligence (Phase 8)**: Multi-sensor room occupancy fusion combining mmWave radar, PIR, media playback, and micro-BLE beacons; RTSP camera stream deduplication and Gemini Vision anomaly detection.
 * 🔄 **Self-Supervised Habit Learning & Behavioral Modeling (Phase 9)**: Non-blocking SQLite recorder habit sequence mining, habit deviation guards (e.g. missed bedtime routine), and dynamic circadian lighting & seasonal temperature curves.
 * 🌐 **Autonomous Home Commissioning & Multi-Node Federation (Phase 10)**: Zero-config heuristic spatial assignment for unassigned entities and multi-instance Home Assistant edge node synchronization with remote service orchestration.
-* 💬 **Assist AI Co-Pilot with Real-Time Audio Streaming**: Interactive multi-turn chat co-pilot (`otis_ai.chat`) with direct Web Speech microphone input, 5-bar animated audio waveform visualizer, and instant Markdown live preview.
+* ⚙️ **User Behavioral Rules & Interactive Onboarding (Roadmap Item 7)**: Persistent persona engine (`rules_manager.py`) governing assistant personality (Concierge, Butler, Minimalist, Custom), conversational tone, response verbosity, autonomy safeguards (explicit deadbolt/alarm confirmations), quiet hours volume limiting, and custom household rules with dynamic prompt injection into Assist.
+* ⛅ **Command Center Home View Resilience**: Weather forecast (`weather.home`) and calendar agenda glance strip seamlessly integrated between Studios and Rooms. Automatic direct registry fallback and storage overwrite guards for all 16 room and area subviews.
+* 💬 **Assist AI Co-Pilot with Real-Time Audio Streaming & Failover**: Interactive multi-turn chat co-pilot (`otis_ai.chat`) with direct Web Speech microphone input, 5-bar animated audio waveform visualizer, instant Markdown live preview, compacted entity representations resolving Groq HTTP 413, and automated failover cascade across Google Generative AI / Gemini.
 
 ---
 
@@ -57,6 +60,7 @@ Otis AI Companion is architected as an asynchronous, non-blocking pipeline divid
 | Subsystem | Primary Python Module | Key Responsibilities |
 | :--- | :--- | :--- |
 | **Discovery & Maturity** | `__init__.py` (`DiscoveryEngine`) | Scans registries, calculates 0–100 maturity score, detects orphans, filters disabled/unavailable entities. |
+| **Behavioral Rules & Persona** | `rules_manager.py` | Persists persona profiles, autonomy gates, quiet hours volume limiting, and dynamic prompt injection. |
 | **Spatial Graph & Floorplan** | `spatial_manager.py`, `floorplan_parser.py` | Maps physical room adjacencies, processes video walkthroughs, renders interactive SVG floor plans. |
 | **Themes Studio** | `theme_manager.py` | Natural language theme synthesizer, CSS variable generation, live profile theme application. |
 | **Sentinel Watchdog** | `sentinel_manager.py` | Detects climate short-cycling, battery depletion, unsecured perimeter locks, and failing integrations. |
@@ -75,6 +79,7 @@ Otis AI Companion is architected as an asynchronous, non-blocking pipeline divid
 
 - **Get Started**: Follow the [Installation & Prerequisites](Installation) guide.
 - **Configure Providers**: Learn about LLM and system options in [Integration Configuration](Integration-Configuration).
+- **Customize Persona & Rules**: Configure household guidelines and quiet hours in [User Rules & Onboarding](User-Behavioral-Rules-and-Onboarding).
 - **Create Your Floor Plan**: Record a walkthrough video using the [Spatial Topology & Floor Plan](Spatial-and-Floorplan) guide.
 - **Understand Habit Mining**: Explore routine discovery in [Automation & Habit Mining](Automation-and-Habit-Mining).
 - **Explore Energy Studio**: Read about TOU tariffs and load shedding in [Energy & Load Orchestration](Energy-and-Load-Orchestration).

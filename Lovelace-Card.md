@@ -56,15 +56,28 @@ views:
 ## 🧭 Interactive Tabs & Navigation
 
 ### 🚀 Studio & Room Subviews Launchpad
-Located directly above the main tab bar, the card organizes navigation into two dedicated visual rows:
-* **Row 1 — Studios**:
+Located directly above the main tab bar, the card organizes navigation into dedicated visual rows:
+
+* **First-Run Onboarding Banner**:
+  * If user behavioral rules have not yet been customized, a prominent callout banner appears across the top of the card:
+    > ⚙️ **Welcome to Otis AI Companion!** Customize Otis's persona, tone, quiet hours, and household rules to fit your home. `[ ✨ Set Up Rules ]`
+  * Clicking the button opens the 4-tab interactive Onboarding & Rules wizard immediately.
+
+* **Row 1 — Studios & Rules**:
   * 🎵 **Media Studio** (`/otis-ai/media`): Multi-zone matrix amplifier routing, upstream audio streamer bridges, and cinema displays.
   * 🛡️ **Security Center** (`/otis-ai/security`): Alarm panel controls, smart locks, garage doors, live cameras, and presence sensors.
   * 🌡️ **Climate & Pool** (`/otis-ai/climate`): HVAC thermostats, ceiling fans, pool equipment telemetry, and sleep comfort.
   * 🗺️ **Floor Plan** (`/otis-ai/floorplan` & `/command-center/floorplan`): Full-page native Lovelace `picture-elements` control surface rendering the architectural blueprint with live interactive light/switch toggles, climate badges, and room navigation labels.
-  * 🎨 **Themes**: Opens the Dynamic AI Theme Studio modal for collaborative styling and 1-click theme switching.
+  * 🎨 **Themes**: Opens the Dynamic AI Theme Studio modal for collaborative styling and 1-click theme switching, featuring Web Speech microphone input with live 5-bar animated equalizer.
+  * ⚙️ **Rules** (`⚙️ Rules`): Launches the 4-tab interactive User Behavioral Rules modal to configure persona (Concierge, Butler, Minimalist, Custom), tone, response length, autonomy safeguards, quiet hours, and custom household rules.
+
+* **Glance Strip — Weather & Calendar**:
+  * Seamlessly positioned between Studios and Rooms on the Command Center home view.
+  * ⛅ **Weather Forecast**: Live temperature, weather state badge, humidity, and forecast from `weather.home` (or primary weather entity).
+  * 📅 **Calendar Glance**: Live upcoming agenda events from configured calendar entities.
+
 * **Row 2 — Dynamic Rooms**:
-  * 📍 **Dynamic Room Subviews** (`/otis-ai/area_<slug>` & `/command-center/area_<slug>`): Arranged on a dedicated row beneath Studios, generated dynamically with contextual room icons for each registered area with active entities, categorized with high-intelligence filters into Lighting, Power & Outlets, Pool & Spa Controls, Media & Audio, Climate & Comfort, Access & Covers, Cameras (deduplicated), and Occupancy & Sensors.
+  * 📍 **Dynamic Room Subviews** (`/otis-ai/area_<slug>` & `/command-center/area_<slug>`): Arranged on a dedicated row beneath Studios and the glance strip, generated dynamically with contextual room icons for each registered area with active entities, categorized with high-intelligence filters into Lighting, Power & Outlets, Pool & Spa Controls, Media & Audio, Climate & Comfort, Access & Covers, Cameras (deduplicated), and Occupancy & Sensors.
 
 > [!TIP]
 > **Native Zero-Reload Back Navigation**  
@@ -95,7 +108,10 @@ Located directly above the main tab bar, the card organizes navigation into two 
 
 ### 4. 🗺️ Interactive SVG Floor Plan
 * **Multi-Floor Zone Pills**: Toggle between `All Floors`, `Ground & Outdoor`, `Upper Level`, and `Outdoor Only`.
+* **Zero-Drift Dynamic Pin Matrix Transforms**: Uses native SVG CTM (`getScreenCTM()`) matrix calculations with dual `ResizeObserver` tracking both the container element and the SVG viewport, ensuring device pins remain pixel-locked to their architectural coordinates across arbitrary window resizing, tablet rotation, and scaling.
+* **Native `ha-state-icon` Rendering**: Pins render using Home Assistant's native icon components with live state reflection, color gradients, and domain-specific styling.
 * **Interactive Device Badges**: Click any light or switch badge in the floor plan to toggle the physical entity immediately.
+* **Pin Inspector Modal & Drag-and-Drop Repositioning**: Admins can drag pins across the canvas or click them to open the Pin Inspector for coordinate nudging or removal.
 * **Room Inspection Drawers**: Click room boundaries to view all devices, climate sensors, and states for that area.
 * **Walkthrough Modal**: Drag-and-drop video upload to re-transcribe or re-generate floor plans.
 

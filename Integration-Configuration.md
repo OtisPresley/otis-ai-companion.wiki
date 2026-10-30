@@ -26,9 +26,15 @@ Otis AI integrates directly with Home Assistant's native `assist_pipeline` and `
 </p>
 
 ### Configuration Parameters:
-* **Primary Conversation Agent**: Select the primary agent (e.g. `conversation.google_generative_ai`). This agent is used for conversational intent parsing, walkthrough audio transcription, and habit routine synthesis.
-* **Fallback Cascade**: Select secondary and tertiary fallback conversation agents. If the primary provider encounters a network timeout, quota exceeded (HTTP 429), or service interruption (HTTP 503), Otis AI automatically re-routes the prompt to the secondary agent transparently in &lt;200ms.
+* **Primary Conversation Agent**: Select the primary agent (e.g. `conversation.google_generative_ai` or Groq via `conversation.openai_conversation`). This agent is used for conversational intent parsing, walkthrough audio transcription, and habit routine synthesis.
+* **Fallback Cascade**: Select secondary and tertiary fallback conversation agents. If the primary provider encounters a network timeout, quota exceeded (HTTP 429), payload limits (HTTP 413), or provider service interruption (HTTP 503), Otis AI automatically re-routes the prompt to the secondary agent transparently in <200ms.
 * **Multi-Turn Context Window**: Number of conversation turns remembered in the interactive co-pilot session (default: `10`).
+
+### Context Window Compaction & Groq HTTP 413 Prevention:
+When using ultra-fast LLMs with tight request payload limits (such as Groq's 8k–128k context windows or free-tier rate limits), large smart home installations with hundreds of entities can exceed maximum request sizes. Otis AI implements multi-tiered context optimization:
+* **Turn-Aware Spatial Injection**: Full spatial topology and entity registries are provided on Turn 1 to establish architectural understanding. On subsequent turns (`turn > 1`), Otis AI strips repetitive static registry dumps and injects a compact continuation prompt, preserving memory while reducing token payload by >80%.
+* **Compacted Entity Representations**: Actuators and sensors are grouped by room archetype and domain rather than serialized as raw JSON objects, preventing Groq `HTTP 413 (Payload Too Large)` errors.
+* **Dynamic User Rules Injection**: Behavioral rules (persona, tone, verbosity, autonomy gates, and quiet hours) are compiled into a compact, token-efficient system instruction block injected at the beginning of each conversation turn.
 
 ### Supported Conversation Providers & Setup:
 | Provider | HA Integration Domain | Setup Notes & Endpoints | Free Tier / Cost |

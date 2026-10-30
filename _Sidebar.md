@@ -5,6 +5,7 @@
 ## 🚀 Getting Started
 - 📦 [Installation & Prerequisites](Installation)
 - ⚙️ [Integration Configuration](Integration-Configuration)
+- 🎭 [User Rules & Onboarding](User-Behavioral-Rules-and-Onboarding)
 
 ## 🧠 Core Subsystems
 - 🗺️ [Spatial Topology & Floor Plan](Spatial-and-Floorplan)
