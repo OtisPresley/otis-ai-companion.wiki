@@ -26,22 +26,41 @@ Otis AI replaces this with **Dynamic Presence-Based Audio Routing** (`notify_rou
 
 ---
 
-## 🎛️ Multi-Zone Matrix Audio & Control4 Topology
+## 🎛️ Multi-Zone Matrix Audio Architecture & Hardware Presets
 
-For homes equipped with multi-zone matrix audio systems (such as Control4 8-Zone / 16-Zone amplifiers or Dayton/Monoprice matrix units):
+Otis AI features a vendor-agnostic, capability-driven multi-zone matrix amplifier engine (`matrix_presets.py`). It dynamically discovers matrix hardware without hardcoded single-vendor biases, supporting standard Home Assistant `media_player` platforms.
+
+<!-- IMAGE PLACEHOLDER: [Lovelace Capabilities tab displaying the active Multi-Zone Matrix Amplifier Hardware Profile, output zones, and shared audio sources] -->
+
+### Supported First-Class Matrix Amplifier Presets:
+| Preset Key | Hardware / Vendor Profile | Supported Integrations / Platforms | Typical Channels & Features |
+| :--- | :--- | :--- | :--- |
+| **`universal`** | Universal Multi-Zone Matrix | `generic`, `universal`, standards-based | Any multi-zone cluster sharing `source_list` or matrix entity patterns |
+| **`russound`** | Russound MCA / RIO / RNET / MBX | `russound_rio`, `russound_rnet`, `russound` | MCA-C3, MCA-C5, MCA-66, MCA-88, MBX streamer controllers |
+| **`monoprice`** | Monoprice 6-Zone / Dayton Audio | `monoprice`, `daytonaudio`, `dax66` | MPR-6ZHMA 6-Zone Whole-Home Audio & DAX66 6x6 matrix controllers |
+| **`snapone_episode`** | Snap One / Episode / Triad | `snapone`, `episode`, `binary`, `triad` | Episode Response DSP Matrix Amplifiers & Triad AMS audio systems |
+| **`control4`** | Control4 Multi-Zone Matrix | `control4`, `control4_mediaplayer` | Control4 4-Zone, 8-Zone, and 16-Zone Matrix Amplifiers |
+| **`htd`** | HTD Whole-Home Audio (Lync / MC-66) | `htd`, `htd_mc`, `htd_lync` | HTD Lync 6/12, Mid-Level MC-66 & MCA-66 controllers |
+| **`audiocontrol`** | AudioControl Director / Anthem | `audiocontrol`, `anthemav`, `savant` | AudioControl Director DSP Network Amplifiers & Anthem multi-room systems |
 
 ### 1. Matrix Topology Discovery
 Otis AI's `_discover_media_topology()` automatically indexes:
-* All physical amplifier zone outputs (e.g. `matrix_amp_1_kitchen`, `matrix_amp_1_patio`, `matrix_amp_1_study`).
-* Shared audio sources (`Bridge`, `Gym Bridge`, `Home Assistant`, `Server`).
-* Upstream streaming devices (Apple AirPlay, Spotify Connect, Wiim, Bluesound).
+* All physical amplifier zone outputs across active rooms (e.g., Patio, Kitchen, Great Room, Study).
+* Shared input audio sources (e.g., `Stream 1`, `Media Player`, `AirPlay`, `Turntable`, `TV Audio`).
+* Upstream streaming bridge devices (Music Assistant / MASS, Apple AirPlay, Wiim, Bluesound, Chromecast, Plex).
+* Cinema and TV display zones (Sony Bravia, Apple TV, Nvidia Shield, Roku, Fire TV, and AVR receivers).
 
-### 2. Proactive Idle Power Guard
+### 2. Intelligent Multi-Room Follow-Me Handoff
+Allows continuous audio flow as residents walk between rooms:
+* **Handoff Mode** (`otis_ai.audio_handoff`): Routes active playback and volume to the newly occupied room, powering off the departed room.
+* **Follow Mode** (`otis_ai.audio_handoff` with `mode: "follow"`): Broadcasts audio to the newly occupied room while keeping the originating room active for whole-home party or entertaining mode.
+
+### 3. Proactive Idle Power Guard
 Multi-zone matrix amplifiers draw significant idle power when zones remain unmuted or active without an audio signal:
 * Monitors zone output states and stream playback flags.
 * When playback stops for a configurable timeout (e.g., 10 minutes), Otis AI powers down the amplifier zone to conserve energy and reduce heat in AV racks.
 
-### 3. Cinema & Media Room Coordination
+### 4. Cinema & Media Room Coordination
 Automatically discovers Cinema and TV display zones, proposing integrated scene coordination:
 * **Playback Active**: Automatically dims ambient room lighting to 15%, lowers motorized shades, and routes audio to surround-sound receivers.
 * **Playback Paused**: Ramps lighting smoothly to 50% for intermission.
