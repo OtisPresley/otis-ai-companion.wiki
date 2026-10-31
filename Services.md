@@ -1,6 +1,6 @@
 # 🏷️ Services Reference Guide
 
-This page is the definitive technical reference for all **43 services** registered by **Otis AI Companion** in Home Assistant (`services.yaml`).
+This page is the definitive technical reference for all **46 services** registered by **Otis AI Companion** in Home Assistant (`services.yaml`).
 
 ---
 
@@ -47,13 +47,16 @@ This page is the definitive technical reference for all **43 services** register
 | `otis_ai.rollback_macro` | Roll back most recent macro and restore prior entity states. | Rollback report. |
 | `otis_ai.list_macros` | List built-in macro templates and recent execution history. | Macro catalogue and history. |
 
-### Voice Feedback & Multi-Room Audio Routing
+### Voice Feedback, Audio Routing & Assist Pipeline
 | Service Name | Description | Response Data |
 | :--- | :--- | :--- |
 | `otis_ai.audio_handoff` | Transfer or mirror playing audio between rooms across matrix amplifiers. | Audio routing status. |
 | `otis_ai.media_follow_me` | Dynamically follow user audio into newly occupied rooms. | Follow-me status. |
 | `otis_ai.release_idle_sources` | Power down idle multi-zone amplifier channels and streamers. | Released zones count. |
-| `otis_ai.notify_voice` | Broadcast targeted presence-aware TTS announcement via `notify_router`. | Delivery status. |
+| `otis_ai.notify_voice` | Broadcast targeted presence-aware TTS announcement via `notify_router` with audio ducking and whisper mode. | Delivery status. |
+| `otis_ai.duck_media` | Temporarily attenuate or pause active media playback in targeted/adjacent rooms for voice clarity. | Ducking session report. |
+| `otis_ai.restore_media` | Restore previously ducked or paused media players back to original volume. | Restoration report. |
+| `otis_ai.get_voice_assist_status` | Inspect Home Assistant Assist pipelines, voice satellites, wake words, and quiet hours. | Assist pipeline status. |
 
 ### Energy & Predictive Load Orchestrator
 | Service Name | Description | Response Data |
@@ -481,19 +484,25 @@ data:
 
 ## 25. Service: `otis_ai.notify_voice`
 
-Delivers presence-aware voice TTS announcements dynamically routed only to currently occupied rooms via `notify_router`.
+Delivers presence-aware voice TTS announcements dynamically routed to occupied rooms via `notify_router`, with spatial audio ducking and quiet hours awareness.
 
 ### Parameters:
 * `message` *(string, required)*: Spoken text message.
-* `area_id` *(string, optional)*: Specific target room. If omitted, auto-routes to occupied rooms.
-* `title` *(string, optional)*: Notification title.
+* `area_id` *(string, optional)*: Specific target room. If omitted, auto-routes to occupied rooms or preferred nighttime speaker.
+* `person_entity_id` *(string, optional)*: Person entity whose presence determines target room.
+* `announce` *(boolean, optional)*: Whether to broadcast audible speech. Default: `true`.
+* `duck_media` *(boolean, optional)*: Whether to temporarily duck/attenuate active media playback in the target area during speech. Default: `true`.
+* `duck_duration` *(float, optional)*: Custom duration in seconds to keep playback ducked before automatic restoration.
+* `whisper_mode` *(boolean, optional)*: Enforce quiet hours volume ceiling and whisper speech mode. Default: `false`.
 
 ### YAML Example:
 ```yaml
 action: otis_ai.notify_voice
 data:
   message: "Perimeter gate motion detected."
-  title: "Security Alert"
+  area_id: "living_room"
+  duck_media: true
+  duck_duration: 6.0
 ```
 
 ---
@@ -822,4 +831,74 @@ data:
     quiet_hours_volume: 20
     custom_instructions: "Address family members formally. Never turn off exterior floodlights when security is armed."
     onboarding_completed: true
+```
+
+---
+
+## 44. Service: `otis_ai.duck_media`
+
+Temporarily attenuates (ducks) volume or pauses active media players in targeted rooms (and spatially adjacent rooms) to provide acoustic clarity during voice interaction or announcements.
+
+### Parameters:
+* `areas` *(list/string, optional)*: Specific room(s) to duck. If omitted, ducks all active media players throughout the house.
+* `duck_ratio` *(float, optional)*: Fraction of current volume to maintain (e.g. `0.25` = 25% of active volume). Default: `0.25`.
+* `duck_level` *(float, optional)*: Hard volume ceiling while ducked (e.g. `0.15`). Default: `0.15`.
+* `session_id` *(string, optional)*: Optional custom tracking ID for the ducking session.
+
+### Response Data:
+Returns tracking metadata including `session_id`, `ducked_count`, and array of `ducked_players`.
+
+### YAML Example:
+```yaml
+action: otis_ai.duck_media
+data:
+  areas:
+    - living_room
+  duck_ratio: 0.20
+  duck_level: 0.12
+response_variable: duck_report
+```
+
+---
+
+## 45. Service: `otis_ai.restore_media`
+
+Restores previously ducked media players back to their original recorded volume levels and resumes paused streams.
+
+### Parameters:
+* `session_id` *(string, optional)*: Specific ducking session ID to restore, or omit/pass `'all'` to restore all active sessions.
+
+### Response Data:
+Returns count and list of restored entities.
+
+### YAML Example:
+```yaml
+action: otis_ai.restore_media
+data:
+  session_id: "all"
+response_variable: restore_report
+```
+
+---
+
+## 46. Service: `otis_ai.get_voice_assist_status`
+
+Inspects Home Assistant's native voice stack, returning configured Assist pipelines, preferred pipeline name, voice satellite states, active wake-word models, and quiet hours telemetry.
+
+### Response Data:
+Returns:
+* `total_pipelines` *(integer)*: Total configured Assist pipelines.
+* `preferred_pipeline` *(string)*: Name of the active preferred pipeline.
+* `pipelines` *(list)*: Array of pipeline definitions with conversation, STT, and TTS engines.
+* `satellites` *(list)*: Discovered `assist_satellite` devices with live states.
+* `wake_word_engines` *(list)*: Discovered wake word entities and models.
+* `active_ducking_sessions` *(integer)*: Number of currently active audio ducking sessions.
+* `quiet_hours_active` *(boolean)*: Whether quiet hours are currently in effect.
+* `quiet_hours_volume_cap` *(integer)*: Maximum volume cap percentage.
+* `preferred_speaker` *(string)*: Preferred nighttime feedback entity ID.
+
+### YAML Example:
+```yaml
+action: otis_ai.get_voice_assist_status
+response_variable: voice_status
 ```
