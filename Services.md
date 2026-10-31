@@ -902,3 +902,50 @@ Returns:
 action: otis_ai.get_voice_assist_status
 response_variable: voice_status
 ```
+
+---
+
+## 47. Service: `otis_ai.dismiss_recommendation`
+
+Mutes and dismisses a proactive smart home recommendation card so it remains persistently hidden from the Proactive Feed across browser sessions, app restarts, and Home Assistant Core reboots. Dismissed entries are persisted in `.storage/otis_ai_rules`.
+
+### Parameters:
+* `recommendation_id` *(string, required)*: The unique ID of the recommendation or suggestion to dismiss.
+
+### YAML Example:
+```yaml
+action: otis_ai.dismiss_recommendation
+data:
+  recommendation_id: "reach_level_2_media"
+response_variable: dismiss_result
+```
+
+---
+
+## 48. Service: `otis_ai.restore_recommendation`
+
+Restores a previously dismissed recommendation back into the active Proactive Feed.
+
+### Parameters:
+* `recommendation_id` *(string, required)*: The unique ID of the recommendation to restore.
+
+### YAML Example:
+```yaml
+action: otis_ai.restore_recommendation
+data:
+  recommendation_id: "reach_level_2_media"
+response_variable: restore_result
+```
+
+---
+
+## 49. Service: `otis_ai.reset_dismissed_recommendations`
+
+Clears all dismissed recommendations from backend storage, restoring every hidden suggestion back to the active Proactive Feed.
+
+### YAML Example:
+```yaml
+action: otis_ai.reset_dismissed_recommendations
+response_variable: reset_result
+```
+

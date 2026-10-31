@@ -94,9 +94,14 @@ Located directly above the main tab bar, the card organizes navigation into dedi
 <!-- IMAGE PLACEHOLDER: [Otis AI Companion card on the Status tab showing system maturity dial, room presence badges, active diagnostics, and AI provider health chip] -->
 
 ### 2. ⚡ Proactive Suggestions Feed
-* **Category Filter Pills**: Filter recommendations by `All`, `Lighting`, `Media`, `Security`, `Cleanup`, or `System`.
-* **Priority Sorting**: Sorted dynamically with `High` priority cards pinned to the top.
-* **1-Click Actions**: Execute recommendations with a single click via `otis_ai.apply_suggestion`.
+* **Category Filter Pills**: Filter recommendations by `All`, `Habits & Routines`, `Lighting & Auto`, `Media`, `Security`, `Energy`, `Dashboards`, `Cleanup`, or `System`.
+* **Priority Sorting**: Sorted dynamically with `Critical` and `High` priority cards pinned to the top.
+* **1-Click Execution & "Ignore This" Actions**: Every recommendation card provides a prominent 1-click execute button alongside a sleek **"Ignore this"** action button and a top-right quick-dismiss `✕` control.
+* **Persistent Backend Dismissal**: Dismissed suggestions are persisted directly to Home Assistant backend storage (`.storage/otis_ai_rules`), ensuring hidden recommendations remain muted across browser tabs, mobile apps, and Home Assistant Core reboots.
+* **Show Ignored & Reset Controls**:
+  * An interactive `[ 👁️ Show Ignored (N) ]` toggle and `[ ↺ Reset ]` button appear dynamically in the feed header when any recommendations are dismissed.
+  * Toggling "Show Ignored" reveals dismissed suggestions with an `Ignored` badge, subtle muted opacity, and a 1-click `↺ Restore` button.
+  * Card Editor and Rules Modal (`⚙️ Rules` -> `Dashboard & Layout`) also provide global toggles and reset controls to manage ignored recommendations.
 
 <!-- IMAGE PLACEHOLDER: [Otis AI Companion card on the Suggestions tab showing pending habit automations with priority tags, category filters, and 'Approve' / 'Dismiss' buttons] -->
 
