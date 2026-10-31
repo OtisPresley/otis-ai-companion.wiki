@@ -118,3 +118,13 @@ All discovered routines, entity typo fixes, and automation repairs appear as int
 * Each card shows the exact rationale, affected entities, and a one-click **Apply** button.
 * When clicked, Home Assistant invokes `otis_ai.apply_suggestion`.
 * The YAML file is updated atomically, a timestamped pre-flight backup is stored, and the Home Assistant automation engine reloads the file dynamically with zero downtime.
+
+---
+
+## 🤖 Assist Co-Pilot Cohesive Multi-Item Orchestration
+
+When Otis Assist Co-Pilot designs scripts to elevate Smart Home Maturity (such as a matrix audio router, multi-zone lighting coordinator, or perimeter lockdown flow):
+* **Automatic Existing Automation Updates**: The agent inspects `Existing Automations` and `Existing Scripts` to identify existing rules that should trigger or call the new script.
+* **Multi-YAML Bundling**: Proposes both the coordinator script and any caller/trigger automations together across discrete YAML blocks.
+* **1-Click Atomic Deployment**: When confirmed with "yes" or "apply", Otis writes the script to `scripts.yaml`, safely updates matching automations in `automations.yaml` (matching by ID or alias), and reloads both integrations simultaneously.
+* **Multi-Turn Conversational Memory**: The Co-Pilot maintains rolling conversation history across turns, keeping conversation threads strictly on task without topic drift or lost context.
