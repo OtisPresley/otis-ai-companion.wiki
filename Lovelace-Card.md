@@ -68,7 +68,10 @@ Located directly above the main tab bar, the card organizes navigation into dedi
   * 🛡️ **Security Center** (`/otis-ai/security`): Alarm panel controls, smart locks, garage doors, live cameras, and presence sensors.
   * 🌡️ **Climate & Pool** (`/otis-ai/climate`): HVAC thermostats, ceiling fans, pool equipment telemetry, and sleep comfort.
   * 🗺️ **Floor Plan** (`/otis-ai/floorplan` & `/command-center/floorplan`): Full-page native Lovelace `picture-elements` control surface rendering the architectural blueprint with live interactive light/switch toggles, climate badges, and room navigation labels.
-  * 🎨 **Themes**: Opens the Dynamic AI Theme Studio modal for collaborative styling and 1-click theme switching, featuring Web Speech microphone input with live 5-bar animated equalizer.
+  * 🎨 **Themes**: Opens the Dynamic AI Theme Studio modal for collaborative styling and 1-click theme switching, featuring Web Speech microphone input with live 5-bar animated equalizer. Supports granular **Apply Scope** targeting:
+    * **Current User**: Applies the theme to the active user's session and browser profile.
+    * **Specific User...**: Select any registered Home Assistant user or person from a dropdown to set their profile theme directly (`frontend.user_data_<uid>`) without altering other family members' themes.
+    * **All Users (Global Profile Sync)**: Sets the backend theme and broadcasts the theme across all user profiles simultaneously.
   * ⚙️ **Rules** (`⚙️ Rules`): Launches the 4-tab interactive User Behavioral Rules modal to configure persona (Concierge, Butler, Minimalist, Custom), tone, response length, autonomy safeguards, quiet hours, and custom household rules.
 
 * **Glance Strip — Weather & Calendar**:
