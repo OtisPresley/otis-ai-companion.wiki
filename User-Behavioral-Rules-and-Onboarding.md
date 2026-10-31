@@ -111,25 +111,29 @@ The Otis Companion Lovelace Card (`custom:otis-companion-card`) provides a dedic
    > `[ ✨ Set Up Rules ]`
 2. **Studio Launchpad Chip**: Click the **`⚙️ Rules`** chip in Row 1 of the launchpad at any time.
 
-### The 4 Configuration Tabs:
-1. **🎭 Persona & Tone**:
+### The 5 Configuration Tabs:
+1. **📱 Dashboard & Layout**:
+   - Choose dashboard layout style: `Modern Responsive Sections` (HA Sections layout - single column on mobile, 2 columns on tablets, 3 columns on desktop) vs `Classic Grid`.
+   - Select navigation button style: `Sleek Touch Buttons` (balanced 2-column buttons with contextual icons) vs `Standard Grid Cards`.
+   - Select calendar display format: `Agenda Daily List` (clean, mobile-friendly schedule list) vs `Month Grid`.
+   - Set primary content focus: `Balanced`, `Quick Navigation First`, or `Schedule & Weather First`.
+2. **🎭 Persona & Tone**:
    - Choose persona preset (`Concierge`, `Butler`, `Minimalist`, `Custom`).
    - Customize assistant persona name (default: `Otis`).
    - Select conversational tone (`Friendly`, `Formal`, `Concise`, `Warm`).
-2. **💬 Response Controls**:
-   - Select response length (`Concise`, `Balanced`, `Detailed`).
-   - Choose autonomy policy (`Strict`, `Balanced`, `High`).
 3. **🛡️ Autonomy & Safety**:
+   - Choose autonomy policy (`Strict`, `Balanced`, `High`).
    - Toggle deadbolt unlock/lock confirmation requirement.
    - Toggle security alarm arm/disarm confirmation requirement.
-4. **🌙 Quiet Hours & Guidelines**:
+4. **🔊 Voice & Quiet Hours**:
    - Enable/disable quiet hours.
    - Set start and end times (`HH:MM`).
    - Adjust maximum night volume slider (0–100%).
    - Select preferred nighttime speaker entity.
-   - Multi-line textarea for custom household rules and instructions.
+5. **📝 Custom Instructions**:
+   - Multi-line textarea for custom household rules, resident quirks, nicknames, and room instructions.
 
-Clicking **Save Guidelines** immediately persists settings to `.storage/otis_ai_rules` and marks onboarding as completed.
+Clicking **Save Preferences** immediately persists settings to `.storage/otis_ai_rules`, automatically triggers `otis_ai.sync_dashboards` to regenerate the Command Center to match your chosen aesthetic, and marks onboarding as completed.
 
 ---
 
@@ -162,7 +166,11 @@ response_variable: rules
   "quiet_hours_end": "07:00",
   "quiet_hours_volume": 25,
   "preferred_speaker": "media_player.master_bedroom_speaker",
-  "custom_instructions": "Never turn off Amy's office lights during work hours."
+  "custom_instructions": "Never turn off Amy's office lights during work hours.",
+  "dashboard_layout": "modern_sections",
+  "navigation_style": "sleek_buttons",
+  "calendar_view": "listDay",
+  "primary_content_focus": "balanced"
 }
 ```
 
