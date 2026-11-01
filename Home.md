@@ -47,7 +47,7 @@ Otis AI Companion replaces fragile Jinja2 templates, hardcoded entity mappings, 
 * 💬 **Assist AI Co-Pilot with Real-Time Audio Streaming & Failover**: Interactive multi-turn chat co-pilot (`otis_ai.chat`) with direct Web Speech microphone input, 5-bar animated audio waveform visualizer, instant Markdown live preview, compacted entity representations resolving Groq HTTP 413, and automated failover cascade across Google Generative AI / Gemini.
 
 <div align="center">
-  <img width="1141" height="1189" alt="image" src="https://github.com/user-attachments/assets/4e3ea034-e244-456f-8822-be7f3e1700f3" />
+  <img width="900" alt="image" src="https://github.com/user-attachments/assets/4e3ea034-e244-456f-8822-be7f3e1700f3" />
 </div>
 
 ---
