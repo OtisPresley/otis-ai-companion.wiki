@@ -75,7 +75,9 @@ Once Home Assistant has restarted:
 2. Click **Add Integration** in the bottom right corner.
 3. Search for **Otis AI Companion** and select it.
 
-<!-- IMAGE PLACEHOLDER: [Home Assistant Settings > Devices & Services > Add Integration dialog with Otis AI Companion selected] -->
+<p align="center">
+  <img width="582" height="626" alt="image" src="https://github.com/user-attachments/assets/4f484f32-b887-4d98-9546-4625ca4989b0" />
+</p>
 
 4. The integration initiates its asynchronous discovery engine:
    * Discovers all configured Areas, Devices, and Entities.
@@ -83,7 +85,9 @@ Once Home Assistant has restarted:
    * Mounts the Lovelace frontend card resource at `/otis_ai_card/otis-companion-card.js`.
    * Automatically creates the Admin-only **Otis AI** dashboard at `/otis-ai`.
 
-<!-- IMAGE PLACEHOLDER: [Initial setup modal for Otis AI Companion prompting for Google Gemini API key and primary floorplan room list] -->
+<p align="center">
+  <img width="582" height="805" alt="image" src="https://github.com/user-attachments/assets/d497201d-9b1a-40af-b37a-72ce237310b0" />
+</p>
 
 5. Click **Finish**.
 
