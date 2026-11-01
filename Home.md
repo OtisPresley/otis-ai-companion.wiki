@@ -1,11 +1,11 @@
 # 🤖 Otis AI Companion Documentation
 
 <div align="center">
-  <img width="250" alt="image" src="https://github.com/user-attachments/assets/00fb154f-bd84-42c3-afb2-cd754dde8e35" />
+  <img width="250" alt="image" src="https://github.com/user-attachments/assets/130799df-68c6-473e-9ce0-23ace664d392" />
   
-  <img width="250" alt="image" src="https://github.com/user-attachments/assets/6471e905-5c87-4edc-ab68-188123532666" />
+  <img width="250" alt="image" src="https://github.com/user-attachments/assets/6ac90d43-a2d4-48f6-b9a2-4797e49086d1" />
   
-  <img width="250" alt="image" src="https://github.com/user-attachments/assets/2a5f83a8-f360-47bd-8909-8f840263c8e4" />
+  <img width="250" alt="image" src="https://github.com/user-attachments/assets/284cd924-0840-4f2a-bd2d-fd737070816b" />
 
 </div>
 
@@ -46,7 +46,9 @@ Otis AI Companion replaces fragile Jinja2 templates, hardcoded entity mappings, 
 * ⛅ **Command Center Home View Resilience**: Weather forecast (`weather.home`) and calendar agenda glance strip seamlessly integrated between Studios and Rooms. Automatic direct registry fallback and storage overwrite guards for all 16 room and area subviews.
 * 💬 **Assist AI Co-Pilot with Real-Time Audio Streaming & Failover**: Interactive multi-turn chat co-pilot (`otis_ai.chat`) with direct Web Speech microphone input, 5-bar animated audio waveform visualizer, instant Markdown live preview, compacted entity representations resolving Groq HTTP 413, and automated failover cascade across Google Generative AI / Gemini.
 
-<!-- IMAGE PLACEHOLDER: [AI Command Center Overview: Full dashboard view featuring Otis AI Companion card, quick action chips, weather glance strip, and multi-room Studio navigation launchpad] -->
+<div align="center">
+  <img width="1141" height="1189" alt="image" src="https://github.com/user-attachments/assets/4e3ea034-e244-456f-8822-be7f3e1700f3" />
+</div>
 
 ---
 
