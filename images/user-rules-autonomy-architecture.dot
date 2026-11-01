@@ -1,0 +1,137 @@
+
+digraph UserRulesAutonomy {
+    graph [
+        rankdir=TB,
+        bgcolor="#0d1117",
+        pad="0.5",
+        nodesep="0.4",
+        ranksep="0.5",
+        fontname="Arial"
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#161b22",
+        fontname="Arial",
+        penwidth=2
+    ];
+
+    edge [
+        fontname="Arial",
+        fontsize=10,
+        fontcolor="#8b949e",
+        penwidth=2,
+        arrowsize=0.8
+    ];
+
+    header [
+        color="#58a6ff",
+        label=<<table border="0" cellborder="0" cellspacing="4">
+            <tr><td><font color="#79c0ff" point-size="14"><b>🛡️ Otis AI Companion: Behavioral Rules &amp; Tiered Autonomy Safeguards</b></font></td></tr>
+            <tr><td><font color="#8b949e" point-size="10">rules_manager.py • Persona Profiles, Quiet Hours, Autonomy Safety Gates &amp; Assist Injection</font></td></tr>
+        </table>>
+    ];
+
+    subgraph cluster_inputs {
+        style="rounded,dashed";
+        color="#30363d";
+        bgcolor="#121820";
+        label=<<font color="#8b949e" point-size="11"><b>User Guidelines &amp; Behavioral Persona</b></font>>;
+        
+        persona [
+            color="#bc8cff",
+            label=<<table border="0" cellborder="0" cellspacing="3">
+                <tr><td><font color="#d2a8ff" point-size="12"><b>🎭 Persona &amp; Voice Tone</b></font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">• Profiles: Concierge, Butler, Minimalist, Custom</font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">• Tone: Friendly, Professional, Direct, Casual</font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">• Response Length: Concise, Balanced, Detailed</font></td></tr>
+            </table>>
+        ];
+
+        quiethours [
+            color="#79c0ff",
+            label=<<table border="0" cellborder="0" cellspacing="3">
+                <tr><td><font color="#79c0ff" point-size="12"><b>🌙 Quiet Hours &amp; Volume Limiting</b></font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">• Active Window: 22:00 – 07:00</font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">• Strict Maximum Volume Ceiling: ≤ 25% max TTS</font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">• Preferred Nighttime Speaker Routing</font></td></tr>
+            </table>>
+        ];
+
+        customrules [
+            color="#2ea043",
+            label=<<table border="0" cellborder="0" cellspacing="3">
+                <tr><td><font color="#56d364" point-size="12"><b>📝 Household Directives</b></font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">• Freeform Natural Language Instructions</font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">• Household Nuances (Pets, Guests, Safety)</font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">• Dynamic Assist Conversation Prompt Injection</font></td></tr>
+            </table>>
+        ];
+    }
+
+    subgraph cluster_policies {
+        style="rounded,dashed";
+        color="#30363d";
+        bgcolor="#121820";
+        label=<<font color="#8b949e" point-size="11"><b>Tiered Autonomy Policy Safeguards</b></font>>;
+
+        policy_strict [
+            color="#f2cc60",
+            label=<<table border="0" cellborder="0" cellspacing="3">
+                <tr><td><font color="#f2cc60" point-size="12"><b>🔒 STRICT AUTONOMY</b></font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">• Always ask for explicit confirmation</font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">  before toggling <i>any</i> smart entity</font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">• Zero unassisted state execution</font></td></tr>
+                <tr><td align="left"><font color="#8b949e" point-size="9">Best for: New setups, cautious households</font></td></tr>
+            </table>>
+        ];
+
+        policy_balanced [
+            color="#3fb950",
+            penwidth=3,
+            label=<<table border="0" cellborder="0" cellspacing="3">
+                <tr><td><font color="#56d364" point-size="12"><b>⚖️ BALANCED (Default)</b></font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">• Auto-executes everyday conveniences</font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">  (lighting, climate, scenes, media)</font></td></tr>
+                <tr><td align="left"><font color="#f2cc60" point-size="10"><b>• Mandatory confirmation for high-stakes:</b></font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">  - Smart door deadbolts (lock / unlock)</font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">  - Security alarm panels (arm / disarm)</font></td></tr>
+            </table>>
+        ];
+
+        policy_high [
+            color="#58a6ff",
+            label=<<table border="0" cellborder="0" cellspacing="3">
+                <tr><td><font color="#79c0ff" point-size="12"><b>⚡ HIGH AUTONOMY</b></font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">• Immediate execution on user intent</font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">  without redundant confirmations</font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="10">• Silent telemetry audit logging</font></td></tr>
+                <tr><td align="left"><font color="#8b949e" point-size="9">Best for: Power users &amp; hands-free voice</font></td></tr>
+            </table>>
+        ];
+    }
+
+    dispatch [
+        color="#238636",
+        label=<<table border="0" cellborder="0" cellspacing="4">
+            <tr><td><font color="#3fb950" point-size="13"><b>✅ Pre-Flight Intent Execution &amp; Assist Dispatch</b></font></td></tr>
+            <tr><td><font color="#8b949e" point-size="10">Evaluates user intent against active policy • Requests confirmation when required • Dispatches action to HA Core</font></td></tr>
+        </table>>
+    ];
+
+    header -> persona [color="#bc8cff"];
+    header -> quiethours [color="#79c0ff"];
+    header -> customrules [color="#2ea043"];
+
+    persona -> policy_balanced [color="#8b949e"];
+    quiethours -> policy_balanced [color="#8b949e"];
+    customrules -> policy_balanced [color="#8b949e"];
+
+    header -> policy_strict [color="#f2cc60", style="dashed"];
+    header -> policy_high [color="#58a6ff", style="dashed"];
+
+    policy_strict -> dispatch [color="#f2cc60"];
+    policy_balanced -> dispatch [color="#3fb950", penwidth=3];
+    policy_high -> dispatch [color="#58a6ff"];
+}

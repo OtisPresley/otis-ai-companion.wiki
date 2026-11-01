@@ -1,0 +1,143 @@
+
+digraph RulesOnboardingFlow {
+    graph [
+        rankdir=TB,
+        bgcolor="#0d1117",
+        pad="0.5",
+        nodesep="0.4",
+        ranksep="0.5",
+        fontname="Arial"
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#161b22",
+        fontname="Arial",
+        penwidth=2
+    ];
+
+    edge [
+        fontname="Arial",
+        fontsize=10,
+        fontcolor="#8b949e",
+        penwidth=2,
+        arrowsize=0.8
+    ];
+
+    header [
+        color="#58a6ff",
+        label=<<table border="0" cellborder="0" cellspacing="4">
+            <tr><td><font color="#79c0ff" point-size="14"><b>🎛️ Otis AI Companion: Interactive Rules &amp; Onboarding Wizard</b></font></td></tr>
+            <tr><td><font color="#8b949e" point-size="10">Interactive 5-Tab Lovelace Modal • Persistent Storage • Dynamic Assist Context Injection</font></td></tr>
+        </table>>
+    ];
+
+    subgraph cluster_triggers {
+        style="rounded,dashed";
+        color="#30363d";
+        bgcolor="#121820";
+        label=<<font color="#8b949e" point-size="11"><b>Launch &amp; Activation Surface</b></font>>;
+
+        trigger_banner [
+            color="#f2cc60",
+            label=<<table border="0" cellborder="0" cellspacing="3">
+                <tr><td><font color="#f2cc60" point-size="11"><b>✨ First-Run Onboarding Banner</b></font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="9">Displays prominently on first install</font></td></tr>
+                <tr><td align="left"><font color="#8b949e" point-size="9">Dismissed upon saving rules</font></td></tr>
+            </table>>
+        ];
+
+        trigger_chip [
+            color="#3fb950",
+            label=<<table border="0" cellborder="0" cellspacing="3">
+                <tr><td><font color="#56d364" point-size="11"><b>⚙️ Studio Launchpad Chip</b></font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="9">Row 1 header quick-action</font></td></tr>
+                <tr><td align="left"><font color="#8b949e" point-size="9">Instant access on any dashboard</font></td></tr>
+            </table>>
+        ];
+
+        trigger_service [
+            color="#bc8cff",
+            label=<<table border="0" cellborder="0" cellspacing="3">
+                <tr><td><font color="#d2a8ff" point-size="11"><b>🏷️ Home Assistant Service</b></font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="9">otis_ai.set_user_rules</font></td></tr>
+                <tr><td align="left"><font color="#8b949e" point-size="9">Automation or script dispatch</font></td></tr>
+            </table>>
+        ];
+    }
+
+    subgraph cluster_tabs {
+        style="rounded,dashed";
+        color="#30363d";
+        bgcolor="#121820";
+        label=<<font color="#8b949e" point-size="11"><b>5 Interactive Configuration Tabs</b></font>>;
+
+        tab_layout [
+            color="#58a6ff",
+            label=<<table border="0" cellborder="0" cellspacing="3">
+                <tr><td><font color="#79c0ff" point-size="11"><b>📱 1. Dashboard Layout</b></font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="9">• Modern Responsive Sections</font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="9">• Classic Grid Dashboard</font></td></tr>
+            </table>>
+        ];
+
+        tab_persona [
+            color="#bc8cff",
+            label=<<table border="0" cellborder="0" cellspacing="3">
+                <tr><td><font color="#d2a8ff" point-size="11"><b>🎭 2. Persona &amp; Tone</b></font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="9">• Concierge / Butler / Minimalist</font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="9">• Tone &amp; Verbosity Sliders</font></td></tr>
+            </table>>
+        ];
+
+        tab_autonomy [
+            color="#3fb950",
+            label=<<table border="0" cellborder="0" cellspacing="3">
+                <tr><td><font color="#56d364" point-size="11"><b>🛡️ 3. Autonomy Gates</b></font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="9">• Strict / Balanced / High</font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="9">• Smart Lock &amp; Alarm Confirmations</font></td></tr>
+            </table>>
+        ];
+
+        tab_quiet [
+            color="#f2cc60",
+            label=<<table border="0" cellborder="0" cellspacing="3">
+                <tr><td><font color="#f2cc60" point-size="11"><b>🌙 4. Quiet Hours</b></font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="9">• Nighttime Time Windows</font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="9">• Volume Capping (≤ 25%)</font></td></tr>
+            </table>>
+        ];
+
+        tab_rules [
+            color="#39d353",
+            label=<<table border="0" cellborder="0" cellspacing="3">
+                <tr><td><font color="#39d353" point-size="11"><b>📝 5. Household Rules</b></font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="9">• Freeform Plain English Rules</font></td></tr>
+                <tr><td align="left"><font color="#c9d1d9" point-size="9">• Family &amp; Pet Guidelines</font></td></tr>
+            </table>>
+        ];
+    }
+
+    storage [
+        color="#238636",
+        label=<<table border="0" cellborder="0" cellspacing="4">
+            <tr><td><font color="#3fb950" point-size="12"><b>💾 Persistent Storage &amp; Runtime Synthesis (.storage/otis_ai_rules)</b></font></td></tr>
+            <tr><td><font color="#8b949e" point-size="10">Saved atomically to disk • Dynamic prompt compilation • Injected at turn 0 into Assist &amp; Local LLM</font></td></tr>
+        </table>>
+    ];
+
+    header -> trigger_banner [color="#f2cc60"];
+    header -> trigger_chip [color="#3fb950"];
+    header -> trigger_service [color="#bc8cff"];
+
+    trigger_banner -> tab_layout [color="#8b949e"];
+    trigger_chip -> tab_persona [color="#8b949e"];
+    trigger_service -> tab_rules [color="#8b949e"];
+
+    tab_layout -> storage [color="#58a6ff"];
+    tab_persona -> storage [color="#bc8cff"];
+    tab_autonomy -> storage [color="#3fb950"];
+    tab_quiet -> storage [color="#f2cc60"];
+    tab_rules -> storage [color="#39d353"];
+}

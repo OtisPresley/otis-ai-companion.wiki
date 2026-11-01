@@ -38,20 +38,9 @@ Otis AI offers curated persona profiles tailored to different household atmosphe
 
 Otis AI balances convenience with home security by enforcing tiered autonomy policies:
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                     AUTONOMY POLICIES                       │
-├─────────────────┬───────────────────────┬───────────────────┤
-│     STRICT      │       BALANCED        │       HIGH        │
-│                 │      (Default)        │                   │
-│ Always ask for  │ Auto-execute everyday │ Act immediately   │
-│ confirmation    │ actions; confirm high-│ on user intent    │
-│ before toggling │ stakes actuators:     │ without redundant │
-│ ANY entity.     │ - Door deadbolts      │ confirmations.    │
-│                 │ - Security alarm arm/ │                   │
-│                 │   disarm              │                   │
-└─────────────────┴───────────────────────┴───────────────────┘
-```
+<p align="center">
+  <img alt="User Behavioral Rules & Tiered Autonomy Architecture" src="https://raw.githubusercontent.com/wiki/OtisPresley/otis-ai-companion/images/user-rules-autonomy-architecture.png" width="850" />
+</p>
 
 ### Safety Flags:
 * **`require_lock_confirmation`** (`bool`, default: `true`): Requires explicit confirmation before unlocking or locking smart door locks.
@@ -101,7 +90,7 @@ Never turn off Amy's office lights between 08:00 and 17:00 on weekdays.
 The Otis Companion Lovelace Card (`custom:otis-companion-card`) provides a dedicated 4-tab interactive configuration wizard:
 
 <p align="center">
-  <img alt="Otis Rules Onboarding" src="https://raw.githubusercontent.com/wiki/OtisPresley/otis-ai-companion/images/system-architecture.png" width="850" />
+  <img alt="Interactive Onboarding & Rules Configuration Architecture" src="https://raw.githubusercontent.com/wiki/OtisPresley/otis-ai-companion/images/user-rules-onboarding-modal-flow.png" width="850" />
 </p>
 
 ### Accessing Rules & Onboarding:
