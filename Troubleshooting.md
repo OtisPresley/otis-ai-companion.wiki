@@ -105,7 +105,9 @@ This guide covers common issues, debugging procedures, and diagnostic steps for 
   2. **Groq HTTP 413 (8,000 TPM Free Limit)**: If Groq has Assist tools or integrations (like Frigate or ESPHome MCP) exposed across hundreds of entities, the request payload will exceed Groq's 8,000 TPM ceiling. Go to **Settings → Devices & Services → Groq → Text Generation** and uncheck heavy tool exposures.
   3. **Local Ollama Model Auto-Detection**: Ensure Local LLM is enabled in Otis AI Companion options. Otis AI will automatically discover and adopt your running local model (e.g. `qwen2.5:1.5b`) with zero cloud limits.
 
-<!-- IMAGE PLACEHOLDER: [Assist Co-Pilot error state showing transparent failover progress badge and friendly provider quota notification] -->
+<p align="center">
+  <img width="900" alt="image" src="https://github.com/user-attachments/assets/0554c6a9-be97-453a-8ce9-4c4e89fc952b" />
+</p>
 
 ---
 
@@ -125,7 +127,9 @@ This guide covers common issues, debugging procedures, and diagnostic steps for 
       url: "http://<ollama-ip>:11434"
     ```
 
-<!-- IMAGE PLACEHOLDER: [Developer Tools Actions tab showing otis_ai.test_local_llm action call and JSON response] -->
+<p align="center">
+  <img width="900" alt="image" src="https://github.com/user-attachments/assets/339723d5-8c30-4ad9-9cd2-41a662085ccf" />
+</p>
 
 ---
 
@@ -140,6 +144,8 @@ logger:
     custom_components.otis_ai: debug
 ```
 
-<!-- IMAGE PLACEHOLDER: [Home Assistant System Logs viewer filtered by 'custom_components.otis_ai' showing clean diagnostic log output] -->
+<p align="center">
+  <img width="900" alt="image" src="https://github.com/user-attachments/assets/2270235b-3592-4a3f-a7d7-f93194bfb206" />
+</p>
 
 Reload logging or restart Home Assistant. You can view the live output in **Settings → System → Logs**.
