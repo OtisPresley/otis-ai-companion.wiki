@@ -13,7 +13,9 @@ To open the Options Flow:
 2. Locate the **Otis AI Companion** card.
 3. Click the **Configure** button.
 
-<!-- IMAGE PLACEHOLDER: [Otis AI Companion Options dialog showing primary and secondary AI conversation agent dropdowns, LLM context window slider, and habit confidence thresholds] -->
+<p align="center">
+  <img width="582" height="626" alt="image" src="https://github.com/user-attachments/assets/4f484f32-b887-4d98-9546-4625ca4989b0" />
+</p>
 
 ---
 
