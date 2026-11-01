@@ -14,7 +14,7 @@ To open the Options Flow:
 3. Click the **Configure** button.
 
 <p align="center">
-  <img width="582" height="626" alt="image" src="https://github.com/user-attachments/assets/4f484f32-b887-4d98-9546-4625ca4989b0" />
+  <img width="582" height="805" alt="image" src="https://github.com/user-attachments/assets/d497201d-9b1a-40af-b37a-72ce237310b0" />
 </p>
 
 ---
@@ -54,7 +54,9 @@ When using ultra-fast LLMs with tight request payload limits (such as Groq's 8k�
 > * **Groq 8,000 TPM Free Limit**: Groq enforces an 8,000 Tokens Per Minute limit on its free tier. Uncheck heavy tool exposures (such as Frigate or ESPHome MCP) under *Settings → Devices & Services → Groq* to prevent `HTTP 413 (Payload Too Large)` errors.
 > * **OpenRouter**: Set API key Credit Limit to `$0` or `No Limit` (account balance can be $\$0.00$) and keep **Web Search set to "off"** to avoid pay-per-search plugin fees.
 
-<!-- IMAGE PLACEHOLDER: [Home Assistant Options Flow dialog for Otis AI Companion showing Local LLM configuration toggle, Ollama URL, active model auto-detection, and camera stream strategy selector] -->
+<p align="center">
+  <img width="500" alt="image" src="https://github.com/user-attachments/assets/d497201d-9b1a-40af-b37a-72ce237310b0" />
+</p>
 
 ---
 
@@ -85,7 +87,9 @@ Camera streams are managed via 100% vendor-agnostic strategies in the Options Fl
 * **Robot Vacuum Map Camera Filtering**:
   - Automatically identifies and filters out robot vacuum cleaner map streams via entity-registry device domain association (`domain == "vacuum"`), preventing vacuum maps from being misclassified as perimeter cameras.
 
-<!-- IMAGE PLACEHOLDER: [Camera stream strategy dropdown in Otis AI Options Flow showing Managed Proxy, High Efficiency, and High Definition choices] -->
+<p align="center">
+  <img width="500" alt="image" src="https://github.com/user-attachments/assets/a5e20abe-464b-4b90-930a-c93adf23c276" />
+</p>
 
 > [!NOTE]
 > **Groq & xAI Configuration**: Home Assistant does not have dedicated named integrations for Groq or xAI. Because both providers offer 100% OpenAI-compatible API specifications, they are integrated directly into Home Assistant using the native **OpenAI Conversation** integration (or the HACS **Extended OpenAI Conversation** integration) by specifying their respective Base URLs.
