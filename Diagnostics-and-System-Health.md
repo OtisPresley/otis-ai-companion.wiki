@@ -8,7 +8,9 @@ Otis AI Companion includes an autonomous system diagnostics engine that calculat
 
 The **Smart Home Maturity Score** measures how well-architected, unified, and resilient your Home Assistant installation is. It evaluates 5 core dimensions, each weighted equally:
 
-<!-- IMAGE PLACEHOLDER: [Smart Home Maturity Scorecard display showing circular 94/100 score gauge with drill-down dimension breakdown and recommendations] -->
+<p align="center">
+  <img width="900" alt="image" src="https://github.com/user-attachments/assets/033871c6-cb20-4c76-bb55-e86b538db1a5" />
+</p>
 
 | Dimension | Score | Key Metrics Evaluated |
 | :--- | :---: | :--- |
@@ -38,7 +40,9 @@ Over time, adding and removing integrations, blueprints, or testing devices leav
 ### 1-Click Cleanup:
 Orphaned entities appear in the Proactive Feed with a single **Clean Up Orphans** button (`action_type: "cleanup_orphans"`), which purges invalid registry entries cleanly without needing manual JSON edits.
 
-<!-- IMAGE PLACEHOLDER: [Orphan Entity Cleanup suggestion card in the Lovelace card showing discovered stale entities with 'Clean Up Orphans' button] -->
+<p align="center">
+  <img width="900" alt="image" src="https://github.com/user-attachments/assets/012dc8ff-215c-489e-aac2-dd1c5b0a3a4e" />
+</p>
 
 ---
 
@@ -107,7 +111,9 @@ Example Telemetry Response:
 }
 ```
 
-<!-- IMAGE PLACEHOLDER: [Developer Tools Service call output showing otis_ai.test_local_llm returning online status, 4.8ms latency, and discovered Ollama models] -->
+<p align="center">
+  <img width="900" alt="image" src="https://github.com/user-attachments/assets/daef2481-4589-43ce-b440-85451166676b" />
+</p>
 
 ### 2. Inference Benchmark (`otis_ai.benchmark_local_llm`)
 Executes a standardized smart home reasoning prompt against the local model, capturing throughput (tokens/second), generation latency, and output tokens:
@@ -131,4 +137,6 @@ Example Benchmark Metrics:
 }
 ```
 
-<!-- IMAGE PLACEHOLDER: [Developer Tools Service call output showing otis_ai.benchmark_local_llm displaying 33.5 tokens/sec throughput and latency metrics] -->
+<p align="center">
+  <img width="900" alt="image" src="https://github.com/user-attachments/assets/83213587-502b-4eb8-a676-2a7199ae0cde" />
+</p>
