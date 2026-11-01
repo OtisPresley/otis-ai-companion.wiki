@@ -34,7 +34,9 @@ Otis AI supports multi-clip video walkthrough ingestion. If your home walkthroug
 * Select and upload all video files simultaneously in a single batch.
 * Otis AI extracts audio tracks sequentially with FFmpeg, concatenates spoken audio segments with continuous timestamp offsets, and transcribes room transition sequences across all clips as a single unified architectural narrative.
 
-<!-- IMAGE PLACEHOLDER: [Walkthrough multi-clip video upload modal showing drag-and-drop batch upload dropzone with multiple video files queued] -->
+<p align="center">
+  <img width="500" alt="image" src="https://github.com/user-attachments/assets/66a660e1-9a50-4a43-b792-186f27e2d635" />
+</p>
 
 ---
 
@@ -56,7 +58,9 @@ To ensure high-accuracy layout synthesis:
 3. If no walkthrough has been processed, click **Upload Walkthrough**.
 4. Drag and drop your video file(s) into the modal window.
 
-<!-- IMAGE PLACEHOLDER: [Walkthrough video upload modal showing drag-and-drop video dropzone and spoken room sequence override field] -->
+<p align="center">
+  <img width="500" alt="image" src="https://github.com/user-attachments/assets/66a660e1-9a50-4a43-b792-186f27e2d635" />
+</p>
 
 5. *(Optional)* Provide a spoken room order override if you wish to enforce an explicit sequence.
 6. Click **Process Walkthrough**.
@@ -67,7 +71,9 @@ To ensure high-accuracy layout synthesis:
    - `Generating contiguous vector SVG with architectural symbols...`
    - `Floor plan updated successfully!`
 
-<!-- IMAGE PLACEHOLDER: [Live processing badges displaying progress through video upload, FFmpeg extraction, Gemini transcription, and SVG compilation] -->
+<p align="center">
+  <img width="595" height="586" alt="image" src="https://github.com/user-attachments/assets/ff9dd556-ffef-440a-a522-cd2ae0b3d621" />
+</p>
 
 > [!TIP]
 > **Disk Space Conservation**  
@@ -103,19 +109,25 @@ The floor plan layout engine organizes your home into unified, contiguous archit
 * **Driveway & Front Entry**: Aligns with front perimeter access points.
 * **Backyard Deck, Patio & Pool**: Stylized water basin styling for pools and spas with perimeter lighting badges.
 
-<!-- IMAGE PLACEHOLDER: [Synthesized vector SVG floor plan showing architectural door swing arcs, exterior window double-line symbols, glowing clickable entity pins, and room boundary outlines] -->
+<p align="center">
+  <img width="900" alt="image" src="https://github.com/user-attachments/assets/6bdfa297-415b-449c-b1b6-1c25089398b4" />
+</p>
 
 ---
 
 ## 🎛️ Interactive SVG & Lovelace YAML Export
 
-<!-- IMAGE PLACEHOLDER: [Interactive vector SVG floor plan rendered in Lovelace, showing glowing clickable room light badges, boundary outlines, and zone selection pills] -->
+<p align="center">
+  <img width="900" alt="image" src="https://github.com/user-attachments/assets/34ba34e4-0a0c-40f7-9b50-cb437f7a47c9" />
+</p> 
 
 The generated SVG is fully interactive:
 * **Interactive Badges**: Light and switch entities rendered as clickable glowing badges. Tapping a badge toggles the physical entity immediately.
 * **Room Inspection Drawers**: Clicking any room boundary opens an inspection drawer showing all active devices, sensors, temperature readings, and occupancy states for that area.
 
-<!-- IMAGE PLACEHOLDER: [Room inspection drawer open after clicking an architectural room boundary, showing live temperature, occupancy sensors, and light switches] -->
+<p align="center">
+  <img width="900" alt="image" src="https://github.com/user-attachments/assets/6adc8bbb-12d2-4da8-a66c-87ef9d29d8db" />
+</p>
 
 * **Copy Lovelace YAML**: Click the **Lovelace YAML** button in the card toolbar to copy a ready-to-paste `picture-elements` card definition for any custom dashboard.
 
