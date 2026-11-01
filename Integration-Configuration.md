@@ -39,11 +39,51 @@ When using ultra-fast LLMs with tight request payload limits (such as Groq's 8k�
 ### Supported Conversation Providers & Setup:
 | Provider | HA Integration Domain | Setup Notes & Endpoints | Free Tier / Cost |
 | :--- | :--- | :--- | :--- |
-| **Google Generative AI** | `google_generative_ai` | Add via HA Integrations; supply free Google AI Studio API key. Recommended for primary. | **100% Free** (15 RPM / 1,500 RPD) |
-| **Ollama** | `ollama` | Add via HA Integrations; point to local Ollama server (`http://<ip>:11434`). Runs locally. | **100% Free & Offline** |
+| **Local Edge LLM (Ollama)** | Native in Otis AI | Point to local server (e.g. `http://10.0.12.228:11434`). Automatically discovers and adopts active models (e.g. `qwen2.5:1.5b`). | **100% Free & Offline** (30+ tok/sec) |
+| **Google Generative AI** | `google_generative_ai` | Use `gemini-2.5-flash` or `gemini-1.5-flash` in integration settings. | **100% Free** (15 RPM / 1,500 RPD) |
+| **Groq Cloud** | `groq` or `openai_conversation` | Add via Groq custom component or OpenAI Conversation (`https://api.groq.com/openai/v1`). Prune heavy toolsets (Frigate / ESPHome) to stay under 8,000 TPM. | **Generous Free Tier** (~250 tok/sec) |
+| **OpenRouter** | `open_router` | Select `Free Models Router` (ID: `openrouter/free`) or `Google: Gemma 4 31B (free)`. Leave web search **off**. | **100% Free ($0.00/tok)** |
 | **OpenAI Conversation** | `openai_conversation` | Native HA integration for GPT-4o / GPT-4o-mini. | Micro-cost (~$0.15 / M tokens) |
-| **Groq Cloud** | `openai_conversation` | Add via **OpenAI Conversation** in HA; Base URL: `https://api.groq.com/openai/v1`. Free key from console.groq.com. | **Generous Free Tier** (~250 tok/sec) |
 | **xAI (Grok)** | `openai_conversation` | Add via **OpenAI Conversation** in HA; Base URL: `https://api.x.ai/v1`. | Standard API usage |
+
+> [!IMPORTANT]
+> **Free Tier Quota Optimization Guidelines**  
+> * **Google Generative AI**: Avoid experimental or unbilled preview models (such as `gemini-3.6-flash`), which Google caps at **20 requests per day**. Standard `gemini-2.5-flash` and `gemini-1.5-flash` provide a generous **1,500 requests per day** on the free tier.
+> * **Groq 8,000 TPM Free Limit**: Groq enforces an 8,000 Tokens Per Minute limit on its free tier. Uncheck heavy tool exposures (such as Frigate or ESPHome MCP) under *Settings → Devices & Services → Groq* to prevent `HTTP 413 (Payload Too Large)` errors.
+> * **OpenRouter**: Set API key Credit Limit to `$0` or `No Limit` (account balance can be $\$0.00$) and keep **Web Search set to "off"** to avoid pay-per-search plugin fees.
+
+<!-- IMAGE PLACEHOLDER: [Home Assistant Options Flow dialog for Otis AI Companion showing Local LLM configuration toggle, Ollama URL, active model auto-detection, and camera stream strategy selector] -->
+
+---
+
+## 💻 Local Edge LLM (Tier-1 Zero-Cloud Intelligence)
+
+Otis AI Companion includes a dedicated local inference manager (`local_llm.py`) providing zero-latency, private, offline-first smart home reasoning:
+
+* **Supported Backends**:
+  - **Ollama**: Connects natively to `/api/tags` and `/api/generate`.
+  - **OpenAI-Compatible**: Connects to `/v1/models` and `/v1/chat/completions` (vLLM, LocalAI, LM Studio, Ollama).
+* **Automatic Model Discovery & Auto-Adoption**:
+  - During health check pinging, Otis queries the server's registered models list.
+  - If the configured model is absent or set to default, Otis **dynamically adopts the active installed model** (e.g. `qwen2.5:1.5b`), logging the discovery and setting `model_ready = true` without manual user intervention.
+* **Diagnostics & Benchmarking**:
+  - `otis_ai.test_local_llm`: Returns roundtrip ping latency (ms) and installed model catalogs.
+  - `otis_ai.benchmark_local_llm`: Measures generation throughput (tokens/sec) and latency against a standardized smart home reasoning prompt.
+
+---
+
+## 📹 Vendor-Agnostic Camera Stream Architecture
+
+Camera streams are managed via 100% vendor-agnostic strategies in the Options Flow:
+
+* **Strategies**:
+  - `managed_proxy`: Preferred for systems with streaming proxies (e.g. go2rtc, WebRTC, UniFi, Frigate proxy streams) with automatic fallback to high-efficiency sub-streams.
+  - `high_efficiency`: Directs mobile devices and wall panels to low-bandwidth sub-streams (`sub`, `fluent`, `low`).
+  - `high_definition`: Directs desktop browsers and high-resolution tablets to main streams (`main`, `clear`, `hd`).
+* **Robot Vacuum Map Camera Filtering**:
+  - Automatically identifies and filters out robot vacuum cleaner map streams via entity-registry device domain association (`domain == "vacuum"`), preventing vacuum maps from being misclassified as perimeter cameras.
+
+<!-- IMAGE PLACEHOLDER: [Camera stream strategy dropdown in Otis AI Options Flow showing Managed Proxy, High Efficiency, and High Definition choices] -->
 
 > [!NOTE]
 > **Groq & xAI Configuration**: Home Assistant does not have dedicated named integrations for Groq or xAI. Because both providers offer 100% OpenAI-compatible API specifications, they are integrated directly into Home Assistant using the native **OpenAI Conversation** integration (or the HACS **Extended OpenAI Conversation** integration) by specifying their respective Base URLs.

@@ -30,7 +30,10 @@ This wiki is your complete documentation for:
 
 Otis AI Companion replaces fragile Jinja2 templates, hardcoded entity mappings, and rigid automations with a local-first, proactive intelligence engine:
 
-* 🗺️ **Zero-Hardcoding Spatial Graph & Canvas Editor (Phases 1 & 4)**: Discovers all areas, devices, and entities dynamically. Maintains a physical topological adjacency graph with Breadth-First Search (BFS) pathfinding between rooms. Full visual canvas editor (`mode: "floorplan_studio"`) with dynamic SVG matrix transforms (`getScreenCTM()`), dual `ResizeObserver`, drag-and-drop pin repositioning, and interactive boundary resizing.
+* 🗺️ **Zero-Hardcoding Spatial Graph & Canvas Editor (Phases 1 & 4)**: Discovers all areas, devices, and entities dynamically. Maintains a physical topological adjacency graph with Breadth-First Search (BFS) pathfinding between rooms. Full visual canvas editor (`mode: "floorplan_studio"`) with dynamic SVG matrix transforms (`getScreenCTM()`), dual `ResizeObserver`, drag-and-drop pin repositioning, interactive boundary resizing, **architectural door swing orientation arcs, and exterior window symbol synthesis**.
+* 🎥 **Multi-Clip Video Walkthrough Pipeline**: Ingests single or multi-clip smartphone walkthrough videos in sequence with continuous audio extraction, Gemini room transition transcription, and unified SVG floor plan compilation.
+* 💻 **Local LLM & Offline Edge AI Reasoning (Tier-1 Zero-Cloud)**: Dedicated `LocalLLMManager` integrating local Ollama servers (e.g. `http://10.0.12.228:11434`) and OpenAI-compatible endpoints (vLLM, LocalAI, LM Studio). Features dynamic model discovery via `/api/tags` and `/v1/models`, automatic adoption of active installed models (e.g. `qwen2.5:1.5b`), and zero-cloud offline fallback.
+* 📹 **100% Vendor-Agnostic Camera Stream Architecture**: Completely integration-independent camera management with user-selectable strategies (`managed_proxy` with adaptive sub-stream fallback, `high_efficiency`, and `high_definition`). Generic robot vacuum map camera filtering via entity-registry device domain association (`domain == "vacuum"`).
 * 🎨 **Dynamic AI Themes Studio (Phase 2)**: Natural language theme generator synthesizing modern CSS variables with instant zero-profile-switching live activation, live STT voice microphone input with animated waveform equalizer, and robust dark/light contrast.
 * 🛡️ **Otis Sentinel Watchdog & Self-Healing (Phase 3)**: Continuous background telemetry watchdog monitoring battery depletion, short-cycling climate compressors, unattended garage doors, and failed integrations with 1-click atomic remediation.
 * ⚡ **Dynamic Macro Orchestrator & Assist Pipelines (Phase 5)**: Multi-step atomic lifestyle macros (Movie Night, Goodnight, Party Mode, Lockdown) with prior state snapshotting, pre-flight safety gates, and 1-click state rollback.
@@ -42,6 +45,8 @@ Otis AI Companion replaces fragile Jinja2 templates, hardcoded entity mappings, 
 * ⚙️ **User Behavioral Rules & Interactive Onboarding (Roadmap Item 7)**: Persistent persona engine (`rules_manager.py`) governing assistant personality (Concierge, Butler, Minimalist, Custom), conversational tone, response verbosity, autonomy safeguards (explicit deadbolt/alarm confirmations), quiet hours volume limiting, and custom household rules with dynamic prompt injection into Assist.
 * ⛅ **Command Center Home View Resilience**: Weather forecast (`weather.home`) and calendar agenda glance strip seamlessly integrated between Studios and Rooms. Automatic direct registry fallback and storage overwrite guards for all 16 room and area subviews.
 * 💬 **Assist AI Co-Pilot with Real-Time Audio Streaming & Failover**: Interactive multi-turn chat co-pilot (`otis_ai.chat`) with direct Web Speech microphone input, 5-bar animated audio waveform visualizer, instant Markdown live preview, compacted entity representations resolving Groq HTTP 413, and automated failover cascade across Google Generative AI / Gemini.
+
+<!-- IMAGE PLACEHOLDER: [AI Command Center Overview: Full dashboard view featuring Otis AI Companion card, quick action chips, weather glance strip, and multi-room Studio navigation launchpad] -->
 
 ---
 
@@ -70,6 +75,7 @@ Otis AI Companion is architected as an asynchronous, non-blocking pipeline divid
 | **Vision & Presence Fusion** | `vision_manager.py` | mmWave + PIR + media occupancy fusion, RTSP stream deduplication, Gemini Vision snapshot analysis. |
 | **Habit Learning & Circadian** | `habit_manager.py` | Non-blocking SQLite recorder habit mining, bedtime deviation guards, circadian lighting curves. |
 | **Autonomous Commissioning & Federation** | `commissioning_manager.py`, `federation_manager.py` | Zero-config spatial heuristics, parent device inheritance, multi-node HA edge sync, remote service RPC. |
+| **Local Edge LLM Inference** | `local_llm.py` | Tier-1 zero-cloud Ollama/OpenAI-compatible inference, dynamic model discovery, auto-adoption, and benchmarking. |
 | **Dashboard Management** | `dashboard_manager.py` | Generates User Command Center (`/command-center`) and Admin Otis AI (`/otis-ai`) with Studios and Room subviews. |
 | **Frontend Lovelace Card** | `frontend/otis-companion-card.js` | Glassmorphic UI, voice recording visualizer, Markdown live preview, visual floor plan canvas editor. |
 

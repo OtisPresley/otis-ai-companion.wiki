@@ -42,15 +42,31 @@ Returns room-by-room breakdown:
 
 ---
 
-## 2. Camera Stream Deduplication & Stream Scoring
+## 2. Vendor-Agnostic Camera Stream Architecture & Strategy Selection
 
-Modern IP cameras (e.g. Reolink, UniFi Protect, Amcrest) register multiple entity streams per physical device (e.g. `camera.driveway_clear`, `camera.driveway_fluent`, `camera.driveway_sub`, `camera.driveway_snapshot`).
+Modern IP cameras (e.g. Reolink, UniFi Protect, Amcrest, Tapo, Frigate) register multiple entity streams per physical device. Otis AI provides a 100% vendor-agnostic camera stream architecture configured directly in the Options Flow:
 
-Otis AI groups streams by their canonical camera key (`get_canonical_camera_key`) and scores them automatically (`stream_priority`):
-* **Score 0 (Highest)**: Clear / Main / High HD streams (optimal for high-resolution visual analysis and tablet dashboard viewing).
+<!-- IMAGE PLACEHOLDER: [Vision & Presence tab in Otis AI Command Center displaying active perimeter camera feeds, multi-sensor room occupancy percentages, and radar tracking badges] -->
+
+### Camera Stream Strategies:
+1. **Managed Proxy / Gateway Preferred (`managed_proxy`)**:
+   - Optimal for installations with go2rtc, WebRTC gateway, UniFi Protect, or Frigate proxies.
+   - Leverages lightweight proxy endpoints to conserve camera CPU and bandwidth, with automatic adaptive fallback to high-efficiency sub-streams if the proxy is busy or unavailable.
+2. **High-Efficiency Sub-Stream (`high_efficiency`)**:
+   - Strictly routes mobile dashboards and wall tablets to low-bandwidth sub-streams (`sub`, `fluent`, `low`).
+3. **High-Definition Main Stream (`high_definition`)**:
+   - Routes desktop workstations and 4K displays to primary high-resolution streams (`main`, `clear`, `hd`).
+
+### Robot Vacuum Cleaner Map Camera Exclusion:
+* Otis AI queries the Entity and Device Registries to associate camera entities with parent device domains.
+* Cameras belonging to robot vacuum cleaners (`domain == "vacuum"`, e.g. Dreame, Roborock, Roomba live map feeds) are **automatically filtered out and excluded** from perimeter security logic and camera cards, preventing vacuum maps from being treated as security perimeter feeds.
+
+### Canonical Camera Stream Scoring:
+Within each physical camera device, streams are grouped by their canonical key (`get_canonical_camera_key`) and ranked:
+* **Score 0 (Highest)**: Clear / Main / High HD streams.
 * **Score 1**: Standard clean streams without suffixes.
-* **Score 2–4**: Fluent / Sub / Balanced streams (fallback if bandwidth is constrained).
-* **Score 5**: Snapshot entities.
+* **Score 2–4**: Fluent / Sub / Balanced streams.
+* **Score 5**: Static snapshot entities.
 
 ---
 

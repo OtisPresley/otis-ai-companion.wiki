@@ -77,3 +77,58 @@ All detected anomalies surface with high priority at the top of the **Proactive 
 ### 4. Supervisor Safe Rollback & Bootloop Watchdog
 * When updates are applied, Otis AI monitors Home Assistant startup logs for 5 minutes.
 * If a fatal bootloop or critical component crash is detected, the integration can trigger an emergency rollback to the latest pre-flight backup snapshot.
+
+---
+
+## 💻 Local Edge LLM Health & Benchmark Telemetry
+
+Otis AI includes built-in diagnostic and benchmarking tools to evaluate local edge inference performance:
+
+### 1. Endpoint Health Check (`otis_ai.test_local_llm`)
+Queries local Ollama or OpenAI-compatible inference servers to verify server status, available models, and roundtrip ping latency:
+
+```yaml
+action: otis_ai.test_local_llm
+data:
+  url: "http://10.0.12.228:11434"
+response_variable: health_result
+```
+
+Example Telemetry Response:
+```json
+{
+  "status": "online",
+  "provider": "ollama",
+  "latency_ms": 4.8,
+  "url": "http://10.0.12.228:11434",
+  "models": ["qwen2.5:1.5b"],
+  "active_model": "qwen2.5:1.5b",
+  "model_ready": true
+}
+```
+
+<!-- IMAGE PLACEHOLDER: [Developer Tools Service call output showing otis_ai.test_local_llm returning online status, 4.8ms latency, and discovered Ollama models] -->
+
+### 2. Inference Benchmark (`otis_ai.benchmark_local_llm`)
+Executes a standardized smart home reasoning prompt against the local model, capturing throughput (tokens/second), generation latency, and output tokens:
+
+```yaml
+action: otis_ai.benchmark_local_llm
+data:
+  model: "qwen2.5:1.5b"
+response_variable: benchmark_result
+```
+
+Example Benchmark Metrics:
+```json
+{
+  "success": true,
+  "model": "qwen2.5:1.5b",
+  "provider": "ollama",
+  "tokens_per_sec": 33.5,
+  "total_duration_s": 1.24,
+  "eval_count": 42
+}
+```
+
+<!-- IMAGE PLACEHOLDER: [Developer Tools Service call output showing otis_ai.benchmark_local_llm displaying 33.5 tokens/sec throughput and latency metrics] -->

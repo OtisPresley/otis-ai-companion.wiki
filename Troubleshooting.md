@@ -98,6 +98,37 @@ This guide covers common issues, debugging procedures, and diagnostic steps for 
 
 ---
 
+### 10. "All available AI services are currently experiencing high demand or downtime"
+* **Symptom**: Assist Co-Pilot returns this notice after you submit a prompt.
+* **Root Causes & Solutions**:
+  1. **Google Gemini Free Tier 20 Requests/Day Cap**: If Home Assistant's `google_generative_ai` integration is set to an experimental or preview model like `gemini-3.6-flash`, Google AI Studio caps unbilled projects at 20 requests per day. Go to **Settings → Devices & Services → Google Generative AI → Configure** and switch the model to **`gemini-2.5-flash`** or **`gemini-1.5-flash`** (1,500 requests per day).
+  2. **Groq HTTP 413 (8,000 TPM Free Limit)**: If Groq has Assist tools or integrations (like Frigate or ESPHome MCP) exposed across hundreds of entities, the request payload will exceed Groq's 8,000 TPM ceiling. Go to **Settings → Devices & Services → Groq → Text Generation** and uncheck heavy tool exposures.
+  3. **Local Ollama Model Auto-Detection**: Ensure Local LLM is enabled in Otis AI Companion options. Otis AI will automatically discover and adopt your running local model (e.g. `qwen2.5:1.5b`) with zero cloud limits.
+
+<!-- IMAGE PLACEHOLDER: [Assist Co-Pilot error state showing transparent failover progress badge and friendly provider quota notification] -->
+
+---
+
+### 11. Local Edge LLM (Ollama / vLLM) Offline or Model Not Ready
+* **Symptom**: Otis AI skips local inference and routes directly to cloud providers.
+* **Fix**:
+  - Test the Ollama endpoint from the Home Assistant host CLI:
+    ```bash
+    curl -s http://<ollama-ip>:11434/api/tags
+    ```
+  - Verify that at least one model is downloaded and listed in `models` (e.g. `qwen2.5:1.5b` or `qwen2.5:3b`).
+  - Otis AI automatically binds to the first active model if the configured model tag does not match.
+  - Run the diagnostic service in Home Assistant under **Developer Tools → Actions**:
+    ```yaml
+    action: otis_ai.test_local_llm
+    data:
+      url: "http://<ollama-ip>:11434"
+    ```
+
+<!-- IMAGE PLACEHOLDER: [Developer Tools Actions tab showing otis_ai.test_local_llm action call and JSON response] -->
+
+---
+
 ## 📋 Enabling Debug Logging
 
 To capture detailed trace logs for Otis AI Companion, add the following to your `/config/configuration.yaml`:

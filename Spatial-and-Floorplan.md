@@ -29,6 +29,13 @@ Instead of manually drawing SVG vectors or aligning complex CAD files, Otis AI c
   <img alt="Walkthrough Video-to-FloorPlan Pipeline" src="https://raw.githubusercontent.com/wiki/OtisPresley/otis-ai-companion/images/walkthrough-pipeline.png" width="850" />
 </p>
 
+### 🎬 Multi-Clip Sequential Processing:
+Otis AI supports multi-clip video walkthrough ingestion. If your home walkthrough is recorded in several sequential video files (e.g. `ground_floor.mp4`, `upstairs.mp4`, `outdoor_patio.mp4`):
+* Select and upload all video files simultaneously in a single batch.
+* Otis AI extracts audio tracks sequentially with FFmpeg, concatenates spoken audio segments with continuous timestamp offsets, and transcribes room transition sequences across all clips as a single unified architectural narrative.
+
+<!-- IMAGE PLACEHOLDER: [Walkthrough multi-clip video upload modal showing drag-and-drop batch upload dropzone with multiple video files queued] -->
+
 ---
 
 ## 📱 How to Record Your Walkthrough
@@ -57,7 +64,7 @@ To ensure high-accuracy layout synthesis:
    - `Uploading video batch...`
    - `Extracting audio with FFmpeg...`
    - `Transcribing room transitions with Gemini...`
-   - `Generating contiguous vector SVG...`
+   - `Generating contiguous vector SVG with architectural symbols...`
    - `Floor plan updated successfully!`
 
 <!-- IMAGE PLACEHOLDER: [Live processing badges displaying progress through video upload, FFmpeg extraction, Gemini transcription, and SVG compilation] -->
@@ -68,15 +75,23 @@ To ensure high-accuracy layout synthesis:
 
 ---
 
-## 📐 Architectural SVG Layout Engine
+## 📐 Architectural SVG Layout Engine & CAD Symbols
 
-The floor plan layout engine organizes your home into unified, contiguous architectural zones:
+The floor plan layout engine organizes your home into unified, contiguous architectural zones with native CAD-grade detailing:
 
-### 1. Ground / Main Floor & Open-Concept Great Room
+### 1. Architectural Door Swing Orientation Arcs
+* Automatically detects door transitions connecting rooms and renders standardized 90-degree dashed door swing arcs (`class="door-swing" stroke-dasharray="3,3"`).
+* Directional arc math calculates hinge anchors and clearance radius based on wall orientation and room entry trajectory.
+
+### 2. Exterior Window Symbol Synthesis
+* Identifies perimeter walls facing exterior outdoor zones and synthesizes architectural double-line window markers (`class="window-exterior"`).
+* Accurately distinguishes between interior partition doorways and exterior fenestration.
+
+### 3. Ground / Main Floor & Open-Concept Great Room
 * **Great Room Architecture**: Models modern open floor plans by grouping the **Living Area**, **Kitchen**, and **Breakfast Nook** inside a single shared architectural boundary with interior partition cuts rather than isolated boxes.
 * **Shared Walls**: Adjacent rooms snap to shared boundary walls, preserving physical door cuts and room scale.
 
-### 2. Multi-Floor Views & Staircase Markers
+### 4. Multi-Floor Views & Staircase Markers
 * **Upper Level Suites**: Secondary floor bedrooms, guest suites, offices, and bonus rooms render in an aligned, secondary zone with directional staircase links (`Back Stairs UP ↗ / DN ↙`).
 * **Floor Plan Tabs**: The Lovelace viewer lets you isolate views using zone pills:
   - `All Floors`
@@ -84,9 +99,11 @@ The floor plan layout engine organizes your home into unified, contiguous archit
   - `Upper Level`
   - `Outdoor Only`
 
-### 3. Outdoor & Perimeter Zone
+### 5. Outdoor & Perimeter Zone
 * **Driveway & Front Entry**: Aligns with front perimeter access points.
 * **Backyard Deck, Patio & Pool**: Stylized water basin styling for pools and spas with perimeter lighting badges.
+
+<!-- IMAGE PLACEHOLDER: [Synthesized vector SVG floor plan showing architectural door swing arcs, exterior window double-line symbols, glowing clickable entity pins, and room boundary outlines] -->
 
 ---
 

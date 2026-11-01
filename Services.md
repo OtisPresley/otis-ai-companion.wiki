@@ -1,6 +1,6 @@
 # 🏷️ Services Reference Guide
 
-This page is the definitive technical reference for all **46 services** registered by **Otis AI Companion** in Home Assistant (`services.yaml`).
+This page is the definitive technical reference for all **51 services** registered by **Otis AI Companion** in Home Assistant (`services.yaml`).
 
 ---
 
@@ -95,6 +95,15 @@ This page is the definitive technical reference for all **46 services** register
 | :--- | :--- | :--- |
 | `otis_ai.get_user_rules` | Retrieve persisted user behavioral rules, persona guidelines, and onboarding preferences. | Dictionary of user behavioral rules. |
 | `otis_ai.set_user_rules` | Save or update persona profile, autonomy policies, quiet hours, and household instructions. | Persisted rules dictionary. |
+| `otis_ai.dismiss_recommendation` | Mute a proactive recommendation so it stays hidden across sessions and reboots. | Dismissal status. |
+| `otis_ai.restore_recommendation` | Unhide and restore a previously dismissed recommendation to the active feed. | Restoration status. |
+| `otis_ai.reset_dismissed_recommendations` | Reset all dismissed recommendations, restoring them to the Proactive Feed. | Reset report. |
+
+### Local Edge LLM & Telemetry Benchmarking
+| Service Name | Description | Response Data |
+| :--- | :--- | :--- |
+| `otis_ai.test_local_llm` | Test local Ollama or OpenAI-compatible server connectivity, model readiness, and roundtrip ping. | Server status, latency (ms), discovered models. |
+| `otis_ai.benchmark_local_llm` | Benchmark local LLM inference throughput (tokens/sec), generation latency, and output tokens. | Throughput (t/s), generation duration, token metrics. |
 
 ---
 
@@ -947,5 +956,40 @@ Clears all dismissed recommendations from backend storage, restoring every hidde
 ```yaml
 action: otis_ai.reset_dismissed_recommendations
 response_variable: reset_result
+```
+
+---
+
+## 50. Service: `otis_ai.test_local_llm`
+
+Queries a local Ollama or OpenAI-compatible server (vLLM, LocalAI, LM Studio) for connectivity, discovered models, and roundtrip latency.
+
+### Parameters:
+* `url` *(string, optional)*: Override URL to test (defaults to configured local LLM URL, e.g. `http://10.0.12.228:11434`).
+
+### YAML Example:
+```yaml
+action: otis_ai.test_local_llm
+data:
+  url: "http://10.0.12.228:11434"
+response_variable: health_result
+```
+
+---
+
+## 51. Service: `otis_ai.benchmark_local_llm`
+
+Executes a standardized smart home reasoning prompt against the local LLM and records throughput in tokens per second, generation latency, and output tokens.
+
+### Parameters:
+* `prompt` *(string, optional)*: Custom reasoning prompt to benchmark (defaults to standard smart home telemetry reasoning test).
+* `model` *(string, optional)*: Specific model tag to benchmark (defaults to active local LLM model, e.g. `qwen2.5:1.5b`).
+
+### YAML Example:
+```yaml
+action: otis_ai.benchmark_local_llm
+data:
+  model: "qwen2.5:1.5b"
+response_variable: benchmark_result
 ```
 
