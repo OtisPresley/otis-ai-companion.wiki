@@ -14,7 +14,9 @@ Otis AI replaces this with **Dynamic Presence-Based Audio Routing** (`notify_rou
   <img alt="Presence-Aware Audio Routing Decision Flow" src="https://raw.githubusercontent.com/wiki/OtisPresley/otis-ai-companion/images/media-routing-flow.png" width="850" />
 </p>
 
-<!-- IMAGE PLACEHOLDER: [Presence-based audio routing panel in the Lovelace card showing active target speakers mapped to currently occupied rooms] -->
+<p align="center">
+  <img width="900" alt="image" src="https://github.com/user-attachments/assets/32260dd8-c9ba-41fd-b8a8-3a6a792b8342" />
+</p>
 
 ### Key Engineering Enhancements:
 1. **Defensive Boolean Handling**:
@@ -30,7 +32,9 @@ Otis AI replaces this with **Dynamic Presence-Based Audio Routing** (`notify_rou
 
 Otis AI features a vendor-agnostic, capability-driven multi-zone matrix amplifier engine (`matrix_presets.py`). It dynamically discovers matrix hardware without hardcoded single-vendor biases, supporting standard Home Assistant `media_player` platforms.
 
-<!-- IMAGE PLACEHOLDER: [Lovelace Capabilities tab displaying the active Multi-Zone Matrix Amplifier Hardware Profile, output zones, and shared audio sources] -->
+<p align="center">
+  <img width="1120" height="817" alt="image" src="https://github.com/user-attachments/assets/32dc8939-69f2-429a-9b6e-3b455616297c" />
+</p>
 
 ### Supported First-Class Matrix Amplifier Presets:
 | Preset Key | Hardware / Vendor Profile | Supported Integrations / Platforms | Typical Channels & Features |
