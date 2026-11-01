@@ -1,6 +1,8 @@
 # 🎛️ Otis Companion Lovelace Card
 
-<!-- IMAGE PLACEHOLDER: [A comprehensive view of the Otis Companion Lovelace card on a Home Assistant dashboard in Panel Mode, displaying glassmorphic status indicators, proactive suggestion badges, interactive chat interface, and floor plan canvas] -->
+<p align="center">
+  <img width="900" alt="image" src="https://github.com/user-attachments/assets/a6b91801-013b-463e-ac5d-6417b35a3cf4" />
+</p>
 
 The **Otis Companion Lovelace Card** (`otis-companion-card.js`) is an interactive dashboard interface featuring frosted glassmorphism, responsive navigation tabs, real-time voice speech streaming, and vector SVG floor plan inspection.
 
@@ -19,7 +21,15 @@ The card features 6 curated theme presets designed for different dashboard aesth
 | **`sunset`** | Twilight amber and coral glow. | Warm amber (`#f59e0b`) and coral pink (`#f43f5e`) gradients. |
 | **`light_frost`** | Crisp pearl white frosted glass. | Elegant frosted white glass with high readability for daytime wall tablets. |
 
-<!-- IMAGE PLACEHOLDER: [Visual comparison of the 6 theme presets: ha_native, cyberpunk, midnight, emerald, sunset, and light_frost displayed on sample dashboard cards] -->
+<p align="center">
+  <img width="250" alt="image" src="https://github.com/user-attachments/assets/ac34c382-c98c-4cf0-9967-2bc0aa34e463" />
+  <img width="250" alt="image" src="https://github.com/user-attachments/assets/3bd3c178-f3f4-4013-88fd-e44490e9de81" />
+  <img width="250" alt="image" src="https://github.com/user-attachments/assets/d9d509f2-b688-4ec9-8a52-44a034f23d6d" />
+  <img width="250" alt="image" src="https://github.com/user-attachments/assets/c1fc251a-4e0c-45d7-897f-00557c10985d" />
+  <img width="250" alt="image" src="https://github.com/user-attachments/assets/0c7a9909-82e2-4bb9-aa7e-acdb2ecc4bbe" />
+  <img width="250" alt="image" src="https://github.com/user-attachments/assets/d22c4bab-214a-4d70-936c-00cfefd6a1d8" />
+  <img width="250" alt="image" src="https://github.com/user-attachments/assets/a754f45e-a453-49c1-8902-072305059522" />
+</p>
 
 ---
 
@@ -91,7 +101,9 @@ Located directly above the main tab bar, the card organizes navigation into dedi
 * **System Vital Statistics**: Active areas, controllable actuators, active automations, and orphan alerts.
 * **AI Provider Health Chip**: Live connection status to primary and secondary LLM agents.
 
-<!-- IMAGE PLACEHOLDER: [Otis AI Companion card on the Status tab showing system maturity dial, room presence badges, active diagnostics, and AI provider health chip] -->
+<p align="center">
+  <img width="900" alt="image" src="https://github.com/user-attachments/assets/ff4d8220-4304-44e9-a12c-ad3bafe94586" />
+</p>
 
 ### 2. ⚡ Proactive Suggestions Feed
 * **Category Filter Pills**: Filter recommendations by `All`, `Habits & Routines`, `Lighting & Auto`, `Media`, `Security`, `Energy`, `Dashboards`, `Cleanup`, or `System`.
@@ -103,7 +115,9 @@ Located directly above the main tab bar, the card organizes navigation into dedi
   * Toggling "Show Ignored" reveals dismissed suggestions with an `Ignored` badge, subtle muted opacity, and a 1-click `↺ Restore` button.
   * Card Editor and Rules Modal (`⚙️ Rules` -> `Dashboard & Layout`) also provide global toggles and reset controls to manage ignored recommendations.
 
-<!-- IMAGE PLACEHOLDER: [Otis AI Companion card on the Suggestions tab showing pending habit automations with priority tags, category filters, and 'Approve' / 'Dismiss' buttons] -->
+<p align="center">
+  <img width="900" alt="image" src="https://github.com/user-attachments/assets/8b787ad8-38d2-4e90-b991-4b0fda39cf40" />
+</p>
 
 ### 3. 💬 Assist Co-Pilot Chat
 * **Direct Web Speech Voice Input**: Tap the microphone button to stream voice directly from your browser.
@@ -112,7 +126,9 @@ Located directly above the main tab bar, the card organizes navigation into dedi
 * **Live Markdown Preview**: A responsive live preview pane (`.chat-live-preview`) renders headings, lists, bold text, and code blocks before you send your message.
 * **Multi-Turn Memory**: Maintains conversation context across multiple turns for interactive wizards.
 
-<!-- IMAGE PLACEHOLDER: [Otis AI Companion card on the Chat tab showing animated 5-bar voice waveform visualizer, live markdown input preview, and markdown rendered assistant responses] -->
+<p align="center">
+  <img width="900" alt="image" src="https://github.com/user-attachments/assets/9f6f1373-a696-4839-9a23-abccc2aff42a" />
+</p>
 
 ### 4. 🗺️ Interactive SVG Floor Plan
 * **Multi-Floor Zone Pills**: Toggle between `All Floors`, `Ground & Outdoor`, `Upper Level`, and `Outdoor Only`.
@@ -123,7 +139,9 @@ Located directly above the main tab bar, the card organizes navigation into dedi
 * **Room Inspection Drawers**: Click room boundaries to view all devices, climate sensors, and states for that area.
 * **Walkthrough Modal**: Drag-and-drop video upload to re-transcribe or re-generate floor plans.
 
-<!-- IMAGE PLACEHOLDER: [Otis AI Companion card on the Floor Plan tab showing interactive SVG rooms with glowing light badges, zone toggle pills, and room inspection drawer] -->
+<p align="center">
+  <img width="900" alt="image" src="https://github.com/user-attachments/assets/280aee4a-7d1d-4978-8031-bfc21073c925" />
+</p>
 
 ---
 
