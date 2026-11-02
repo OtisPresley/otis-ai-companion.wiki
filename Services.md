@@ -108,6 +108,7 @@ This page is the definitive technical reference for all **55 services** register
 | `otis_ai.test_local_llm` | Test local Ollama or OpenAI-compatible server connectivity, model readiness, and roundtrip ping. | Server status, latency (ms), discovered models. |
 | `otis_ai.benchmark_local_llm` | Benchmark local LLM inference throughput (tokens/sec), generation latency, and output tokens. | Throughput (t/s), generation duration, token metrics. |
 | `otis_ai.pull_local_llm_model` | Pull and download an LLM model onto the local Ollama instance and set active. | Pull status, active model confirmation. |
+| `otis_ai.execute_tool_plan` | Autonomous multi-step function calling execution using local Ollama or vLLM models with tool schema validation and fallback parsing. | Plan execution status, executed tool calls, LLM reasoning trace. |
 
 ---
 
@@ -1066,4 +1067,41 @@ action: otis_ai.pull_local_llm_model
 data:
   model: "qwen2.5:3b"
 ```
+
+---
+
+## 56. Service: `otis_ai.execute_tool_plan` (v0.1.21)
+
+Executes an explicit tool plan or lets a local LLM (Ollama or OpenAI-compatible vLLM / LocalAI) autonomously plan, execute, and verify smart home actions using standard JSON Schema definitions. Supports native Ollama v0.3+ / OpenAI function calling, as well as resilient fallback extraction for `<tool_call>` XML tags, markdown ````json ```` blocks, and inline syntax.
+
+### Parameters:
+* `prompt` *(string, optional)*: Natural language instruction for the local LLM to plan and execute tools autonomously.
+* `plan` *(list, optional)*: Explicit list of tool call objects (`[{"name": "...", "parameters": {...}}]`) to execute directly.
+* `auto_execute` *(boolean, optional, default: true)*: Automatically execute discovered or planned tool calls against Home Assistant.
+* `model` *(string, optional)*: Local LLM model override.
+
+### YAML Example (Autonomous Natural Language Execution):
+```yaml
+action: otis_ai.execute_tool_plan
+data:
+  prompt: "Audit system health with sentinel, auto-remediate stuck actuators, and pin any unpinned living room lights to the floorplan."
+response_variable: plan_result
+```
+
+### YAML Example (Explicit Structured Tool Plan):
+```yaml
+action: otis_ai.execute_tool_plan
+data:
+  plan:
+    - name: "pin_floorplan_entity"
+      parameters:
+        entity_id: "light.living_room_ceiling"
+        room: "living_room"
+        view_mode: "3d"
+    - name: "turn_off_stuck_actuator"
+      parameters:
+        entity_id: "switch.patio_heater"
+response_variable: plan_result
+```
+
 
