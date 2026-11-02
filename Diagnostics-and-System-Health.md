@@ -65,18 +65,34 @@ Before performing updates, modifying YAML files, or running heavy maintenance jo
 
 ---
 
-## 🛡️ Otis Sentinel: Continuous Watchdog & 1-Click Self-Healing
+## 🛡️ Otis Sentinel: Continuous Watchdog & Proactive Self-Healing
 
-Starting in **v1.5.9**, **Otis Sentinel** (`sentinel_manager.py`) provides continuous telemetry anomaly monitoring and proactive self-healing across 5 critical domains:
+**Otis Sentinel** (`sentinel_manager.py`) provides continuous telemetry anomaly monitoring, automated self-healing, and proactive notifications across 8 critical domains:
 
 1. **Climate Short-Cycling & Extreme Runaway Deltas**: Detects rapid compressor cycling (< 4m) or extreme divergence (> 25°) between ambient sensor readings and thermostat targets to avoid HVAC compressor damage.
-2. **Battery Depletion Watchdog**: Monitors battery percentages, alerting at **Critical** (<= 10%) and **Low** (<= 20%) before key sensors or door locks drop offline unexpectedly.
+2. **Battery Depletion Watchdog**: Monitors battery percentages, alerting at **Critical** (<= 10%) and **Low** (<= 20%) before key sensors or door locks drop offline unexpectedly, with 1-click persistent reminder notifications (`notify_battery_replacement`).
 3. **Security Perimeter Watchdog**: Detects smart locks left unlocked or garage doors left open for > 60 minutes, generating instant 1-click **Secure Perimeter** cards.
 4. **Failed Integration Detection**: Automatically audits `config_entries` for `SETUP_ERROR` or `SETUP_RETRY` states and provides 1-click live reloads without Home Assistant restarts.
-5. **Offline Infrastructure Nodes**: Identifies unavailable switches, access points, and media players.
+5. **Unresponsive BLE Proxies & Bluetooth Adapters**: Detects offline or disconnected ESPHome BLE proxies, Shelly Bluetooth gateways, and Bluetooth dongles. Automatically identifies matching hardware restart buttons (`button.<node>_restart`) or config entries and executes 1-click self-healing restart (`restart_ble_proxy`).
+6. **Runaway & Stuck Actuators**: Detects runaway lights, bathroom exhaust fans, and non-critical switches left ON continuously for excessive durations (> 90m for fans, > 120m for lights) while strictly excluding critical infrastructure (servers, UPS, refrigerators, PoE switches, network hardware). Offers 1-click `turn_off_stuck_actuator` auto-off remediation.
+7. **Zigbee & Z-Wave Mesh Routing Health**: Audits mesh health for dead or unresponsive Zigbee and Z-Wave routing nodes (`is_failed`, `node_status: dead`, offline mains routers) with 1-click self-healing ping/heal actions (`heal_mesh_node`).
+8. **Offline Infrastructure Nodes**: Identifies unavailable switches, access points, and media players.
 
-### ⚡ 1-Click Self-Healing Remediation
-All detected anomalies surface with high priority at the top of the **Proactive Feed** in the Companion Card. Tapping **Apply with 1-Click** executes the corresponding self-healing remediation (e.g. `lock.lock`, `cover.close_cover`, `config_entries.async_reload`, or setting safe climate targets).
+### ⚡ 1-Click Self-Healing Remediation & Automated Healing Pipeline
+- **Proactive Feed 1-Click Buttons**: All detected anomalies surface at the top of the **Proactive Feed** in the Companion Card with contextual action buttons:
+  - `🔒 Secure Perimeter`: Invokes `lock.lock` or `cover.close_cover`
+  - `❄️ Adjust Temperature`: Restores safe delta to runaway climate targets
+  - `🔄 Reload Integration`: Re-triggers config entry setup without restarting Core
+  - `🔄 Restart Proxy`: Presses ESPHome node restart button or reloads BLE entry
+  - `⚡ Turn Off`: Automatically powers down runaway lights/fans left unattended
+  - `📡 Ping / Heal Node`: Dispatches Z-Wave ping or Zigbee diagnostic frame
+  - `🔔 Notify Reminder`: Creates persistent notification reminders for low batteries
+- **Automated Self-Healing (`auto_remediate: true`)**:
+  When invoked via automation, script, or voice command, `otis_ai.run_sentinel_watchdog` with `auto_remediate: true` automatically executes safe self-healing remediations during the scan without requiring manual tap confirmation.
+- **Conversational Assist & Voice Intents**:
+  Residents can use natural voice or text in Assist / Co-Pilot chat:
+  - *"Run sentinel watchdog"* / *"Audit system anomalies"*
+  - *"Remediate anomalies"* / *"Fix sentinel alerts"* / *"Heal network"* / *"Auto heal system"*
 
 ### 4. Supervisor Safe Rollback & Bootloop Watchdog
 * When updates are applied, Otis AI monitors Home Assistant startup logs for 5 minutes.

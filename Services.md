@@ -349,23 +349,28 @@ data:
 
 ## 15. Service: `otis_ai.run_sentinel_watchdog`
 
-Executes a full diagnostic audit across HVAC compressors, battery sensors, security perimeter locks, and failing integrations.
+Executes a full diagnostic audit across HVAC compressors, battery sensors, security perimeter locks, unresponsive BLE proxies, stuck runaway switches/fans, and Zigbee/Z-Wave mesh routing health.
+
+### Parameters:
+* `auto_remediate` *(boolean, optional)*: Automatically execute self-healing remediations on safe detected anomalies (e.g. Turn off runaway lights/fans, reload failed integrations, restart BLE proxies, ping dead mesh nodes). Default: `false`.
 
 ### YAML Example:
 ```yaml
 action: otis_ai.run_sentinel_watchdog
-response_variable: anomalies
+data:
+  auto_remediate: true
+response_variable: watchdog_report
 ```
 
 ---
 
 ## 16. Service: `otis_ai.remediate_anomaly`
 
-Executes 1-click self-healing remediation for an anomaly flagged by Otis Sentinel (e.g. Auto-securing an unlocked perimeter lock, reloading a failed integration config entry, or adjusting runaway thermostat delta).
+Executes 1-click self-healing remediation for an anomaly flagged by Otis Sentinel (e.g. Auto-securing an unlocked perimeter lock, reloading a failed integration config entry, restarting an unresponsive BLE proxy, turning off runaway lights/fans, or pinging dead mesh nodes).
 
 ### Parameters:
 * `anomaly_id` *(string, required)*: Unique anomaly identifier.
-* `action` *(string, optional)*: Explicit remediation action override.
+* `action` *(string, optional)*: Explicit remediation action override (`secure_perimeter_entity`, `adjust_climate_target`, `reload_config_entry`, `turn_off_stuck_actuator`, `restart_ble_proxy`, `heal_mesh_node`, `notify_battery_replacement`, `dismiss`).
 
 ### YAML Example:
 ```yaml
