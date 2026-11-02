@@ -177,3 +177,24 @@ In addition to automated video walkthrough compilation, Otis AI includes a real-
   - `otis_ai.unpin_floorplan_entity`: Remove device pins from the SVG and persistent layout.
 * **Persistent Layout Storage**:
   - Click **💾 Save Changes** to invoke `otis_ai.update_floorplan_layout`, updating the SVG markup on disk and syncing metadata to `spatial_graph.json` and storage.
+
+---
+
+### Multi-Floor 3D Isometric View & Architectural Layering (v0.1.19)
+
+Otis AI Companion v0.1.19 introduces native **Multi-Floor 3D Isometric Projection**, converting 2D architectural boundaries into stacked axonometric layers:
+
+* **2.5D Axonometric Projection**:
+  - $30^\circ$ isometric projection angle computes 3D coordinates $(iso\_x, iso\_y)$ from 2D room boundaries $(x, y, w, h)$.
+  - Ground Floor and Outdoor Perimeter render at baseline elevation ($z = 0\text{px}$, Outdoor slab recessed at $z = -6\text{px}$).
+  - Upper Level floor slab suspends directly above ($z = +320\text{px}$), physically aligned with the building exterior envelope.
+* **Architectural Stacking & Depth Facets**:
+  - 3D floor slabs feature extruded South-facing and East-facing depth facets ($T = 12\text{px}$) with ambient drop shadows, simulating solid architectural floor plates.
+  - Multi-floor structural risers: Translucent dashed corner columns link Ground Level to Upper Level at building corners.
+  - Isometric staircase riser: An isometric zigzag path connects the Mudroom back stairs on Floor 1 up to the Gym landing on Floor 2.
+* **Dual-Mode & Standalone 3D SVGs**:
+  - Generates both dual-layer `otis_floorplan.svg` (embedding `#view-mode-2d` and `#view-mode-3d`) and standalone `otis_floorplan_3d.svg` (3D active by default, viewBox `0 0 1300 1080`).
+* **Lovelace Companion Card 2D/3D Switcher**:
+  - Toolbar selector (`📐 2D` vs `🧊 3D`) toggles view mode with instant memory retention in `localStorage`.
+  - Zone filtering ("All Floors", "Ground & Outdoor", "Upper Level", "Outdoor Only") dynamically isolates floor slabs and re-frames the camera viewBox.
+  - Interactive HTML pin overlay projects device badges onto 3D room centers using SVG Current Transformation Matrix transformations.

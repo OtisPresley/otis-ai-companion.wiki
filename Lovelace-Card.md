@@ -135,7 +135,11 @@ Located directly above the main tab bar, the card organizes navigation into dedi
 </p>
 
 ### 4. 🗺️ Interactive SVG Floor Plan
-* **Multi-Floor Zone Pills**: Toggle between `All Floors`, `Ground & Outdoor`, `Upper Level`, and `Outdoor Only`.
+* **2D Blueprint vs Multi-Floor 3D Isometric View (v0.1.19)**:
+  - Toggle between **`📐 2D`** (orthogonal architectural blueprint) and **`🧊 3D`** (axonometric multi-floor isometric projection) directly from the floorplan toolbar.
+  - In 3D Isometric mode, the Upper Level floats suspended ($+320\text{px}$) directly above the Ground Floor footprint, complete with 3D slab depth facets, translucent corner structural guide pillars, and an isometric staircase link.
+  - Device pins and entity badges dynamically project to their 3D isometric room coordinates using screen CTM matrix transforms.
+* **Multi-Floor Zone Pills**: Toggle between `All Floors`, `Ground & Outdoor`, `Upper Level`, and `Outdoor Only` with automatic camera viewBox reframing.
 * **Zero-Drift Dynamic Pin Matrix Transforms**: Uses native SVG CTM (`getScreenCTM()`) matrix calculations with dual `ResizeObserver` tracking both the container element and the SVG viewport, ensuring device pins remain pixel-locked to their architectural coordinates across arbitrary window resizing, tablet rotation, and scaling.
 * **Native `ha-state-icon` Rendering**: Pins render using Home Assistant's native icon components with live state reflection, color gradients, and domain-specific styling.
 * **Interactive Device Badges**: Click any light or switch badge in the floor plan to toggle the physical entity immediately.
