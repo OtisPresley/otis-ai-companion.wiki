@@ -160,10 +160,20 @@ In addition to automated video walkthrough compilation, Otis AI includes a real-
   - Click any room boundary to reveal interactive 8-point resize handles (`nw`, `n`, `ne`, `e`, `se`, `s`, `sw`, `w`).
   - Drag handles to expand, shrink, or shape room footprints.
   - Use the built-in **Boundary Inspector** to bind the SVG polygon directly to any registered Home Assistant `area_id` or adjust dimensions numerically.
-* **Add Device Pins Grouped by Room**:
+* **Add Device Pins Grouped by Room & Smart Geometric Centering**:
   - Click **➕ Add Entity** in the editor toolbar.
   - Entities from the entire Home Assistant instance are grouped naturally by **Room** (with contextual room emojis and device counts), with an Unassigned group for standalone or new hardware.
   - Use the real-time search bar to filter devices across room names, friendly names, domains, or entity IDs.
-  - Click any device to drop its pin onto the blueprint at the current viewport center.
+  - **Smart Room Centering**: Clicking any device resolves its registered `area_id`, locates that room's architectural `<rect>` bounds within the SVG canvas, and drops the pin directly in the geometric center of the room (`rx + rw/2, ry + rh/2`) rather than dumping at an arbitrary default coordinate.
+* **Conversational Assist & Voice Pinning**:
+  - Control floor plan device pins using natural language voice or text through Assist and the Co-Pilot chat:
+    - *"Pin chandelier to dining room on the floorplan"*
+    - *"Pin patio lights to backyard"*
+    - *"Pin light.desk at 450, 320"*
+    - *"Unpin light.desk from floorplan"*
+  - Intercepted directly by `OtisAIConversationAgent`, automatically parsing entity and area references and computing room center bounds with anti-stacking offsets.
+* **Programmatic Floor Plan Pinning Services**:
+  - `otis_ai.pin_floorplan_entity`: Add or relocate entity badges programmatically by area name or canvas coordinates (`x, y`).
+  - `otis_ai.unpin_floorplan_entity`: Remove device pins from the SVG and persistent layout.
 * **Persistent Layout Storage**:
   - Click **💾 Save Changes** to invoke `otis_ai.update_floorplan_layout`, updating the SVG markup on disk and syncing metadata to `spatial_graph.json` and storage.
