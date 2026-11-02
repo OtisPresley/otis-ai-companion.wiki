@@ -82,7 +82,8 @@ Located directly above the main tab bar, the card organizes navigation into dedi
     * **Current User**: Applies the theme to the active user's session and browser profile.
     * **Specific User...**: Select any registered Home Assistant user or person from a dropdown to set their profile theme directly (`frontend.user_data_<uid>`) without altering other family members' themes.
     * **All Users (Global Profile Sync)**: Sets the backend theme and broadcasts the theme across all user profiles simultaneously.
-  * ⚙️ **Rules** (`⚙️ Rules`): Launches the 4-tab interactive User Behavioral Rules modal to configure persona (Concierge, Butler, Minimalist, Custom), tone, response length, autonomy safeguards, quiet hours, and custom household rules.
+  * ⚙️ **Rules** (`⚙️ Rules`): Launches the 5-tab interactive User Behavioral Rules modal to configure Dashboard & Layout (`Modern Responsive Sections` vs. `Classic Grid`, `Sleek Touch Buttons` vs. `Standard Grid Cards`, `Agenda Daily List` vs. `Full Month Grid`, and `⚡ Regenerate Now`), persona (Concierge, Butler, Minimalist, Custom), tone, response length, autonomy safeguards, quiet hours, and custom household rules.
+  * ⚡ **Regenerate** (`⚡ Regenerate`): 1-click dashboard regeneration chip in the launchpad header to cleanly rebuild the Command Center, all Studios, and Room subviews immediately using the latest styles and active entities.
 
 * **Glance Strip — Weather & Calendar**:
   * Seamlessly positioned between Studios and Rooms on the Command Center home view.
@@ -123,6 +124,9 @@ Located directly above the main tab bar, the card organizes navigation into dedi
 * **Direct Web Speech Voice Input**: Tap the microphone button to stream voice directly from your browser.
 * **5-Bar Audio Waveform Visualizer**: Real-time animated equalizer bars respond to microphone audio input.
 * **Auto-Expanding Input Box**: Textarea expands vertically (up to 140px) as you type. Use `Enter` to send and `Shift + Enter` for new lines.
+* **Direct Clipboard Image Pasting (Ctrl+V)**: Paste images or screenshots directly from your operating system clipboard into Assist chat for multimodal visual diagnostics and scene inspection.
+* **1-Click Turn Retry (`🔄 Retry`)**: Instantly re-request or re-execute any assistant turn with a single click.
+* **Direct Blueprint Management & Deployment**: Interactive `🚀 Deploy & Update Blueprint` action cards generated in chat let you inspect YAML, customize blueprint options, and deploy directly to `/config/blueprints/automation/<path>`.
 * **Live Markdown Preview**: A responsive live preview pane (`.chat-live-preview`) renders headings, lists, bold text, and code blocks before you send your message.
 * **Multi-Turn Memory**: Maintains conversation context across multiple turns for interactive wizards.
 

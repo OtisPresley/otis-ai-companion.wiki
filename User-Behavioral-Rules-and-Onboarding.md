@@ -106,6 +106,7 @@ The Otis Companion Lovelace Card (`custom:otis-companion-card`) provides a dedic
    - Select navigation button style: `Sleek Touch Buttons` (balanced 2-column buttons with contextual icons) vs `Standard Grid Cards`.
    - Select calendar display format: `Agenda Daily List` (clean, mobile-friendly schedule list) vs `Month Grid`.
    - Set primary content focus: `Balanced`, `Quick Navigation First`, or `Schedule & Weather First`.
+   - **⚡ Regenerate Now**: Direct 1-click action button inside the tab to cleanly rebuild Command Center, all Studios, and Room subviews immediately matching the selected styles without waiting for a full restart.
 2. **🎭 Persona & Tone**:
    - Choose persona preset (`Concierge`, `Butler`, `Minimalist`, `Custom`).
    - Customize assistant persona name (default: `Otis`).
@@ -122,7 +123,7 @@ The Otis Companion Lovelace Card (`custom:otis-companion-card`) provides a dedic
 5. **📝 Custom Instructions**:
    - Multi-line textarea for custom household rules, resident quirks, nicknames, and room instructions.
 
-Clicking **Save Preferences** immediately persists settings to `.storage/otis_ai_rules`, automatically triggers `otis_ai.sync_dashboards` to regenerate the Command Center to match your chosen aesthetic, and marks onboarding as completed.
+Clicking **Save Preferences** immediately persists settings to `.storage/otis_ai_rules`, automatically triggers `otis_ai.regenerate_dashboards` (`force_regenerate=True`) and broadcasts `lovelace_updated` bus events to rebuild the Command Center and Studios to match your chosen aesthetic instantly, and marks onboarding as completed.
 
 ---
 

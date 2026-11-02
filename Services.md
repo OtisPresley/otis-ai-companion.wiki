@@ -1,6 +1,6 @@
 # 🏷️ Services Reference Guide
 
-This page is the definitive technical reference for all **51 services** registered by **Otis AI Companion** in Home Assistant (`services.yaml`).
+This page is the definitive technical reference for all **53 services** registered by **Otis AI Companion** in Home Assistant (`services.yaml`).
 
 ---
 
@@ -31,6 +31,7 @@ This page is the definitive technical reference for all **51 services** register
 | `otis_ai.delete_theme` | Remove custom theme file from `/config/themes/` and reload. | Success status. |
 | `otis_ai.create_command_center` | Generate or refresh the non-admin User Command Center dashboard. | Dashboard URL, creation status. |
 | `otis_ai.sync_dashboards` | Resynchronize Studios and Room views with live entity registries. | Dashboard sync status. |
+| `otis_ai.regenerate_dashboards` | Cleanly rebuild Command Center, all Studios, and Room subviews. | Dashboard regeneration status. |
 
 ### Otis Sentinel Watchdog & Self-Healing
 | Service Name | Description | Response Data |
@@ -104,6 +105,7 @@ This page is the definitive technical reference for all **51 services** register
 | :--- | :--- | :--- |
 | `otis_ai.test_local_llm` | Test local Ollama or OpenAI-compatible server connectivity, model readiness, and roundtrip ping. | Server status, latency (ms), discovered models. |
 | `otis_ai.benchmark_local_llm` | Benchmark local LLM inference throughput (tokens/sec), generation latency, and output tokens. | Throughput (t/s), generation duration, token metrics. |
+| `otis_ai.pull_local_llm_model` | Pull and download an LLM model onto the local Ollama instance and set active. | Pull status, active model confirmation. |
 
 ---
 
@@ -380,21 +382,33 @@ action: otis_ai.create_command_center
 
 ## 18. Service: `otis_ai.sync_dashboards`
 
-Synchronizes Studios (Floor Plan, Media, Security, Climate) and Room views across `/command-center` and `/otis-ai` with current Home Assistant entity registries, preserving view 0 card configurations.
+Synchronizes Studios (Floor Plan, Media, Security, Climate & Pool, Energy) and Room views across `/command-center` and `/otis-ai` with current Home Assistant entity registries, preserving custom user cards and subviews.
 
 ### Parameters:
-* `force_overwrite` *(boolean, optional)*: Force overwrite view configurations. Default: `false`.
+* `force` / `regenerate` *(boolean, optional)*: Cleanly regenerate all studio and room views to reflect active layout styles without inheriting stale view structures. Default: `false`.
+* `force_overwrite` *(boolean, optional)*: Legacy alias for `force`. Default: `false`.
 
 ### YAML Example:
 ```yaml
 action: otis_ai.sync_dashboards
 data:
-  force_overwrite: false
+  force: true
 ```
 
 ---
 
-## 19. Service: `otis_ai.execute_macro`
+## 19. Service: `otis_ai.regenerate_dashboards`
+
+Cleanly rebuilds the Home Command Center (`/command-center`), all 5 Studios (Floor Plan, Media, Security, Climate & Pool, Energy), and all Room subviews matching the user's current aesthetic preferences (Modern Responsive Sections vs. Classic Grid, Sleek Touch Buttons vs. Standard Grid Cards, Agenda Daily List vs. Full Month Grid) and live entity registries. Stale views are discarded while preserving custom user cards and subviews, and `lovelace_updated` bus events are fired for instant frontend reload.
+
+### YAML Example:
+```yaml
+action: otis_ai.regenerate_dashboards
+```
+
+---
+
+## 20. Service: `otis_ai.execute_macro`
 
 Executes a multi-step smart home macro sequence with pre-flight safety validation and prior state snapshotting.
 
@@ -412,7 +426,7 @@ data:
 
 ---
 
-## 20. Service: `otis_ai.rollback_macro`
+## 21. Service: `otis_ai.rollback_macro`
 
 Rolls back the most recently executed macro (or specified macro ID), restoring all altered entities back to their exact prior operational states.
 
@@ -426,7 +440,7 @@ action: otis_ai.rollback_macro
 
 ---
 
-## 21. Service: `otis_ai.list_macros`
+## 22. Service: `otis_ai.list_macros`
 
 Returns the catalogue of available macro templates and the execution history stack with timestamps and altered entities count.
 
@@ -438,7 +452,7 @@ response_variable: macros
 
 ---
 
-## 22. Service: `otis_ai.audio_handoff`
+## 23. Service: `otis_ai.audio_handoff`
 
 Transfers or mirrors playing audio between rooms across multi-zone matrix amplifiers (e.g. Control4) using spatial topology.
 
@@ -459,7 +473,7 @@ data:
 
 ---
 
-## 23. Service: `otis_ai.media_follow_me`
+## 24. Service: `otis_ai.media_follow_me`
 
 Evaluates real-time presence sensors and dynamically follows user audio playback into newly occupied rooms.
 
@@ -475,7 +489,7 @@ data:
 
 ---
 
-## 24. Service: `otis_ai.release_idle_sources`
+## 25. Service: `otis_ai.release_idle_sources`
 
 Audits multi-zone matrix amplifier channels and powers down unmonitored zones where playback has ceased.
 
@@ -491,7 +505,7 @@ data:
 
 ---
 
-## 25. Service: `otis_ai.notify_voice`
+## 26. Service: `otis_ai.notify_voice`
 
 Delivers presence-aware voice TTS announcements dynamically routed to occupied rooms via `notify_router`, with spatial audio ducking and quiet hours awareness.
 
@@ -516,7 +530,7 @@ data:
 
 ---
 
-## 26. Service: `otis_ai.get_energy_summary`
+## 27. Service: `otis_ai.get_energy_summary`
 
 Discovers electrical power meters, live wattages, solar inverter generation, battery storage levels, and current TOU grid tariff period.
 
@@ -528,7 +542,7 @@ response_variable: energy_summary
 
 ---
 
-## 27. Service: `otis_ai.load_shed`
+## 28. Service: `otis_ai.load_shed`
 
 Drives dynamic load shedding during grid peak hours or battery discharge, deferring Tier 1 (EV chargers, pool pumps, water heaters) or Tier 2 (climate setback, entertainment amplifiers).
 
@@ -544,7 +558,7 @@ data:
 
 ---
 
-## 28. Service: `otis_ai.restore_shed_loads`
+## 29. Service: `otis_ai.restore_shed_loads`
 
 Restores previously shedded appliances, EV chargers, and thermostat setpoints back to their pre-shed configurations.
 
@@ -560,7 +574,7 @@ data:
 
 ---
 
-## 29. Service: `otis_ai.get_presence_states`
+## 30. Service: `otis_ai.get_presence_states`
 
 Returns fused room occupancy probability states (0.0 to 1.0) synthesized from mmWave micro-radar, PIR motion sensors, media playback, and BLE beacon RSSI.
 
@@ -572,7 +586,7 @@ response_variable: presence_states
 
 ---
 
-## 30. Service: `otis_ai.analyze_camera`
+## 31. Service: `otis_ai.analyze_camera`
 
 Captures a live snapshot from a security camera, executes deduplication across multi-stream camera channels (main/sub/clear/fluent), and evaluates scene context via Gemini Vision.
 
@@ -591,7 +605,7 @@ response_variable: camera_analysis
 
 ---
 
-## 31. Service: `otis_ai.evaluate_contextual_alerts`
+## 32. Service: `otis_ai.evaluate_contextual_alerts`
 
 Audits perimeter access points against occupancy and darkness baselines (e.g., garage doors open while away, exterior gates left ajar after sunset).
 
@@ -603,7 +617,7 @@ response_variable: perimeter_alerts
 
 ---
 
-## 32. Service: `otis_ai.mine_habits`
+## 33. Service: `otis_ai.mine_habits`
 
 Mines Home Assistant's SQLite recorder database (`home-assistant_v2.db`) in read-only mode to extract recurring trigger-action sequences and generate native routine proposals.
 
@@ -622,7 +636,7 @@ response_variable: mined_habits
 
 ---
 
-## 33. Service: `otis_ai.get_circadian_curves`
+## 34. Service: `otis_ai.get_circadian_curves`
 
 Computes adaptive solar circadian lighting curves (color temperature and brightness percentage) and seasonal HVAC curves tailored to your latitude and current sun elevation.
 
@@ -634,7 +648,7 @@ response_variable: circadian_curves
 
 ---
 
-## 34. Service: `otis_ai.audit_habit_deviations`
+## 35. Service: `otis_ai.audit_habit_deviations`
 
 Audits active home state against learned behavioral baselines to detect pattern anomalies (e.g. Missed bedtime routine with exterior lights on and unlocked perimeter doors late at night).
 
@@ -646,7 +660,7 @@ response_variable: habit_deviations
 
 ---
 
-## 35. Service: `otis_ai.audit_unassigned_entities`
+## 36. Service: `otis_ai.audit_unassigned_entities`
 
 Audits entity and device registries for unassigned rooms, computing heuristic spatial match scores (0.0 to 1.0) and human-readable rationales.
 
@@ -663,7 +677,7 @@ response_variable: commissioning_audit
 
 ---
 
-## 36. Service: `otis_ai.auto_commission_entities`
+## 37. Service: `otis_ai.auto_commission_entities`
 
 Executes 1-click autonomous room assignment for all unassigned entities and parent devices meeting the confidence threshold.
 
@@ -679,7 +693,7 @@ data:
 
 ---
 
-## 37. Service: `otis_ai.register_federated_node`
+## 38. Service: `otis_ai.register_federated_node`
 
 Registers a remote Home Assistant edge instance (e.g. Guest House, Workshop, Camper / Marine node) into the local node federation registry.
 
@@ -707,7 +721,7 @@ data:
 
 ---
 
-## 38. Service: `otis_ai.remove_federated_node`
+## 39. Service: `otis_ai.remove_federated_node`
 
 Deregisters a remote Home Assistant instance from the federation registry and clears its cached state machines.
 
@@ -723,7 +737,7 @@ data:
 
 ---
 
-## 39. Service: `otis_ai.sync_federated_nodes`
+## 40. Service: `otis_ai.sync_federated_nodes`
 
 Synchronizes state machines from all registered satellite nodes into local namespaced entities (`federated.<node_id>.<entity_id>`) and tracks round-trip network latency.
 
@@ -737,7 +751,7 @@ action: otis_ai.sync_federated_nodes
 
 ---
 
-## 40. Service: `otis_ai.call_remote_service`
+## 41. Service: `otis_ai.call_remote_service`
 
 Dispatches a service call to be executed on a remote federated Home Assistant edge node.
 
@@ -760,7 +774,7 @@ data:
 
 ---
 
-## 41. Service: `otis_ai.get_federation_status`
+## 42. Service: `otis_ai.get_federation_status`
 
 Retrieves live health status, network latency (ms), entity counts, and core version across all registered federated edge nodes.
 
@@ -772,7 +786,7 @@ response_variable: federation_status
 
 ---
 
-## 42. Service: `otis_ai.get_user_rules`
+## 43. Service: `otis_ai.get_user_rules`
 
 Retrieves the currently persisted user behavioral rules, persona guidelines, quiet hours settings, autonomy safeguards, and onboarding completion status from `.storage/otis_ai_rules`.
 
@@ -801,7 +815,7 @@ response_variable: user_rules
 
 ---
 
-## 43. Service: `otis_ai.set_user_rules`
+## 44. Service: `otis_ai.set_user_rules`
 
 Saves or updates user behavioral rules, persona guidelines, autonomy safeguards, and custom household instructions to persistent storage.
 
@@ -844,7 +858,7 @@ data:
 
 ---
 
-## 44. Service: `otis_ai.duck_media`
+## 45. Service: `otis_ai.duck_media`
 
 Temporarily attenuates (ducks) volume or pauses active media players in targeted rooms (and spatially adjacent rooms) to provide acoustic clarity during voice interaction or announcements.
 
@@ -870,7 +884,7 @@ response_variable: duck_report
 
 ---
 
-## 45. Service: `otis_ai.restore_media`
+## 46. Service: `otis_ai.restore_media`
 
 Restores previously ducked media players back to their original recorded volume levels and resumes paused streams.
 
@@ -890,7 +904,7 @@ response_variable: restore_report
 
 ---
 
-## 46. Service: `otis_ai.get_voice_assist_status`
+## 47. Service: `otis_ai.get_voice_assist_status`
 
 Inspects Home Assistant's native voice stack, returning configured Assist pipelines, preferred pipeline name, voice satellite states, active wake-word models, and quiet hours telemetry.
 
@@ -914,7 +928,7 @@ response_variable: voice_status
 
 ---
 
-## 47. Service: `otis_ai.dismiss_recommendation`
+## 48. Service: `otis_ai.dismiss_recommendation`
 
 Mutes and dismisses a proactive smart home recommendation card so it remains persistently hidden from the Proactive Feed across browser sessions, app restarts, and Home Assistant Core reboots. Dismissed entries are persisted in `.storage/otis_ai_rules`.
 
@@ -931,7 +945,7 @@ response_variable: dismiss_result
 
 ---
 
-## 48. Service: `otis_ai.restore_recommendation`
+## 49. Service: `otis_ai.restore_recommendation`
 
 Restores a previously dismissed recommendation back into the active Proactive Feed.
 
@@ -948,7 +962,7 @@ response_variable: restore_result
 
 ---
 
-## 49. Service: `otis_ai.reset_dismissed_recommendations`
+## 50. Service: `otis_ai.reset_dismissed_recommendations`
 
 Clears all dismissed recommendations from backend storage, restoring every hidden suggestion back to the active Proactive Feed.
 
@@ -960,7 +974,7 @@ response_variable: reset_result
 
 ---
 
-## 50. Service: `otis_ai.test_local_llm`
+## 51. Service: `otis_ai.test_local_llm`
 
 Queries a local Ollama or OpenAI-compatible server (vLLM, LocalAI, LM Studio) for connectivity, discovered models, and roundtrip latency.
 
@@ -977,7 +991,7 @@ response_variable: health_result
 
 ---
 
-## 51. Service: `otis_ai.benchmark_local_llm`
+## 52. Service: `otis_ai.benchmark_local_llm`
 
 Executes a standardized smart home reasoning prompt against the local LLM and records throughput in tokens per second, generation latency, and output tokens.
 
@@ -991,5 +1005,22 @@ action: otis_ai.benchmark_local_llm
 data:
   model: "qwen2.5:1.5b"
 response_variable: benchmark_result
+```
+
+---
+
+## 53. Service: `otis_ai.pull_local_llm_model`
+
+Pulls and downloads a specified model tag (such as `qwen2.5:3b`, `qwen2.5:7b`, or `deepseek-r1:1.5b`) onto the connected local Ollama instance, validates inference readiness, and sets it as the active local model.
+
+### Parameters:
+* `model` *(string, required)*: The model tag to pull (e.g. `qwen2.5:3b`, `qwen2.5:7b`).
+* `url` *(string, optional)*: Custom endpoint URL (defaults to configured local LLM URL, e.g. `http://10.0.12.228:11434`).
+
+### YAML Example:
+```yaml
+action: otis_ai.pull_local_llm_model
+data:
+  model: "qwen2.5:3b"
 ```
 
