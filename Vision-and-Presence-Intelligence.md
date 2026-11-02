@@ -91,3 +91,22 @@ The discovery engine continuously audits exterior access points against darkness
 * Gates left unlatched past sunset.
 * Exterior locks unsecured after bedtime.
 
+---
+
+## 4. Real-Time Fused Presence & Room Elevation (v0.1.20)
+
+Otis AI fuses multiple sensor domains (motion PIR, mmWave radars, media playback, device trackers, and person entities) into unified room-level occupancy states:
+
+### Dynamic Presence Entities
+* `binary_sensor.otis_presence_<room_slug>`: Real-time room occupancy state (`on`/`off`) with attributes:
+  * `device_class`: `occupancy`
+  * `probability`: Numeric probability ($0.0$ to $1.0$)
+  * `confidence`: `high` / `moderate` / `low`
+  * `status`: `occupied` / `vacant`
+  * `active_sensors`: List of active sensors driving the fused state
+  * `area_id`: Home Assistant Area identifier
+* `binary_sensor.otis_active_occupancy`: Household-level presence sensor (`on` if any room is occupied).
+
+### Dynamic Lovelace Elevation
+When rooms are occupied, Otis AI automatically elevates the active room cards to the top of the `/command-center` dashboard in Modern Sections mode. Vacant rooms collapse gracefully (taking 0px vertical height), providing zero-clutter awareness of household activity.
+

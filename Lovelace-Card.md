@@ -144,7 +144,8 @@ Located directly above the main tab bar, the card organizes navigation into dedi
 * **Native `ha-state-icon` Rendering**: Pins render using Home Assistant's native icon components with live state reflection, color gradients, and domain-specific styling.
 * **Interactive Device Badges**: Click any light or switch badge in the floor plan to toggle the physical entity immediately.
 * **Pin Inspector Modal & Drag-and-Drop Repositioning**: Admins can drag pins across the canvas or click them to open the Pin Inspector for coordinate nudging or removal.
-* **Room Inspection Drawers**: Click room boundaries to view all devices, climate sensors, and states for that area.
+* **Room Inspection Drawers & Live Presence (v0.1.20)**: Click room boundaries to inspect devices, environmental metrics, and live occupancy status (`🟢 Active (N%)` vs `⚪ Vacant`) dynamically driven by fused room presence.
+* **Contextual Presence Elevation**: Active rooms automatically surface to the top of the `/command-center` dashboard, showing quick tiles for lighting, climate, and media control.
 * **Walkthrough Modal**: Drag-and-drop video upload to re-transcribe or re-generate floor plans.
 
 <p align="center">
