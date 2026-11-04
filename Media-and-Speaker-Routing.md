@@ -132,6 +132,23 @@ data:
 
 ---
 
+## 🏃 Autonomous Spatial Audio Migration & Follow-Me Hand-Off (Phase 4 Step 3)
+
+Otis AI bridges spatial presence transitions and the multi-zone audio architecture:
+
+* **Autonomous Follow-Me Routing**:
+  - Whenever `sensor.otis_spatial_migration` reports room-to-room transition intent with confidence >= 0.70, `AudioHandoffManager` checks if media is actively playing in the departure room.
+  - If media is active, Otis smoothly transfers or mirrors playback to the destination area (`mode: follow`), maintaining source stream selection and volume.
+  - If no media is playing, the migration cleanly bypasses audio routing with zero overhead.
+* **Quiet Hours Volume Guard**:
+  - If migration takes place during quiet hours (evaluated via `rules_manager.py`), target zone volume is automatically clamped to the configured quiet threshold (e.g. `<= 20%`).
+* **Departed Zone Auto-Handoff on Arrival**:
+  - As soon as occupancy in the target area is confirmed by room mmWave/motion sensors, Otis finalizes the handoff by powering off the departed room's audio zone, ensuring zero phantom amplifier draw.
+* **Watchdog & Cancellation Rollback**:
+  - If the user aborts migration or the 10-minute occupancy watchdog expires, target zone audio is immediately powered down, restoring pre-migration silence.
+
+---
+
 ## 🎙️ Assist Pipeline Coordination & Wake-Word Readiness
 
 Otis AI bridges Home Assistant's native voice stack (`assist_pipeline`, `assist_satellite`, and `wake_word`):
