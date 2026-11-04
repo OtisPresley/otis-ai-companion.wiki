@@ -73,7 +73,8 @@ This page is the definitive technical reference for all **55 services** register
 | Service Name | Description | Response Data |
 | :--- | :--- | :--- |
 | `otis_ai.get_presence_states` | Return fused occupancy probabilities (mmWave + PIR + media + BLE). | Room occupancy probabilities. |
-| `otis_ai.analyze_camera` | Capture camera snapshot and analyze visual scene via Gemini Vision. | Visual analysis and tags. |
+| `otis_ai.analyze_camera` | Capture camera snapshot and analyze visual scene via Local LLM / Ollama or Gemini Vision. | Visual analysis, detected objects, anomaly report. |
+| `otis_ai.audit_perimeter` | Run concurrent snapshot anomaly scans across all perimeter cameras. | Multi-camera perimeter scan report. |
 | `otis_ai.evaluate_contextual_alerts` | Audit perimeter security context and suspicious occupancy anomalies. | Perimeter alert feed. |
 
 ### Self-Supervised Habit Learning & Behavioral Modeling
@@ -648,11 +649,12 @@ response_variable: presence_states
 
 ## 33. Service: `otis_ai.analyze_camera`
 
-Captures a live snapshot from a security camera, executes deduplication across multi-stream camera channels (main/sub/clear/fluent), and evaluates scene context via Gemini Vision.
+Captures a live snapshot from a security camera, executes deduplication across multi-stream camera channels (main/sub/clear/fluent), and evaluates scene context and perimeter anomalies via Local Multimodal LLM (Ollama / OpenAI-compatible vision) or edge sensors.
 
 ### Parameters:
 * `camera_entity_id` *(string, required)*: Camera entity ID.
 * `prompt` *(string, optional)*: Custom visual prompt override.
+* `model` *(string, optional)*: Vision model override (e.g. `llama3.2-vision:latest`, `llava`, `qwen2.5-vl`). Auto-detects installed vision models by default.
 
 ### YAML Example:
 ```yaml
@@ -660,12 +662,33 @@ action: otis_ai.analyze_camera
 data:
   camera_entity_id: "camera.frontdoor"
   prompt: "Is a delivery package or person present on the porch?"
+  model: "llama3.2-vision:latest"
 response_variable: camera_analysis
 ```
 
 ---
 
-## 34. Service: `otis_ai.evaluate_contextual_alerts`
+## 34. Service: `otis_ai.audit_perimeter`
+
+Runs concurrent camera snapshot anomaly scans across all perimeter cameras (driveway, porch, gates, yard, patio) using local multimodal vision. Updates `sensor.otis_perimeter_sentinel` and fires `otis_ai_perimeter_anomaly_detected` on high/critical anomalies.
+
+### Parameters:
+* `camera_entities` *(list, optional)*: Explicit list of cameras to audit. If omitted, all perimeter cameras are auto-discovered from area and entity metadata.
+
+### YAML Example:
+```yaml
+action: otis_ai.audit_perimeter
+data:
+  camera_entities:
+    - camera.driveway
+    - camera.front_porch
+    - camera.backyard_gate
+response_variable: perimeter_audit
+```
+
+---
+
+## 35. Service: `otis_ai.evaluate_contextual_alerts`
 
 Audits perimeter access points against occupancy and darkness baselines (e.g., garage doors open while away, exterior gates left ajar after sunset).
 

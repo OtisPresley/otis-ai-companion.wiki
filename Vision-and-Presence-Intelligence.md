@@ -72,7 +72,46 @@ Within each physical camera device, streams are grouped by their canonical key (
 
 ---
 
-## 3. Gemini Vision Snapshot Analysis
+## 3. Local Multimodal LLM Vision & Perimeter Anomaly Detection (Phase 5 Step 1)
+
+Otis AI integrates local, privacy-first multimodal vision reasoning via Ollama and OpenAI-compatible inference servers (`llama3.2-vision`, `llava`, `qwen2.5-vl`, `minicpm`). Camera snapshots are captured directly via Home Assistant Core and analyzed locally at the network edge with zero cloud dependency.
+
+### Capabilities:
+- **Zero-Cloud Local Inference**: Frames are encoded and dispatched to local vision models using Ollama native `/api/chat` or OpenAI-compatible `/v1/chat/completions`.
+- **Perimeter Object Classification**: Detects and extracts `detected_objects` (`person`, `vehicle`, `package`, `animal`) and identifies spatial zones (`driveway`, `porch`, `front_door`, `backyard`, `gate`).
+- **Anomaly Detection & Severity Ranking**: Identifies loitering, perimeter breaches, nighttime prowlers, unattended packages, or open perimeter gates with severity classifications (`normal`, `low`, `medium`, `high`, `critical`).
+- **Actionable Remediation**: Proposes actionable mitigations (`turn_on_floodlights`, `notify_security`, `log_delivery`).
+- **Perimeter Sentinel Telemetry**: Automatically updates `sensor.otis_perimeter_sentinel` and fires `otis_ai_perimeter_anomaly_detected` bus events on high/critical anomalies.
+- **Fail-Safe Telemetry Fallback**: If local LLM vision inference is unavailable, the pipeline gracefully falls back to smart camera binary sensor inspection.
+
+### Single Camera Snapshot Analysis:
+
+```yaml
+action: otis_ai.analyze_camera
+data:
+  camera_entity_id: "camera.driveway"
+  prompt: "Examine driveway approach for unauthorized vehicles or loitering persons."
+  model: "llama3.2-vision:latest"  # Optional, auto-detects installed vision model
+response_variable: analysis_result
+```
+
+### Concurrent Perimeter Security Audit:
+
+Audit all exterior cameras (or a specified subset) concurrently across the perimeter:
+
+```yaml
+action: otis_ai.audit_perimeter
+data:
+  camera_entities:
+    - camera.driveway
+    - camera.front_porch
+    - camera.backyard_gate
+response_variable: perimeter_audit
+```
+
+---
+
+## 4. Gemini Vision Snapshot Analysis
 
 Analyze visual security context using Google's Gemini Vision multimodal models directly from Home Assistant:
 
