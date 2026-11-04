@@ -1473,6 +1473,52 @@ data:
   force_rebuild: false
 ```
 
+---
+
+## 73. Service: `otis_ai.schedule_ev_charging` (v0.1.41)
+
+Generates an optimized 24-hour EV charging schedule that prioritizes soaking up excess solar production and utilizing low-cost off-peak utility tariffs before a designated departure time.
+
+### Parameters:
+* `target_soc_pct` *(integer, optional, default: 80)*: Desired EV battery charge percentage before departure.
+* `target_departure_time` *(string, optional, default: "07:00")*: Departure time in `HH:MM` format.
+* `battery_capacity_kwh` *(float, optional, default: 77.0)*: EV usable battery capacity in kWh.
+* `max_charge_rate_kw` *(float, optional, default: 9.6)*: Maximum charging power in kW.
+* `prefer_solar_surplus` *(boolean, optional, default: true)*: Prioritize excess solar production.
+* `ev_entity` *(string, optional)*: Specific EV battery SoC sensor entity ID.
+
+### YAML Example:
+```yaml
+action: otis_ai.schedule_ev_charging
+data:
+  target_soc_pct: 80
+  target_departure_time: "07:00"
+  battery_capacity_kwh: 77.0
+  prefer_solar_surplus: true
+response_variable: ev_plan
+```
+
+---
+
+## 74. Service: `otis_ai.execute_energy_arbitrage` (v0.1.41)
+
+Applies active 24-hour schedule recommendations to physical EV chargers (turn on, turn off, or adjust charging amperage) and stationary battery equipment.
+
+### Parameters:
+* `apply_ev_schedule` *(boolean, optional, default: true)*: Dispatch commands to discovered EV chargers.
+* `apply_battery_mode` *(boolean, optional, default: true)*: Dispatch commands to stationary home battery.
+* `dry_run` *(boolean, optional, default: false)*: Simulate control dispatch without calling device services.
+
+### YAML Example:
+```yaml
+action: otis_ai.execute_energy_arbitrage
+data:
+  apply_ev_schedule: true
+  apply_battery_mode: true
+  dry_run: false
+```
+
+
 
 
 

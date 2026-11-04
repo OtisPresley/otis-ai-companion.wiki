@@ -146,6 +146,52 @@ Otis AI integrates battery arbitrage directly into natural language conversation
 
 ---
 
+## 4. Smart EV Charging Orchestration & Dynamic Tariffs (v0.1.41)
+
+Phase 7 enriches the energy orchestrator with dynamic wholesale spot pricing, contextual solar forecasting, and smart electric vehicle (EV) charging co-optimization.
+
+### 🚗 Smart EV Charging Optimization
+Otis AI automatically discovers connected EVSE equipment (e.g. Rivian Wall Charger, Tesla Wall Connector, Wallbox, Easee, ChargePoint) and vehicle telemetry (battery SoC, charge limits) across Home Assistant.
+
+* **Solar Surplus Absorption**: Prioritizes charging during daytime solar surplus windows, absorbing excess photovoltaic generation directly into the vehicle battery to prevent grid export curtailment.
+* **Off-Peak Tariff Synchronization**: Computes the exact energy (kWh) and duration required to meet the driver's morning departure target (e.g. 80% SoC by 07:00 AM) using lowest-cost off-peak grid hours.
+* **Peak Window Pausing**: Automatically pauses EV charging during high-cost peak utility windows (e.g. 2:00 PM – 7:00 PM).
+* **Cross-Battery Protection**: Coordinates with stationary home batteries to ensure the home battery does not discharge into the EV battery during off-peak hours.
+
+### 📊 Dynamic Spot Pricing & Contextual Solar Forecasting
+* **Dynamic Spot Rates**: Automatically ingests hourly spot pricing from Nordpool, Amber Electric, and Tibber sensors, including real-time detection of negative pricing events (where the grid pays you to consume power).
+* **Provider Solar Forecasting**: Ingests detailed hourly prediction curves from Forecast.Solar and Solcast sensors with automatic fallback to astronomical insolation curves.
+
+### 🛠️ New Services & Sensors
+
+#### `otis_ai.schedule_ev_charging`
+Generate an optimized 24-hour EV charging schedule:
+```yaml
+action: otis_ai.schedule_ev_charging
+data:
+  target_soc_pct: 80
+  target_departure_time: "07:00"
+  battery_capacity_kwh: 77.0
+  max_charge_rate_kw: 9.6
+  prefer_solar_surplus: true
+response_variable: ev_plan
+```
+
+#### `otis_ai.execute_energy_arbitrage`
+Dispatch active charging controls and battery modes to physical devices:
+```yaml
+action: otis_ai.execute_energy_arbitrage
+data:
+  apply_ev_schedule: true
+  apply_battery_mode: true
+  dry_run: false
+```
+
+#### `sensor.otis_energy_arbitrage`
+Reports live telemetry including `current_action`, `mode`, `current_soc_pct`, `daily_solar_forecast_kwh`, `projected_savings_usd`, `projected_peak_shave_kwh`, and detailed `ev_charging` status.
+
+---
+
 ## 🎛️ Whole-Home Energy Studio
 
 Otis AI automatically generates and provisions an **Energy Studio** dashboard view at `/command-center/energy` and `/otis-ai/energy`, providing:
