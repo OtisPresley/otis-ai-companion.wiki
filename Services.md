@@ -120,6 +120,7 @@ This page is the definitive technical reference for all **55 services** register
 | `otis_ai.sync_entity_telemetry` | Scan live Home Assistant states, device attributes, and area assignments to index fresh entity telemetry into the local vector store for real-time semantic retrieval. | Indexed count, entity IDs, total chunks. |
 | `otis_ai.index_device_manual` | Ingest hardware manuals with manufacturer, model, and domain taxonomy tags into the RAG vector store. | Document ID, title, chunk count. |
 | `otis_ai.toggle_audio_follow` | Enable, disable, or toggle autonomous spatial audio migration as users move between rooms. | Success status, active audio_follow_enabled state. |
+| `otis_ai.announce_visual_alert` | Synthesize and announce proactive conversational voice notification on visual alerts with spatial audio ducking. | Dispatched status, conversational message, target area. |
 
 ---
 
@@ -1375,6 +1376,33 @@ Enables, disables, or toggles autonomous room-to-room spatial audio migration, u
 action: otis_ai.toggle_audio_follow
 data:
   enabled: false
+```
+
+---
+
+## 68. Service: `otis_ai.announce_visual_alert` (v0.1.38)
+
+Synthesizes and broadcasts a proactive voice alert on visual activity or security anomalies, featuring spatial audio ducking, persona tone adaptation, and quiet-hours-aware volume attenuation.
+
+### Parameters:
+* `camera_entity_id` *(string, optional)*: Associated camera entity ID.
+* `message` *(string, optional)*: Optional explicit message to broadcast instead of persona synthesis.
+* `detected_objects` *(list, optional)*: Detected object classes (e.g. `["person", "vehicle"]`).
+* `perimeter_zone` *(string, optional)*: Zone name (e.g. `driveway`, `front_porch`).
+* `severity` *(string, optional)*: Alert severity (`low`, `medium`, `high`, `critical`).
+* `target_area` *(string, optional)*: Target speaker room. Defaults to occupied rooms or preferred speaker.
+* `force` *(boolean, optional, default: false)*: Bypass 45-second anti-spam cooldown.
+
+### YAML Example:
+```yaml
+action: otis_ai.announce_visual_alert
+data:
+  camera_entity_id: camera.driveway
+  perimeter_zone: driveway
+  detected_objects:
+    - person
+  severity: high
+  force: true
 ```
 
 
