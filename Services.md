@@ -93,7 +93,9 @@ This page is the definitive technical reference for all **55 services** register
 | `otis_ai.remove_federated_node` | Unregister a remote federated node. | Removal status. |
 | `otis_ai.sync_federated_nodes` | Synchronize state machines from all registered satellite nodes. | Synchronized node status. |
 | `otis_ai.call_remote_service` | Execute a Home Assistant service call on a satellite edge node. | Remote execution status. |
-| `otis_ai.get_federation_status` | Retrieve connectivity, latency, entity counts, and version across nodes. | Federation topology status. |
+| `otis_ai.forward_remote_command` | Transparently route a service execution to a remote federated entity or namespaced entity ID. | Remote execution status. |
+| `otis_ai.broadcast_cluster_message` | Broadcast an alert or persistent notification across all active online federated edge nodes. | Broadcast summary. |
+| `otis_ai.get_federation_status` | Retrieve connectivity, latency, entity counts, health score, and version across nodes. | Federation topology status. |
 
 ### User Behavioral Rules & Persona Management
 | Service Name | Description | Response Data |
@@ -921,7 +923,7 @@ data:
 
 ## 44. Service: `otis_ai.get_federation_status`
 
-Retrieves live health status, network latency (ms), entity counts, and core version across all registered federated edge nodes.
+Retrieves live health status, network latency (ms), health score, entity counts, and core version across all registered federated edge nodes.
 
 ### YAML Example:
 ```yaml
@@ -931,7 +933,48 @@ response_variable: federation_status
 
 ---
 
-## 45. Service: `otis_ai.get_user_rules`
+## 45. Service: `otis_ai.forward_remote_command`
+
+Transparently executes a service on a remote federated entity using either namespaced entity IDs (`federated.<node_id>.<domain>.<obj>`) or explicit node parameters.
+
+### Parameters:
+* `entity_id` *(string, required)*: Target entity (e.g. `federated.guest_house.light.bed` or `light.bed`).
+* `service` *(string, required)*: Service name to execute (e.g. `turn_on`, `turn_off`, `toggle`).
+* `node_id` *(string, optional)*: Explicit node ID (optional if extracted from namespaced entity).
+* `service_data` *(dict, optional)*: Key-value parameters passed to remote service.
+
+### YAML Example:
+```yaml
+action: otis_ai.forward_remote_command
+data:
+  entity_id: "federated.guest_house.light.bedroom_lamp"
+  service: "turn_on"
+  service_data:
+    brightness: 180
+```
+
+---
+
+## 46. Service: `otis_ai.broadcast_cluster_message`
+
+Broadcasts an emergency alert or persistent notification simultaneously across all active online federated edge nodes.
+
+### Parameters:
+* `message` *(string, required)*: Content of the message/alert.
+* `title` *(string, optional)*: Title of notification (default: `Otis Cluster Notification`).
+* `target_nodes` *(list, optional)*: Specific list of node IDs to target (omit to broadcast to all enabled nodes).
+
+### YAML Example:
+```yaml
+action: otis_ai.broadcast_cluster_message
+data:
+  title: "Perimeter Alert"
+  message: "Front gate open after hours. Check security cameras."
+```
+
+---
+
+## 47. Service: `otis_ai.get_user_rules`
 
 Retrieves the currently persisted user behavioral rules, persona guidelines, quiet hours settings, autonomy safeguards, and onboarding completion status from `.storage/otis_ai_rules`.
 

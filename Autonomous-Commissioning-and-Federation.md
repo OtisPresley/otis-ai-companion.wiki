@@ -48,9 +48,14 @@ Homes with outbuildings (detached garages, workshops, guest cottages) or mobile 
 
 ### Features
 * **Persistent Node Storage**: Configured nodes and credentials are saved in `.storage/otis_ai_federation_nodes`.
+* **Clustering & Architecture Roles**: Flexible topology support (`primary`, `satellite`, `outbuilding`, `mobile_marine`) to categorize edge nodes across detached workshops, guest houses, RVs, and marine vessels.
+* **Domain Filtering & Selective Exposure**: Restrict synchronization via `allowed_domains` or `excluded_domains` (e.g. exclude high-bandwidth camera streams or media players).
 * **Asynchronous REST State Sync**: Queries remote instances concurrently (`/api/states`), caching satellite entities namespaced locally as `federated.<node_id>.<entity_id>`.
-* **Live Latency & Health Monitoring**: Continuous round-trip ping telemetry measuring latency in milliseconds (`latency_ms`), connection health (`online`, `offline`), and remote Core version.
-* **Remote Service Proxying**: Execute native Home Assistant services across instances using `otis_ai.call_remote_service`.
+* **Automated Cluster Health Scoring (0–100%)**: Continuously monitors round-trip latency, node availability, and failure rates, classifying cluster health as `healthy`, `degraded`, `offline`, or `idle`.
+* **Real-Time Telemetry Publication**: Automatically sets `sensor.otis_federation_cluster` and `sensor.otis_federated_nodes` with full diagnostic attributes.
+* **Transparent Remote Service Routing**: Route actions directly using namespaced entity identifiers via `otis_ai.forward_remote_command`.
+* **Emergency & Cluster Event Broadcasting**: Broadcast alerts or persistent notifications across all active cluster nodes concurrently using `otis_ai.broadcast_cluster_message`.
+* **Non-Blocking Background Sync Engine**: Automated background synchronization loop with configurable intervals and non-blocking asyncio task scheduling.
 
 ### Registering a Remote Satellite Node
 
@@ -64,20 +69,36 @@ data:
   token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
   ssl: false
   enabled: true
+  role: "outbuilding"
+  allowed_domains:
+    - light
+    - switch
+    - climate
+    - binary_sensor
+  excluded_domains:
+    - camera
 ```
 
-### Remote Service Execution Example
+### Transparent Remote Service Execution
 
-Turn off lights in the guest house from the main house automation pipeline:
+Turn off lights in the guest house using either explicit node parameters or namespaced entity routing:
 
 ```yaml
-action: otis_ai.call_remote_service
+action: otis_ai.forward_remote_command
 data:
-  node_id: "guest_house"
-  domain: "light"
+  entity_id: "federated.guest_house.light.all_guest_lights"
   service: "turn_off"
-  service_data:
-    entity_id: "light.all_guest_lights"
+```
+
+### Cluster Alert Broadcasting
+
+Broadcast an urgent storm or intruder warning across all active cluster edge nodes:
+
+```yaml
+action: otis_ai.broadcast_cluster_message
+data:
+  title: "Severe Weather Warning"
+  message: "Tornado warning issued for immediate area. Secure perimeter."
 ```
 
 ---
