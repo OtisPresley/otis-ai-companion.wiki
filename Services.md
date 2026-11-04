@@ -1442,6 +1442,38 @@ data:
   confirmed: true
 ```
 
+---
+
+## 71. Service: `otis_ai.audit_mesh_health` (v0.1.40)
+
+Executes a non-blocking comprehensive health audit across Zigbee (ZHA / Zigbee2MQTT), Z-Wave JS, and Thread/Matter mesh topologies, evaluating Link Quality (LQI), signal strength (RSSI), round-trip time (RTT), and calculating the overall unified Mesh Health Score.
+
+### YAML Example:
+```yaml
+action: otis_ai.audit_mesh_health
+```
+
+---
+
+## 72. Service: `otis_ai.heal_mesh_node` (v0.1.40)
+
+Autonomously repairs and remediates dead, unresponsive, or degraded mesh nodes via protocol-tailored actions (Z-Wave ping/heal_node/rebuild_routes, ZHA reconfigure, Zigbee2MQTT heal requests).
+
+### Parameters:
+* `node_id` *(string, required)*: Identifier of the mesh device or node to heal.
+* `protocol` *(string, optional)*: Mesh protocol (`zwave_js`, `zha`, `zigbee2mqtt`, `thread`).
+* `force_rebuild` *(boolean, optional, default: false)*: Force network-wide route rebuilding.
+
+### YAML Example:
+```yaml
+action: otis_ai.heal_mesh_node
+data:
+  node_id: "zwave_js_14"
+  protocol: zwave_js
+  force_rebuild: false
+```
+
+
 
 
 

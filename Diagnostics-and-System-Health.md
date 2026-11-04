@@ -156,3 +156,24 @@ Example Benchmark Metrics:
 <p align="center">
   <img width="900" alt="image" src="https://github.com/user-attachments/assets/83213587-502b-4eb8-a676-2a7199ae0cde" />
 </p>
+
+---
+
+## 📡 Autonomous Self-Healing Mesh Networking (Phase 6)
+
+Otis AI continuously audits Zigbee (ZHA and Zigbee2MQTT), Z-Wave JS, and Thread/Matter mesh topologies. It parses routing neighbor tables, evaluates Link Quality (LQI) and signal strength (RSSI), detects dead/unresponsive nodes, and calculates an overall **Mesh Health Score (0–100%)**.
+
+### Telemetry Sensor: `sensor.otis_mesh_health`
+* **State**: `healthy` (90–100%), `degraded` (60–89%), `critical` (< 60%), or `no_mesh_detected`.
+* **Attributes**:
+  * `health_score`: Real-time score based on dead nodes (-20 pts) and marginal links (-5 pts).
+  * `total_nodes`: Total mesh nodes discovered across all radio stacks.
+  * `dead_nodes_count`: Count of dead/unresponsive nodes.
+  * `marginal_nodes_count`: Count of nodes with LQI < 50 or RSSI < -80 dBm.
+  * `dead_nodes`: List of affected node names/IDs.
+  * `protocols`: Detected protocols (`zwave_js`, `zigbee`, `thread`).
+  * `recent_healings`: History of recent self-healing actions.
+
+### Autonomous Remediation (`otis_ai.heal_mesh_node`)
+When dead or degraded nodes are detected, Otis AI automatically surfaces proactive healing cards in Lovelace with 1-click `📡 Heal Mesh Node` actions to trigger protocol-tailored pings, route repairs, and Z-Wave rebuilds.
+
