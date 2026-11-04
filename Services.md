@@ -109,6 +109,10 @@ This page is the definitive technical reference for all **55 services** register
 | `otis_ai.benchmark_local_llm` | Benchmark local LLM inference throughput (tokens/sec), generation latency, and output tokens. | Throughput (t/s), generation duration, token metrics. |
 | `otis_ai.pull_local_llm_model` | Pull and download an LLM model onto the local Ollama instance and set active. | Pull status, active model confirmation. |
 | `otis_ai.execute_tool_plan` | Autonomous multi-step function calling execution using local Ollama or vLLM models with tool schema validation and fallback parsing. | Plan execution status, executed tool calls, LLM reasoning trace. |
+| `otis_ai.index_document` | Ingest user manuals, setup guides, and markdown notes into the persistent local RAG vector store with automatic semantic chunking. | Document ID, chunk count, category. |
+| `otis_ai.query_knowledge_base` | Hybrid semantic vector and lexical keyword search across indexed smart home documentation and event logs. | Ranked knowledge snippets, relevance scores, metadata. |
+| `otis_ai.index_entity_history` | Ingest recent state transitions, sentinel anomaly logs, or hardware logs for an entity into searchable RAG context. | Indexing confirmation, chunk count. |
+| `otis_ai.clear_knowledge_base` | Prune or wipe knowledge store entries by category, document ID, or full reset. | Deletion count, remaining chunks and documents. |
 
 ---
 
@@ -1103,5 +1107,91 @@ data:
         entity_id: "switch.patio_heater"
 response_variable: plan_result
 ```
+
+---
+
+## 57. Service: `otis_ai.index_document` (v0.1.22)
+
+Ingests a user manual, setup guide, or troubleshooting document into the local RAG knowledge store. Automatically chunks long text into semantic passages and computes dense vector embeddings using local Ollama (`/api/embed` or `/api/embeddings`), OpenAI (`/v1/embeddings`), or deterministic subword hash fallback vectors.
+
+### Parameters:
+* `title` *(string, required)*: Descriptive title of the manual or document.
+* `content` *(string, required)*: Text or markdown body of the document to index.
+* `category` *(string, optional, default: manual)*: Category for targeted filtering (`manual`, `troubleshooting`, `device_spec`, `note`).
+* `document_id` *(string, optional)*: Unique document identifier (e.g. `manual:tp_link_ks205`).
+* `metadata` *(object, optional)*: Optional dictionary of metadata attributes (`entity_id`, `area`, `manufacturer`).
+
+### YAML Example:
+```yaml
+action: otis_ai.index_document
+data:
+  title: "Inovelli Blue 2-in-1 Dimmer Switch Manual"
+  category: "manual"
+  document_id: "manual:inovelli_vzm31sn"
+  content: |
+    To factory reset the Inovelli Blue Series Dimmer:
+    Hold the Config/Favorites button and the Up Paddle simultaneously for 20 seconds
+    until the LED bar flashes red. Release immediately.
+response_variable: index_result
+```
+
+---
+
+## 58. Service: `otis_ai.query_knowledge_base` (v0.1.22)
+
+Performs hybrid semantic vector and lexical keyword search across indexed smart home documentation and historical event logs. Returns ranked passages with relevance scores, vector scores, and metadata.
+
+### Parameters:
+* `query` *(string, required)*: Search question or keywords (e.g. "How do I factory reset Inovelli switch?").
+* `limit` *(integer, optional, default: 3)*: Maximum number of relevant knowledge chunks to return.
+* `category` *(string, optional)*: Optional category filter.
+* `min_score` *(float, optional, default: 0.12)*: Minimum similarity threshold score.
+
+### YAML Example:
+```yaml
+action: otis_ai.query_knowledge_base
+data:
+  query: "How do I factory reset my smart switch?"
+  limit: 3
+response_variable: search_result
+```
+
+---
+
+## 59. Service: `otis_ai.index_entity_history` (v0.1.22)
+
+Ingests recent state transitions, Sentinel watchdog remediation logs, or hardware logs for an entity into searchable RAG context.
+
+### Parameters:
+* `entity_id` *(string, required)*: Home Assistant entity identifier (e.g. `switch.patio_heater`).
+* `events` *(list, optional)*: Optional explicit list of event objects (`{time, state, description}`).
+* `max_events` *(integer, optional, default: 20)*: Maximum number of events to process.
+
+### YAML Example:
+```yaml
+action: otis_ai.index_entity_history
+data:
+  entity_id: "switch.patio_heater"
+response_variable: history_result
+```
+
+---
+
+## 60. Service: `otis_ai.clear_knowledge_base` (v0.1.22)
+
+Prunes or wipes knowledge store entries by category, specific document ID, or full reset.
+
+### Parameters:
+* `category` *(string, optional)*: Optional category to clear.
+* `document_id` *(string, optional)*: Optional specific document identifier to remove.
+
+### YAML Example:
+```yaml
+action: otis_ai.clear_knowledge_base
+data:
+  category: "event_history"
+response_variable: clear_result
+```
+
 
 
