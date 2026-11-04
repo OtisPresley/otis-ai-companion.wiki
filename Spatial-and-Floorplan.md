@@ -198,3 +198,29 @@ Otis AI Companion v0.1.19 introduces native **Multi-Floor 3D Isometric Projectio
   - Toolbar selector (`📐 2D` vs `🧊 3D`) toggles view mode with instant memory retention in `localStorage`.
   - Zone filtering ("All Floors", "Ground & Outdoor", "Upper Level", "Outdoor Only") dynamically isolates floor slabs and re-frames the camera viewBox.
   - Interactive HTML pin overlay projects device badges onto 3D room centers using SVG Current Transformation Matrix transformations.
+
+---
+
+### Interactive Floorplan 3D Orbit & Pitch Controls (v0.1.25)
+
+Otis AI Companion v0.1.25 enhances the 3D Floor Plan engine with full **User-Controlled 3D Isometric Orbit, Pitch Incline, and Zero-Drift Pin Locking**:
+
+* **Dynamic Camera Orbit ($0^\circ \dots 360^\circ$) & Pitch Incline ($30^\circ \dots 75^\circ$)**:
+  - Users can freely orbit the azimuth angle around $360^\circ$ and adjust camera pitch incline from shallow angle ($30^\circ$) to near top-down ($75^\circ$).
+  - Smooth hardware-accelerated CSS 3D perspective projection (`perspective: 1200px`, `transform-style: preserve-3d`).
+* **Zero-Drift Relative SVG Coordinate Locking**:
+  - Device pins and entity badges are positioned via normalized percentage vectors relative to the SVG canvas viewBox bounds.
+  - Because the device pins share the exact 3D canvas stage, dynamic camera orbit and pitch manipulation produce **zero subpixel drift** under any rotation, tilt, or viewport resize.
+* **Automatic 3D Pin Billboarding**:
+  - Pin badges and icons counter-rotate on GPU hardware acceleration (`rotateZ(-azimuth) rotateX(-pitch)`) to remain upright, distortion-free, and legible facing the viewer from all orbit angles.
+* **Touch & Pointer Drag-to-Orbit**:
+  - Click and drag directly across the canvas to smoothly rotate azimuth and tilt pitch with pointer capture.
+  - Trackpad / mouse wheel zooming ($0.6\times \dots 1.8\times$) adjusts canvas scaling dynamically.
+* **Floating Frosted Glass 3D HUD**:
+  - Real-time azimuth and pitch readouts with dual continuous sliders.
+  - Single-click angle steppers ($\pm 15^\circ$ azimuth, $\pm 5^\circ$ pitch).
+  - 8 cardinal and isometric angle preset pills (`0° N`, `45° NE`, `90° E`, `135° SE`, `180° S`, `225° SW`, `270° W`, `315° NW`).
+  - One-click default reset (`↺ Reset`) and collapse/expand toggle.
+* **Persistent Camera State & Editor Mode Integration**:
+  - Custom azimuth, pitch, and zoom scale persist across browser sessions in `localStorage`.
+  - Automatically transitions to an orthogonal 2D grid when entering canvas Edit Mode for room boundary tuning, and restores the active 3D camera projection upon exit.
