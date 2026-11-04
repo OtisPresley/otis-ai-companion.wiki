@@ -224,3 +224,19 @@ Otis AI Companion v0.1.25 enhances the 3D Floor Plan engine with full **User-Con
 * **Persistent Camera State & Editor Mode Integration**:
   - Custom azimuth, pitch, and zoom scale persist across browser sessions in `localStorage`.
   - Automatically transitions to an orthogonal 2D grid when entering canvas Edit Mode for room boundary tuning, and restores the active 3D camera projection upon exit.
+
+---
+
+### Raised Transparent 3D Glass Walls (v0.1.26)
+
+Otis AI Companion v0.1.26 upgrades the 3D isometric canvas from a planar projection to a physical 3D architectural shell with **Raised Transparent Glass Walls**:
+
+* **Perimeter 3D Glass Wall Extrusion**:
+  - Each room footprint automatically extrudes four vertical frosted glass wall panels (North, South, East, West) standing perpendicular to the floor in true 3D space (`transform: rotateX/rotateY`).
+  - Top wall edges feature cyan neon architectural caps with ambient glow, providing crisp spatial boundary definition.
+  - Outdoor zones (deck, patio, pool) render low architectural glass railings ($45\%$ height with amber/green accents) to distinguish exterior living spaces from interior rooms.
+* **Contextual Presence Glow**:
+  - Transparent glass walls dynamically illuminate with an emerald green glow (`#10b981`) when occupancy is detected in a room, offering instant 3D awareness of household activity.
+* **HUD Wall Controls**:
+  - A dedicated `🏢 3D Walls` toggle pill allows toggling the glass walls on or off.
+  - Step buttons ($\pm 4\text{px}$) allow tuning wall height between $10\text{px}$ and $50\text{px}$ (default $28\text{px}$), with persistent storage in `localStorage`.
