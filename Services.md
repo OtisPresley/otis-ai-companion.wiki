@@ -1405,6 +1405,44 @@ data:
   force: true
 ```
 
+---
+
+## 69. Service: `otis_ai.toggle_voice_announcements` (v0.1.39)
+
+Enables, disables, or toggles proactive spoken voice announcements for security and camera detections (`switch.otis_voice_announcements`).
+
+### Parameters:
+* `enabled` *(boolean, optional)*: Explicit boolean state. If omitted, toggles current state.
+
+### YAML Example:
+```yaml
+action: otis_ai.toggle_voice_announcements
+data:
+  enabled: false
+```
+
+---
+
+## 70. Service: `otis_ai.confirm_person_identity` (v0.1.39)
+
+Trains or verifies person identity to tie Home Assistant users with camera tracks and personalize spatial audio follow-me without false alerts.
+
+### Parameters:
+* `person_id` *(string, required)*: The Home Assistant person entity ID (e.g. `person.jamie`).
+* `track_id` *(string, optional)*: Associated camera track ID.
+* `label` *(string, optional)*: Person's display name.
+* `confirmed` *(boolean, optional, default: true)*: Positive (true) or negative (false) verification.
+
+### YAML Example:
+```yaml
+action: otis_ai.confirm_person_identity
+data:
+  person_id: person.jamie
+  label: Jamie
+  confirmed: true
+```
+
+
 
 
 
