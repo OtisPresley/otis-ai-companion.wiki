@@ -48,6 +48,7 @@ This page is the definitive technical reference for all **55 services** register
 | :--- | :--- | :--- |
 | `otis_ai.execute_macro` | Execute multi-step atomic macro with prior state snapshotting. | Execution report, snapshot ID. |
 | `otis_ai.rollback_macro` | Roll back most recent macro and restore prior entity states. | Rollback report. |
+| `otis_ai.cancel_preconditioning` | Cancel active spatial migration pre-conditioning and roll back states immediately. | Rollback report. |
 | `otis_ai.list_macros` | List built-in macro templates and recent execution history. | Macro catalogue and history. |
 
 ### Voice Feedback, Audio Routing & Assist Pipeline
@@ -484,6 +485,17 @@ Rolls back the most recently executed macro (or specified macro ID), restoring a
 ### YAML Example:
 ```yaml
 action: otis_ai.rollback_macro
+```
+
+---
+
+## 23b. Service: `otis_ai.cancel_preconditioning`
+
+Cancels any active spatial migration pre-conditioning action (e.g., Theater room pre-cooling or Master Bedroom nighttime lighting/white noise pre-arming) and immediately restores device states back to their pre-migration baseline.
+
+### YAML Example:
+```yaml
+action: otis_ai.cancel_preconditioning
 ```
 
 ---
