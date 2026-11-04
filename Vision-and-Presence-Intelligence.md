@@ -111,7 +111,52 @@ response_variable: perimeter_audit
 
 ---
 
-## 4. Gemini Vision Snapshot Analysis
+## 4. Multi-Camera Spatial Triangulation & Unified Intruder Track History (Phase 5 Step 2)
+
+When visitors, delivery couriers, or unauthorized intruders traverse property perimeters, physical motion spans multiple camera viewpoints. Otis AI correlates sequential visual detections into a **continuous unified spatial track**:
+
+### Triangulation & Kinematics Engine:
+- **Spatial Topology Matching**: Matches visual detections across cameras using physical floorplan coordinates and spatial adjacency graphs (`SpatialGraphManager`).
+- **Kinematic Vector Calculation**: Computes speed, distance, and 360° compass heading (N, NE, E, SE, S, SW, W, NW) using Cartesian-to-compass transformations.
+- **Predictive Next-Zone Estimation**: Calculates angular directional vectors to predict which adjacent zone or exterior access point the target is moving towards before physical arrival.
+- **Threat Level Escalation**: Dynamically ranks threat level (`normal`, `suspicious`, `intruder`, `critical`) based on temporal loitering and detection severity.
+- **Real-Time Sensor Telemetry**: Publishes unified track telemetry to `sensor.otis_intruder_tracks` (`clear`, `monitoring`, `tracking`, `breach`).
+- **Event Bus Notifications**: Dispatches `otis_ai_intruder_track_created` and `otis_ai_intruder_track_updated` events.
+
+### Querying Unified Intruder Tracks:
+
+```yaml
+action: otis_ai.get_intruder_tracks
+response_variable: tracks_data
+```
+
+Returns real-time track telemetry:
+```json
+{
+  "active_tracks_count": 1,
+  "active_tracks": [
+    {
+      "track_id": "trk_1730751015_driveway",
+      "target_type": "person",
+      "threat_level": "intruder",
+      "current_camera": "camera.front_porch",
+      "current_area": "front_porch",
+      "predicted_next_area": "front_door",
+      "cameras_involved": ["camera.driveway", "camera.front_porch"],
+      "velocity": {
+        "speed": 1.4,
+        "heading_deg": 53.7,
+        "heading_dir": "NE"
+      },
+      "summary": "Person tracked across 2 camera(s) (camera.driveway -> camera.front_porch). Heading NE (53.7°) at 1.4 u/s toward front_door."
+    }
+  ]
+}
+```
+
+---
+
+## 5. Gemini Vision Snapshot Analysis
 
 Analyze visual security context using Google's Gemini Vision multimodal models directly from Home Assistant:
 

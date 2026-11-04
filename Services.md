@@ -688,7 +688,19 @@ response_variable: perimeter_audit
 
 ---
 
-## 35. Service: `otis_ai.evaluate_contextual_alerts`
+## 35. Service: `otis_ai.get_intruder_tracks`
+
+Queries active and historical spatial intruder tracks with multi-camera triangulated waypoints, kinematics, and predicted target zones.
+
+### YAML Example:
+```yaml
+action: otis_ai.get_intruder_tracks
+response_variable: intruder_tracks
+```
+
+---
+
+## 36. Service: `otis_ai.evaluate_contextual_alerts`
 
 Audits perimeter access points against occupancy and darkness baselines (e.g., garage doors open while away, exterior gates left ajar after sunset).
 
