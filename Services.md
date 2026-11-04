@@ -1562,6 +1562,78 @@ data:
   dry_run: false
 ```
 
+---
+
+## 75. Service: `otis_ai.orchestrate_multi_agent` (Phase 9)
+
+Route or collaboratively synthesize natural language smart home prompts across specialized agent personas (Executive Butler, Sentinel Security, Energy Architect, Spatial Media, and Automation Engineer).
+
+### Parameters:
+* `prompt` *(string, required)*: The user prompt or instruction to orchestrate across specialists.
+* `conversation_id` *(string, optional)*: Thread ID for session context continuity.
+* `agent_ids` *(list/string, optional)*: Specific agent IDs to target (`executive`, `sentinel`, `energy`, `media_spatial`, `automator`).
+* `collaboration_mode` *(string, optional, default: auto)*: Orchestration strategy (`auto`, `single`, `collaborative_synthesis`, `debate`).
+* `timeout` *(float, optional, default: 30.0)*: Maximum reasoning timeout across specialists.
+
+### YAML Example:
+```yaml
+action: otis_ai.orchestrate_multi_agent
+data:
+  prompt: "We are leaving for vacation: secure perimeter locks, maximize battery storage, and automate energy savings."
+  collaboration_mode: "collaborative_synthesis"
+response_variable: multi_agent_plan
+```
+
+---
+
+## 76. Service: `otis_ai.configure_voice_satellite` (Phase 9)
+
+Configure localized wake-word, room area, specialist persona, and playback speaker for an Assist voice satellite (`assist_satellite.*`).
+
+### Parameters:
+* `satellite_id` *(string, required)*: Entity ID of the assist satellite (e.g. `assist_satellite.kitchen_satellite`).
+* `area_id` *(string, optional)*: Spatial area where the satellite is located.
+* `assigned_agent` *(string, optional, default: executive)*: Specialist persona assigned to queries from this satellite (`executive`, `sentinel`, `energy`, `media_spatial`, `automator`).
+* `wake_word` *(string, optional, default: "Hey Otis")*: Localized wake word model name (e.g. "Hey Otis", "Computer", "Jarvis").
+* `wake_word_engine` *(string, optional, default: openwakeword)*: Local wake word detection engine (`openwakeword`, `wyoming`, `micro_wake_word`, `porcupine`).
+* `preferred_speaker` *(string, optional)*: Media player entity ID to route acoustic vocal responses to.
+
+### YAML Example:
+```yaml
+action: otis_ai.configure_voice_satellite
+data:
+  satellite_id: "assist_satellite.kitchen_satellite"
+  area_id: "kitchen"
+  wake_word: "Computer"
+  assigned_agent: "automator"
+  preferred_speaker: "media_player.kitchen_speakers"
+```
+
+---
+
+## 77. Service: `otis_ai.arbitrate_satellite_audio` (Phase 9)
+
+Acoustically arbitrate multiple concurrent voice satellite wake events using RSSI, SNR, and presence fusion to select the authoritative listener and eliminate duplicate trigger echoes.
+
+### Parameters:
+* `candidate_satellites` *(list of objects, required)*: Observations from competing satellites containing `satellite_id`, `rssi`, `snr`, and optional `timestamp`.
+* `utterance` *(string, optional)*: Spoken phrase heard by the satellites.
+
+### YAML Example:
+```yaml
+action: otis_ai.arbitrate_satellite_audio
+data:
+  candidate_satellites:
+    - satellite_id: "assist_satellite.kitchen"
+      rssi: -52.0
+      snr: 21.0
+    - satellite_id: "assist_satellite.living_room"
+      rssi: -79.0
+      snr: 9.0
+  utterance: "Turn on the chandelier"
+response_variable: arbitration_result
+```
+
 
 
 
