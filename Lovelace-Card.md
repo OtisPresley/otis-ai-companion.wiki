@@ -152,6 +152,19 @@ Located directly above the main tab bar, the card organizes navigation into dedi
   <img width="900" alt="image" src="https://github.com/user-attachments/assets/280aee4a-7d1d-4978-8031-bfc21073c925" />
 </p>
 
+### 5. 🏗️ Capabilities & System Architecture Tab
+* **Active Integration Subsystems**: Real-time health, latency, and status monitoring across Local/Cloud LLMs, RAG Vector Search, Sentinel Watchdog, Multi-Room Audio Routing, and Energy Orchestration.
+* **Context-Aware Energy Arbitrage & Battery Scheduling Widget (v0.1.24)**:
+  - **Live Battery Telemetry**: Current battery State of Charge (SoC %) pill and dynamic flow direction badge (`⚡ Idle`, `📥 Charging`, `📤 Discharging`).
+  - **Strategy Selector**: One-click switching between `Auto`, `Peak Arbitrage`, `Self Consumption`, and `Backup Reserve` strategies.
+  - **24-Hour Horizon Hourly Timeline Bar**: Interactive visual timeline strip projecting hourly dispatch actions across the full day:
+    - ☀️ **Emerald Green (`#10b981`)**: Solar surplus absorption (`store_solar`).
+    - ⚡ **Amber (`#f59e0b`)**: Peak tariff load shaving discharge (`discharge_peak`).
+    - 🔌 **Sky Blue (`#38bdf8`)**: Cheap off-peak grid charging (`charge_grid`).
+    - 🛡️ **Slate Gray (`#64748b`)**: Reserve capacity retention (`hold_reserve` / `idle`).
+  - **Projected Value Metrics**: Projected daily savings ($) and peak-shaved energy (kWh) indicators.
+  - **1-Click Optimization**: Instant schedule re-optimization via the **"⚡ Re-Optimize Arbitrage Schedule"** button.
+
 ---
 
 ## 🎨 Card-Mod CSS Variables

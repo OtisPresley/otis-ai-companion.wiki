@@ -1193,5 +1193,47 @@ data:
 response_variable: clear_result
 ```
 
+---
+
+## 61. Service: `otis_ai.optimize_battery_schedule` (v0.1.24)
+
+Computes an optimal 24-hour battery charge/discharge schedule across Time-Of-Use (TOU) tariff windows and solar generation profiles. Supports 4 intelligent arbitrage modes (`auto`, `peak_arbitrage`, `self_consumption`, and `backup_reserve`). Returns hourly state-of-charge projections, action recommendations, baseline vs. managed cost analysis, and projected financial savings.
+
+### Parameters:
+* `mode` *(string, optional, default: "auto")*: Optimization strategy. Options: `auto`, `peak_arbitrage`, `self_consumption`, `backup_reserve`.
+* `battery_entity` *(string, optional)*: Optional entity ID of the home battery state-of-charge sensor (e.g. `sensor.home_battery_soc`). If omitted, discovers automatically or defaults to current SoC.
+* `battery_capacity_kwh` *(float, optional, default: 13.5)*: Total usable battery capacity in kilowatt-hours.
+* `min_reserve_soc_pct` *(float, optional, default: 20.0)*: Minimum reserve State of Charge percentage floor below which the battery will not discharge.
+* `daily_solar_kwh` *(float, optional, default: 25.0)*: Expected total photovoltaic generation in kilowatt-hours for the 24-hour simulation window.
+* `baseline_load_kw` *(float, optional, default: 1.8)*: Average household base load in kilowatts.
+
+### YAML Example:
+```yaml
+action: otis_ai.optimize_battery_schedule
+data:
+  mode: "peak_arbitrage"
+  battery_capacity_kwh: 13.5
+  min_reserve_soc_pct: 20.0
+  daily_solar_kwh: 28.5
+  baseline_load_kw: 1.6
+response_variable: schedule_result
+```
+
+---
+
+## 62. Service: `otis_ai.get_energy_arbitrage_plan` (v0.1.24)
+
+Retrieves the currently active energy arbitrage plan, active strategy mode, configured TOU utility rates, and live energy device states without forcing a recalculation.
+
+### Parameters:
+*None (telemetry query)*
+
+### YAML Example:
+```yaml
+action: otis_ai.get_energy_arbitrage_plan
+response_variable: arbitrage_plan
+```
+
+
 
 

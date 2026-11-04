@@ -75,6 +75,77 @@ data:
 
 ---
 
+## 3. Context-Aware Energy Arbitrage & Battery Scheduling (v0.1.24)
+
+Otis AI features a mathematical 24-hour simulation engine that projects solar generation curves, household load demand, and utility Time-Of-Use (TOU) tariffs to construct an optimal battery charge and discharge schedule.
+
+### 🔋 4 Intelligent Arbitrage Strategies
+
+| Mode | Objective | Charging Behavior | Discharging Behavior |
+| :--- | :--- | :--- | :--- |
+| **`auto`** *(Default)* | Balanced financial optimization & self-sufficiency | Charges from excess solar and off-peak grid | Discharges to cover residential loads during peak hours and evening |
+| **`peak_arbitrage`** | Aggressive utility bill minimization | Charges during cheap off-peak ($0.12/kWh) and solar hours | Discharges aggressively during peak tariff windows ($0.38/kWh) to eliminate grid import |
+| **`self_consumption`** | Maximizing 100% clean green energy independence | Absorbs all daytime rooftop solar surplus | Discharges smoothly throughout dusk and night until minimum reserve floor |
+| **`backup_reserve`** | Storm resilience & outage insurance | Prioritizes rapid charging up to 100% capacity | Strictly halts routine cycling; preserves emergency reserve |
+
+---
+
+### 📐 24-Hour Horizon Mathematical Simulation
+
+The arbitrage scheduler models the complete upcoming 24-hour day across hourly timesteps ($h = 0 \dots 23$):
+
+1. **Solar Insolation Bell Curve**:
+   $$\text{Solar}(h) = \max\left(0, \sin\left(\frac{\pi (h - 6)}{13}\right)\right) \times \text{Factor}$$
+   Models sunrise at 06:00, peak solar zenith at 12:30, and dusk at 19:00, scaled to the user's expected daily yield (`daily_solar_kwh`).
+
+2. **Empirical Household Load Profile**:
+   Models real-world domestic consumption with baseline standby load, morning wake-up ramp (07:00–09:00), and evening cooking/entertainment peak (17:00–21:00).
+
+3. **Cost & Shaving Projections**:
+   Calculates unmanaged grid cost vs managed battery cost, outputting:
+   * **Projected Daily Savings ($)**: Financial delta between baseline grid import and optimized dispatch.
+   * **Peak Shaved Energy (kWh)**: Total energy shifted out of expensive peak utility windows.
+   * **Hourly Ending SoC (%)**: Granular battery storage projections ensuring reserve floors (`min_reserve_soc_pct`) are never breached.
+
+---
+
+### 🛠️ Execution & Services
+
+Optimize or recalculate the schedule on demand:
+
+```yaml
+action: otis_ai.optimize_battery_schedule
+data:
+  mode: "peak_arbitrage"
+  battery_capacity_kwh: 13.5
+  min_reserve_soc_pct: 20.0
+  daily_solar_kwh: 28.5
+  baseline_load_kw: 1.6
+response_variable: result
+```
+
+Retrieve the currently active plan and tariff windows:
+
+```yaml
+action: otis_ai.get_energy_arbitrage_plan
+response_variable: plan
+```
+
+---
+
+### 🤖 Assist & Autonomous LLM Function Calling
+
+Otis AI integrates battery arbitrage directly into natural language conversational Assist and local LLM tool calling:
+* **Conversational Assist Queries**:
+  - *"Optimize battery schedule for peak arbitrage"*
+  - *"Set battery arbitrage to self consumption"*
+  - *"What is my battery arbitrage plan?"*
+  - *"How much energy did battery arbitrage save today?"*
+* **Autonomous LLM Structured Tools**:
+  - Exposed via `optimize_battery_schedule` and `get_energy_arbitrage_plan` in `DEFAULT_OTIS_TOOLS` for autonomous co-pilot reasoning during weather changes or peak demand warnings.
+
+---
+
 ## 🎛️ Whole-Home Energy Studio
 
 Otis AI automatically generates and provisions an **Energy Studio** dashboard view at `/command-center/energy` and `/otis-ai/energy`, providing:
