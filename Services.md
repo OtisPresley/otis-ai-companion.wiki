@@ -115,6 +115,11 @@ This page is the definitive technical reference for all **55 services** register
 | `otis_ai.query_knowledge_base` | Hybrid semantic vector and lexical keyword search across indexed smart home documentation and event logs. | Ranked knowledge snippets, relevance scores, metadata. |
 | `otis_ai.index_entity_history` | Ingest recent state transitions, sentinel anomaly logs, or hardware logs for an entity into searchable RAG context. | Indexing confirmation, chunk count. |
 | `otis_ai.clear_knowledge_base` | Prune or wipe knowledge store entries by category, document ID, or full reset. | Deletion count, remaining chunks and documents. |
+| `otis_ai.audit_perimeter` | Run concurrent anomaly scans across all perimeter cameras using local multimodal vision. | Scanned camera count, anomaly list, security status. |
+| `otis_ai.get_intruder_tracks` | Retrieve active multi-camera intruder tracking state, trajectory waypoints, velocity, and bearing. | Track count, intruder tracks with trajectory details. |
+| `otis_ai.sync_entity_telemetry` | Scan live Home Assistant states, device attributes, and area assignments to index fresh entity telemetry into the local vector store for real-time semantic retrieval. | Indexed count, entity IDs, total chunks. |
+| `otis_ai.index_device_manual` | Ingest hardware manuals with manufacturer, model, and domain taxonomy tags into the RAG vector store. | Document ID, title, chunk count. |
+| `otis_ai.toggle_audio_follow` | Enable, disable, or toggle autonomous spatial audio migration as users move between rooms. | Success status, active audio_follow_enabled state. |
 
 ---
 
@@ -1279,6 +1284,97 @@ Retrieves the currently active energy arbitrage plan, active strategy mode, conf
 ```yaml
 action: otis_ai.get_energy_arbitrage_plan
 response_variable: arbitrage_plan
+```
+
+---
+
+## 63. Service: `otis_ai.audit_perimeter` (v0.1.35)
+
+Triggers concurrent anomaly auditing across all perimeter security cameras using local multimodal vision models (`llama3.2-vision`, `llava`, `qwen2.5-vl`).
+
+### Parameters:
+* None. Automatically resolves all cameras tagged with exterior or perimeter areas.
+
+### YAML Example:
+```yaml
+action: otis_ai.audit_perimeter
+response_variable: perimeter_audit
+```
+
+---
+
+## 64. Service: `otis_ai.get_intruder_tracks` (v0.1.36)
+
+Queries active continuous visual tracks and spatial triangulation history from multi-camera perimeter monitoring.
+
+### Parameters:
+* None.
+
+### YAML Example:
+```yaml
+action: otis_ai.get_intruder_tracks
+response_variable: active_tracks
+```
+
+---
+
+## 65. Service: `otis_ai.sync_entity_telemetry` (v0.1.37)
+
+Scans live Home Assistant entity states, areas, device classes, and attributes, generating semantic vector embeddings into the local RAG knowledge store under category `entity_telemetry`.
+
+### Parameters:
+* `entity_ids` *(string | list, optional)*: Specific entity IDs to index.
+* `domains` *(string | list, optional)*: Specific domains to filter (e.g. `climate,sensor,light`).
+* `include_attributes` *(boolean, optional, default: true)*: Whether to include key telemetry attributes.
+
+### YAML Example:
+```yaml
+action: otis_ai.sync_entity_telemetry
+data:
+  domains: "climate,sensor,switch,lock"
+  include_attributes: true
+response_variable: telemetry_sync
+```
+
+---
+
+## 66. Service: `otis_ai.index_device_manual` (v0.1.37)
+
+Ingests a device user manual, setup sheet, or troubleshooting guide with manufacturer and model taxonomy into the RAG vector store.
+
+### Parameters:
+* `title` *(string, required)*: Title of the manual.
+* `content` *(string, required)*: Body text or markdown content.
+* `manufacturer` *(string, optional)*: Manufacturer name (e.g. `Lutron`, `Shelly`, `Control4`).
+* `model` *(string, optional)*: Specific hardware model.
+* `domain` *(string, optional)*: Associated platform domain.
+* `document_id` *(string, optional)*: Custom document identifier.
+
+### YAML Example:
+```yaml
+action: otis_ai.index_device_manual
+data:
+  title: "Lutron Caseta Dimmer Advanced Setup Guide"
+  manufacturer: "Lutron"
+  model: "PD-6WCL"
+  domain: "light"
+  content: "Triple tap the on button and hold for 6 seconds to reset Caseta dimmers."
+```
+
+---
+
+## 67. Service: `otis_ai.toggle_audio_follow` (v0.1.37)
+
+Enables, disables, or toggles autonomous room-to-room spatial audio migration, updating user behavioral rules and syncing `switch.otis_audio_follow`.
+
+### Parameters:
+* `enabled` *(boolean, optional)*: Set explicitly to `true` or `false`. Omit to toggle current state.
+
+### YAML Example:
+```yaml
+action: otis_ai.toggle_audio_follow
+data:
+  enabled: false
 ```
 
 
