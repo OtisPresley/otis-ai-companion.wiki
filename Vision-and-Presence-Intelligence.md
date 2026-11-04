@@ -12,31 +12,74 @@ The **Multi-Modal Vision & Presence Intelligence** subsystem combines multi-sens
 
 ---
 
-## 1. Multi-Sensor Occupancy Fusion
+## 1. Advanced Multimodal Presence Fusion (Phase 8)
 
-Traditional PIR motion sensors turn off when a resident sits still reading, working, or watching a movie. Otis AI solves this by fusing four distinct sensor modalities into a continuous room occupancy probability score ($P \in [0.0, 1.0]$):
+Traditional PIR motion sensors turn off when a resident sits still reading, working, or sleeping in bed, while false alarms trigger on robotic vacuums and pets. Otis AI permanently solves both issues by fusing four advanced spatial sensing pillars using Bayesian dynamic confidence weighting and cross-modal validation:
 
-1. **mmWave Micro-Radar Sensors** (Weight: **0.40**): Detects micro-movements including breathing, heart rate, and subtle posture shifts.
-2. **PIR Infrared Motion Sensors** (Weight: **0.25**): Detects macro-movements when entering, exiting, or walking through rooms.
-3. **Media Playback State** (Weight: **0.20**): Active playback on TVs, soundbars, or matrix amplifiers keeps room occupancy affirmed even without motion.
-4. **Micro-BLE Beacon RSSI Tracking** (Weight: **0.15**): Phone or smartwatch Bluetooth beacon proximity confirms specific resident presence.
+1. **BLE RSSI Trilateration & Beacon Proximity** (Weight: **0.20**):
+   - Evaluates RF log-distance path loss propagation: $d = 10^{\frac{\text{RSSI}_0 - \text{RSSI}}{10 \cdot n}}$ (with indoor attenuation exponent $n \in [1.5, 4.5]$).
+   - Calculates 2D/3D coordinates $(x, y)$ using multi-anchor linearized least-squares trilateration across ESP32 Bluetooth proxies, Bermuda BLE, or ESPresense nodes.
+   - Maps BLE beacon identifiers directly to specific household personas/users (`attributed_user`).
+2. **mmWave Micro-Motion & Static Target Sensing** (Weight: **0.35**):
+   - Evaluates static target energy vs dynamic moving energy (LD2410, Aqara FP1/FP2, Everything Presence One, Screek).
+   - Detects micro-motion presence (breathing, subtle chest displacement) to guarantee uninterrupted presence detection when residents are sitting completely still or asleep (`micro_presence` state).
+3. **Thermal Infrared Heat-Signature Discrimination** (Weight: **0.25**):
+   - Computes temperature delta against room ambient temperature: $\Delta T = T_{\text{target}} - T_{\text{ambient}}$.
+   - Filters targets through human skin surface temperature gating ($29.5^\circ\text{C} - 38.5^\circ\text{C}$).
+   - Discriminate and rejects domestic pets (lower fur exterior temperature and surface area) and cold objects / robot vacuums.
+4. **Acoustic Footprinting** (Weight: **0.05**):
+   - Tracks dynamic ambient noise floors ($L_{\text{floor}}$ in dBA) and activity decibel spikes ($\Delta L \ge 8.0 \text{ dB}$).
+   - Incorporates voice activity detection and speech classification with confidence bonuses.
+5. **Auxiliary Modalities**:
+   - **PIR Infrared Motion Sensors** (Weight: **0.10**): Fast boundary entry/exit detection. Heavily discounted if thermal/mmWave confirm pet or vacuum movement.
+   - **Media Playback State** (Weight: **0.05**): Active AV sessions affirm occupancy, automatically discounted if no biological confirmation is detected (abandoned TV rejection).
 
-### Querying Fused Presence States
+### Real-Time Presence Telemetry Entity
 
+Otis AI publishes comprehensive presence telemetry directly to Home Assistant Core:
+- **Entity**: `sensor.otis_fused_presence`
+- **States**: `occupied`, `micro_presence`, `likely`, `vacant`
+- **Attributes**:
+  - `occupied_count`, `micro_presence_count`, `likely_count`, `vacant_count`
+  - `occupied_areas`, `micro_presence_areas`, `likely_areas`
+  - `rooms`: Complete breakdown per area including active modalities, probability percentage ($0-100\%$), target coordinates, and attributed user.
+
+### Services:
+
+#### Multimodal Presence Fusion
 ```yaml
-action: otis_ai.get_presence_states
-response_variable: room_presence
+action: otis_ai.fuse_presence
+data:
+  force_refresh: true  # Bypasses cache for instantaneous re-audit
+response_variable: fused_presence
 ```
 
-Returns room-by-room breakdown:
+#### BLE Target Trilateration
+```yaml
+action: otis_ai.trilaterate_ble
+data:
+  beacon_id: "jamie_apple_watch"
+  observations:
+    - anchor_id: "esp32_proxy_north"
+      rssi: -64.0
+    - anchor_id: "esp32_proxy_east"
+      rssi: -67.0
+    - anchor_id: "esp32_proxy_west"
+      rssi: -66.0
+  ref_rssi: -59.0
+  path_loss_exponent: 2.2
+response_variable: coordinates
+```
+
+Returns:
 ```json
 {
-  "living_room": {
-    "is_occupied": true,
-    "probability": 0.85,
-    "active_sources": ["mmwave_radar", "media_player.apple_tv"],
-    "last_seen_seconds": 12
-  }
+  "x": 3.12,
+  "y": 4.05,
+  "method": "least_squares_trilateration",
+  "anchor_count": 3,
+  "beacon_id": "jamie_apple_watch",
+  "attributed_user": "Jamie"
 }
 ```
 

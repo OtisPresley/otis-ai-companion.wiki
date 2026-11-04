@@ -653,6 +653,50 @@ response_variable: presence_states
 
 ---
 
+## 32a. Service: `otis_ai.fuse_presence` (Phase 8)
+
+Executes advanced multimodal room occupancy fusion across BLE trilateration, mmWave micro-motion, thermal imaging, acoustic footprinting, and PIR motion with pet/vacuum rejection.
+
+### Parameters:
+* `force_refresh` *(boolean, optional, default: false)*: Bypass the short 3-second cache window to execute an immediate live sensor scan across all areas.
+
+### YAML Example:
+```yaml
+action: otis_ai.fuse_presence
+data:
+  force_refresh: true
+response_variable: fused_presence
+```
+
+---
+
+## 32b. Service: `otis_ai.trilaterate_ble` (Phase 8)
+
+Calculates 2D planar coordinates `(x, y)` of a BLE beacon or mobile device tracker using indoor log-distance RF path loss propagation and multi-anchor receiver RSSI observations.
+
+### Parameters:
+* `beacon_id` *(string, optional)*: MAC address or entity ID of the beacon/tracker.
+* `observations` *(list of objects, required)*: Anchor observation list, e.g. `[{"anchor_id": "proxy_1", "rssi": -65.0}]`.
+* `ref_rssi` *(float, optional, default: -59.0)*: Calibrated RSSI at 1 meter distance in dBm.
+* `path_loss_exponent` *(float, optional, default: 2.2)*: Indoor path loss exponent ($n$).
+
+### YAML Example:
+```yaml
+action: otis_ai.trilaterate_ble
+data:
+  beacon_id: "watch_jamie"
+  observations:
+    - anchor_id: "proxy_north"
+      rssi: -65.0
+    - anchor_id: "proxy_east"
+      rssi: -68.0
+    - anchor_id: "proxy_west"
+      rssi: -68.0
+response_variable: target_coordinates
+```
+
+---
+
 ## 33. Service: `otis_ai.analyze_camera`
 
 Captures a live snapshot from a security camera, executes deduplication across multi-stream camera channels (main/sub/clear/fluent), and evaluates scene context and perimeter anomalies via Local Multimodal LLM (Ollama / OpenAI-compatible vision) or edge sensors.
