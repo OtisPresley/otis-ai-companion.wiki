@@ -128,3 +128,17 @@ When Otis Assist Co-Pilot designs scripts to elevate Smart Home Maturity (such a
 * **Multi-YAML Bundling**: Proposes both the coordinator script and any caller/trigger automations together across discrete YAML blocks.
 * **1-Click Atomic Deployment**: When confirmed with "yes" or "apply", Otis writes the script to `scripts.yaml`, safely updates matching automations in `automations.yaml` (matching by ID or alias), and reloads both integrations simultaneously.
 * **Multi-Turn Conversational Memory**: The Co-Pilot maintains rolling conversation history across turns, keeping conversation threads strictly on task without topic drift or lost context.
+
+---
+
+## 🎯 Command Center Card & Assist Co-Pilot Automation Parity
+
+A core architectural principle of Otis AI is **complete parity between visual dashboard actions and conversational requests**:
+* **Exact Same Vetted YAML Payloads**: Whether a user clicks **"Apply with 1-Click"** on a recommendation card (e.g., Cinema Mode Lighting, Security Multi-Mode Coordinator, Room Occupancy Lighting, Load Shedding, or Mined Habit Routines) or asks Assist Co-Pilot conversationally (*"apply suggestion 1"*, *"create cinema mode lighting automation"*), the exact same vetted Home Assistant YAML triggers, conditions, and actions are synthesized and written to `automations.yaml`.
+* **Conversational Discovery & Commands**:
+  * *"What suggestions do you have?"* / *"List recommendations"*: Returns an interactive numbered catalog of active recommendations with their titles, descriptions, and IDs.
+  * *"Apply suggestion 1"* / *"Apply recommendation cinema_lighting_shade_coordinator"*: Deploys the exact vetted automation directly to Home Assistant.
+  * *"Dismiss recommendation <id/number>"*: Safely hides the recommendation across both the card and Assist feed.
+* **Autonomy Policy Compliance**:
+  * **High Autonomy**: The automation is deployed and enabled immediately with zero redundant confirmation prompts.
+  * **Balanced / Strict Autonomy**: Assist Co-Pilot displays the complete YAML code block and requests explicit user confirmation (*"Say 'yes' or 'apply' to confirm"*) before modifying system automations.

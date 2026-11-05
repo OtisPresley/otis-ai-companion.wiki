@@ -42,9 +42,24 @@ Otis AI balances convenience with home security by enforcing tiered autonomy pol
   <img alt="User Behavioral Rules & Tiered Autonomy Architecture" src="https://raw.githubusercontent.com/wiki/OtisPresley/otis-ai-companion/images/user-rules-autonomy-architecture.png" width="850" />
 </p>
 
-### Safety Flags:
+### Safety Flags & Autonomy Controls:
+* **`autonomy_level`** (`string`, default: `balanced`):
+  * `high`: Executes state changes, locks, and routines proactively without redundant confirmations.
+  * `balanced`: Proactively controls lighting, media, and climate, but enforces explicit confirmation before altering deadbolts or security panels.
+  * `strict`: Requires explicit confirmation before executing any device changes or automation deployments.
 * **`require_lock_confirmation`** (`bool`, default: `true`): Requires explicit confirmation before unlocking or locking smart door locks.
 * **`require_security_confirmation`** (`bool`, default: `true`): Requires explicit user authorization before arming or disarming security alarm systems (e.g., Alarmo).
+* **`reasoning_timeout`** (`int`, default: `60`, range: `10`–`300` seconds): Maximum reasoning duration before transparently cascading through fallback agents or local edge LLMs. Dynamically updates Home Assistant config entry options upon save.
+* **`voice_announcements_enabled`** (`bool`, default: `true`): Master switch for proactive spoken audio announcements across speakers for perimeter and security alerts. Mirrored to `switch.otis_voice_announcements`.
+* **`voice_filter_passersby`** (`bool`, default: `true`): Suppresses spoken announcements for passersby who do not linger or enter perimeter zones.
+* **`presence_room_cards`** (`bool`, default: `true`): Toggles dynamic room presence & occupancy cards in the Command Center dashboard.
+
+### Immediate Effect & Subsystem Propagation:
+When user rules are saved (via the Lovelace Rules modal or `otis_ai.set_user_rules`), changes take effect immediately across all subsystems without restarting Home Assistant:
+1. `MacroManager`: Pre-flight safety checks (`inspect_safety`) dynamically re-evaluate autonomy policies and confirmation requirements.
+2. `MultiAgentOrchestrator`: Specialist sub-agent prompts immediately reflect persona, tone, quiet hours, and household guidelines.
+3. `AudioHandoffManager` & `VisionPresenceManager`: Spoken volume limits, passerby filtering, and speaker preferences update in real time.
+4. `DashboardManager`: Command Center, Studios, and Room cards are re-synthesized immediately and broadcast via `lovelace_updated`.
 
 ---
 
