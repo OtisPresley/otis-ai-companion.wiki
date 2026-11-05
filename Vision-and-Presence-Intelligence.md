@@ -237,3 +237,20 @@ Otis AI fuses multiple sensor domains (motion PIR, mmWave radars, media playback
 ### Dynamic Lovelace Elevation
 When rooms are occupied, Otis AI automatically elevates the active room cards to the top of the `/command-center` dashboard in Modern Sections mode. Vacant rooms collapse gracefully (taking 0px vertical height), providing zero-clutter awareness of household activity.
 
+---
+
+## 6. Standalone People, Pets & Guests Identity Training (`v0.2.0`)
+
+Otis AI Companion `v0.2.0` provides a complete, standalone visual identity training and multi-domain recommendation pipeline on the **Vision & Presence** tab:
+
+* **Live Camera Streams & Frigate/NVR Snapshot Previews**:
+  * Every `📍 Who is in the <Room>? Verify Identity for Training` card embeds the room's live camera stream alongside up to 4 Frigate/NVR detection snapshots (`image.<room>_person`, `image.<room>_dog`, `image.<room>_cat`, `camera.<room>_snapshots_*`) so you can visually verify who or what triggered room occupancy before clicking a training button.
+* **Comprehensive Identity Feedback Buttons**:
+  * Tag any registered resident (`👤 <Resident>`), guest (`🎟️ <Guest>`), or household pet (`🐾 <Pet>`), or record negative/anomaly feedback via **`🕵️ Unknown Person`**, **`🦊 Unknown Animal`**, or **`🚫 Not Person/Pet`**.
+* **Multi-Domain Recommendations Independent of Audio Follow-Me**:
+  * Identity profiles work independently of `person.*` entities and Audio Follow-Me, powering proactive recommendations across Security, Climate, Lighting, and Vision:
+    1. **Pet-Immune Presence & Security Guard (`identity_pet_immunity_guard_*`)**: Suppresses false-positive occupancy triggers when only a pet is detected in a room.
+    2. **Personalized Resident Comfort (`identity_resident_comfort_*`)**: Pre-conditions room lighting and climate when a trained resident enters their primary room.
+    3. **Guest Hospitality Lighting (`identity_guest_hospitality_*`)**: Automates welcoming pathway and guest suite lighting when a guest profile is active.
+    4. **Vision False-Positive Filter & Unfamiliar Person Watchdog (`identity_feedback_filter_*`, `identity_unknown_person_watchdog_*`)**: Tunes camera/occupancy sensitivity after false-positive feedback and alerts on unfamiliar person detections.
+

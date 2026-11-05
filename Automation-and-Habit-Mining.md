@@ -126,7 +126,7 @@ All discovered routines, entity typo fixes, and automation repairs appear as int
 When Otis Assist Co-Pilot designs scripts to elevate Smart Home Maturity (such as a matrix audio router, multi-zone lighting coordinator, or perimeter lockdown flow):
 * **Automatic Existing Automation Updates**: The agent inspects `Existing Automations` and `Existing Scripts` to identify existing rules that should trigger or call the new script.
 * **Multi-YAML Bundling**: Proposes both the coordinator script and any caller/trigger automations together across discrete YAML blocks.
-* **1-Click Atomic Deployment**: When confirmed with "yes" or "apply", Otis writes the script to `scripts.yaml`, safely updates matching automations in `automations.yaml` (matching by ID or alias), and reloads both integrations simultaneously.
+* **1-Click Atomic Storage Deployment**: When confirmed with "yes" or "apply", Otis persists integration-managed scripts, automations, and blueprints safely into Home Assistant storage (`.storage/otis_ai.managed_configs`) without modifying raw user YAML files (`configuration.yaml`, `automations.yaml`, `scripts.yaml`, or `/config/blueprints/`), and reloads the automation and script engines dynamically.
 * **Multi-Turn Conversational Memory**: The Co-Pilot maintains rolling conversation history across turns, keeping conversation threads strictly on task without topic drift or lost context.
 
 ---
@@ -134,7 +134,7 @@ When Otis Assist Co-Pilot designs scripts to elevate Smart Home Maturity (such a
 ## 🎯 Command Center Card & Assist Co-Pilot Automation Parity
 
 A core architectural principle of Otis AI is **complete parity between visual dashboard actions and conversational requests**:
-* **Exact Same Vetted YAML Payloads**: Whether a user clicks **"Apply with 1-Click"** on a recommendation card (e.g., Cinema Mode Lighting, Security Multi-Mode Coordinator, Room Occupancy Lighting, Load Shedding, or Mined Habit Routines) or asks Assist Co-Pilot conversationally (*"apply suggestion 1"*, *"create cinema mode lighting automation"*), the exact same vetted Home Assistant YAML triggers, conditions, and actions are synthesized and written to `automations.yaml`.
+* **Exact Same Vetted YAML Payloads**: Whether a user clicks **"Apply with 1-Click"** on a recommendation card (e.g., Cinema Mode Lighting, Security Multi-Mode Coordinator, Room Occupancy Lighting, Load Shedding, or Mined Habit Routines) or asks Assist Co-Pilot conversationally (*"apply suggestion 1"*, *"create cinema mode lighting automation"*), the exact same vetted Home Assistant YAML triggers, conditions, and actions are synthesized, formatted without YAML anchors (`_NoAliasSafeDumper`), and persisted in `.storage/otis_ai.managed_configs` (or presented as copyable YAML snippets for user-managed files).
 * **Conversational Discovery & Commands**:
   * *"What suggestions do you have?"* / *"List recommendations"*: Returns an interactive numbered catalog of active recommendations with their titles, descriptions, and IDs.
   * *"Apply suggestion 1"* / *"Apply recommendation cinema_lighting_shade_coordinator"*: Deploys the exact vetted automation directly to Home Assistant.

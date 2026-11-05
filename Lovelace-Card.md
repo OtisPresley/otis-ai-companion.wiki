@@ -125,8 +125,9 @@ Located directly above the main tab bar, the card organizes navigation into dedi
 * **5-Bar Audio Waveform Visualizer**: Real-time animated equalizer bars respond to microphone audio input.
 * **Auto-Expanding Input Box**: Textarea expands vertically (up to 140px) as you type. Use `Enter` to send and `Shift + Enter` for new lines.
 * **Direct Clipboard Image Pasting (Ctrl+V)**: Paste images or screenshots directly from your operating system clipboard into Assist chat for multimodal visual diagnostics and scene inspection.
-* **1-Click Turn Retry (`🔄 Retry`)**: Instantly re-request or re-execute any assistant turn with a single click.
-* **Direct Blueprint Management & Deployment**: Interactive `🚀 Deploy & Update Blueprint` action cards generated in chat let you inspect YAML, customize blueprint options, and deploy directly to `/config/blueprints/automation/<path>`.
+* **1-Click Turn Retry (`🔄 Retry`) & Native Text Selection (`v0.2.0`)**: Instantly re-request any assistant turn with a single click, or highlight and copy any text, markdown block, code block, or reasoning step (`user-select: text`).
+* **Bottom-Scroll Start & Conversation Agent Attribution (`v0.2.0`)**: Chat history starts scrolled to the bottom so the most recent results appear immediately, and the reasoning trace pill (`🧠 Thought for X.Xs (N steps) • ☁️/⚡ <Agent>`) displays the exact conversation agent that handled the request.
+* **Storage-Backed Automation & Blueprint Management**: Interactive `🚀 Deploy & Enable Automation` and `🚀 Deploy & Update Blueprint` action cards generated in chat let you inspect alias-free YAML and deploy integration-managed configurations into `.storage/otis_ai.managed_configs` without touching raw user YAML files.
 * **Live Markdown Preview**: A responsive live preview pane (`.chat-live-preview`) renders headings, lists, bold text, and code blocks before you send your message.
 * **Multi-Turn Memory**: Maintains conversation context across multiple turns for interactive wizards.
 

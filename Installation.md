@@ -32,17 +32,9 @@ Otis AI operates fully locally for spatial routing, habit clustering, and dashbo
 Installing through the **Home Assistant Community Store (HACS)** guarantees automatic update checks and seamless version upgrades:
 
 1. Open Home Assistant and navigate to **HACS → Integrations**.
-2. Click the **three vertical dots** in the top right corner and select **Custom repositories**.
-3. In the repository URL field, enter:
-   ```text
-   https://github.com/OtisPresley/otis-ai-companion
-   ```
-4. Set the **Category** dropdown to **Integration** and click **Add**.
-5. Once added, search the HACS catalog for **Otis AI Companion** and click **Download**.
-
-<!-- IMAGE PLACEHOLDER: [Searching for 'Otis AI Companion' in the HACS integrations store and clicking Download] -->
-
-6. **Restart Home Assistant** to load the custom component files.
+2. Search the HACS default catalog for **Otis AI Companion** and click **Download**.
+   *(Interim fallback if not yet visible in your local catalog cache: click the three vertical dots `⋮` in the top right → **Custom repositories** → enter `https://github.com/OtisPresley/otis-ai-companion` with Category **Integration** → click **Add**).*
+3. **Restart Home Assistant** to load the custom component files.
 
 ---
 

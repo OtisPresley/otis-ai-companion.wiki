@@ -14,8 +14,8 @@ This guide covers common issues, debugging procedures, and diagnostic steps for 
     ```bash
     which ffmpeg
     ```
-  - Ensure the video file format is standard `.mp4`, `.mov`, or `.webm`.
-  - Check that `/config/www/` exists and has write permissions for the Home Assistant process.
+  - Ensure the video file format is standard `.mp4`, `.mov`, or `.webm` (maximum upload size is 100 MB).
+  - Check that `/config/.storage/otis_ai/media` has write permissions for the Home Assistant process and that you are signed into an authenticated Home Assistant session (`hass.fetchWithAuth`).
 
 ---
 

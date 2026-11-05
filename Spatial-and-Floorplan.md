@@ -76,8 +76,8 @@ To ensure high-accuracy layout synthesis:
 </p>
 
 > [!TIP]
-> **Disk Space Conservation**  
-> Otis AI automatically purges uploaded video and intermediate audio files from `/config/www/` once transcription and SVG compilation are completed, keeping your storage clean.
+> **Private Media Security & Disk Space Conservation**  
+> Otis AI stores floor plan SVGs and walkthrough uploads privately under `/config/.storage/otis_ai/media` (served exclusively via authenticated `/api/otis_ai/media/{filename}` routes, never under public `/config/www/`) and automatically purges intermediate video/audio files once transcription and SVG compilation are completed.
 
 ---
 
@@ -138,7 +138,7 @@ The generated SVG is fully interactive:
 In addition to automated video walkthrough compilation, Otis AI includes a real-time, interactive **Canvas Editor**:
 
 * **Floor Plan Studio View**: Dedicated subview (`/otis-ai/floorplan` and `/command-center/floorplan`) configured in full-width panel mode with Home Assistant's native **`picture-elements`** card:
-  - **Vector Blueprint Rendering**: Blueprints are served with timestamp cache-busting query strings (`/local/otis_floorplan.svg?v={mtime}`) and standard XML headers for reliable WebKit and Chromium rendering.
+  - **Authenticated Vector Blueprint Rendering**: Blueprints are served via authenticated `HomeAssistantView` routes (`/api/otis_ai/media/otis_floorplan.svg?v={mtime}`) with standard XML headers for reliable WebKit and Chromium rendering.
   - **Clickable Room Labels**: Styled room title labels navigate instantly to dedicated room subviews (`/{dashboard_url}/area_{slug}`).
   - **Live State Badges & Toggles**: Interactive light toggles (`state-icon`), outlet/switch toggles (`state-icon`), and climate badges (`state-badge`) placed over each room on the blueprint for full household control without exposing admin tools.
 * **Zero-Drift Dynamic Pin Tracking & Matrix Transforms**:
@@ -237,6 +237,7 @@ Otis AI Companion v0.1.26 upgrades the 3D isometric canvas from a planar project
   - Outdoor zones (deck, patio, pool) render low architectural glass railings ($45\%$ height with amber/green accents) to distinguish exterior living spaces from interior rooms.
 * **Contextual Presence Glow**:
   - Transparent glass walls dynamically illuminate with an emerald green glow (`#10b981`) when occupancy is detected in a room, offering instant 3D awareness of household activity.
-* **HUD Wall Controls**:
-  - A dedicated `🏢 3D Walls` toggle pill allows toggling the glass walls on or off.
-  - Step buttons ($\pm 4\text{px}$) allow tuning wall height between $10\text{px}$ and $50\text{px}$ (default $28\text{px}$), with persistent storage in `localStorage`.
+* **HUD Wall Controls & Dashboard Synchronization (`v0.2.0`)**:
+  - A dedicated `🏢 3D Walls` toggle pill allows toggling the glass walls on or off, with a continuous `0px`–`60px` wall height slider.
+  - Near and far 3D glass walls support full hover and click-through room inspection (`transform-style: flat; pointer-events: none` on `.floorplan-3d-stage` with `pointer-events: auto` on `.floorplan-3d-wall` and `.room-group`).
+  - Clicking **`💾 Save 3D to Dashboard`** on the Command Center Floor Plan tab persists your 3D view mode, azimuth, pitch, wall height, and zone to `user_rules` and synchronizes them directly to the dedicated **Floor Plan** dashboard subview.
