@@ -203,3 +203,31 @@ data:
     custom_instructions: "Address the user as Sir or Ma'am. Maintain quiet between 11 PM and 6:30 AM."
 ```
 
+---
+
+### 3. `otis_ai.update_person_profile`
+Register or update a person or pet profile used for visual re-identification, presence tracking, and recognition training.
+
+#### Service Call:
+```yaml
+action: otis_ai.update_person_profile
+data:
+  name: "Dexter"
+  entity_type: "pet"
+  training_enabled: true
+  notes: "Family dog, golden retriever"
+```
+
+---
+
+### 4. `otis_ai.remove_person_profile`
+Remove a person or pet profile from identity recognition and tracking.
+
+#### Service Call:
+```yaml
+action: otis_ai.remove_person_profile
+data:
+  name: "Guest Alex"
+```
+
+

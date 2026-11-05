@@ -102,6 +102,8 @@ This page is the definitive technical reference for all **55 services** register
 | :--- | :--- | :--- |
 | `otis_ai.get_user_rules` | Retrieve persisted user behavioral rules, persona guidelines, and onboarding preferences. | Dictionary of user behavioral rules. |
 | `otis_ai.set_user_rules` | Save or update persona profile, autonomy policies, quiet hours, and household instructions. | Persisted rules dictionary. |
+| `otis_ai.update_person_profile` | Register or update a person or pet profile for presence tracking and recognition training. | Profile update report. |
+| `otis_ai.remove_person_profile` | Remove a person or pet profile from identity recognition and tracking. | Removal report. |
 | `otis_ai.dismiss_recommendation` | Mute a proactive recommendation so it stays hidden across sessions and reboots. | Dismissal status. |
 | `otis_ai.restore_recommendation` | Unhide and restore a previously dismissed recommendation to the active feed. | Restoration status. |
 | `otis_ai.reset_dismissed_recommendations` | Reset all dismissed recommendations, restoring them to the Proactive Feed. | Reset report. |
@@ -1676,6 +1678,47 @@ data:
   utterance: "Turn on the chandelier"
 response_variable: arbitration_result
 ```
+
+---
+
+## 78. Service: `otis_ai.update_person_profile` (v0.1.52)
+
+Register or update a person or pet profile used for visual re-identification, presence tracking, and recognition training.
+
+### Parameters:
+* `name` *(string, required)*: Unique identifier or name of the person or pet (e.g. `Jamie`, `Dexter`).
+* `entity_type` *(string, optional)*: Classification type: `resident`, `pet`, `guest`, or `ignored`. Default: `resident`.
+* `training_enabled` *(boolean, optional)*: Whether to request or prompt for visual recognition training when camera snapshots are captured. Default: `true`.
+* `notes` *(string, optional)*: Contextual notes or descriptive labels (e.g., `Primary resident, works in Study`).
+
+### YAML Example:
+```yaml
+action: otis_ai.update_person_profile
+data:
+  name: "Dexter"
+  entity_type: "pet"
+  training_enabled: true
+  notes: "Family dog"
+response_variable: profile_result
+```
+
+---
+
+## 79. Service: `otis_ai.remove_person_profile` (v0.1.52)
+
+Remove a person or pet profile from identity recognition and tracking.
+
+### Parameters:
+* `name` *(string, required)*: Name of the person or pet to remove.
+
+### YAML Example:
+```yaml
+action: otis_ai.remove_person_profile
+data:
+  name: "Temporary Visitor"
+response_variable: remove_result
+```
+
 
 
 
