@@ -72,12 +72,19 @@ Automatically discovers Cinema and TV display zones, proposing integrated scene 
 
 ---
 
-## 🎶 Music Assistant & Media Ecosystem Integration
+## 🎶 Music Assistant, Matrix Input-to-Player Mapping & Per-User Media Studio
 
-Otis AI integrates seamlessly with **Music Assistant (MASS)** and native media players:
-* Detects paired Music Assistant player providers.
-* Advises on grouping strategies to avoid multicast network saturation.
-* Automatically syncs input sources and volume normalization across grouped zones.
+Otis AI integrates seamlessly with **Music Assistant (MASS)**, Alexa bridges, VLC/MPD streamers, and multi-zone matrix amplifiers through its **Media Studio & Source-to-Zone Router**:
+
+* **Matrix Input-to-Player Mapping (`media_input_mappings`)**:
+  - Maps physical matrix amplifier inputs (e.g., `Bridge`, `Gym Bridge`, `Server`, `Home Assistant`) to upstream streaming `media_player.*` entities in **⚙️ Rules & Settings -> Voice & Media** or directly in the **🎵 Media Studio** (`⚙️ Input Mappings`).
+  - Automatically falls back to heuristic discovery (`resolve_effective_input_mappings`) when explicit mappings are not configured, and passes configured mappings to `custom:control4-mediaplayer-card` on generated Media Studio dashboards.
+* **Non-Admin Per-User Favorites & Default Zones (`/api/otis_ai/media_studio` & `.storage/otis_ai_media_favorites`)**:
+  - Authenticated `HomeAssistantView` endpoint (`/api/otis_ai/media_studio`) identifies the active resident via `request["hass_user"].id`.
+  - Standard (non-admin) Home Assistant users can save, play, and delete their own personal radio stations, playlists, and voice/media commands, as well as set their personal default speaker zone, without requiring Home Assistant Administrator privileges.
+  - Administrators can additionally publish **🏠 Shared Household Favorites** visible to all users and update system-wide input-to-player mappings.
+* **1-Click Source-to-Zone Playback**:
+  - Clicking any favorite in the **🎵 Media Studio** automatically powers on the selected speaker zone, selects the mapped matrix input source on the amplifier, and dispatches playback (`media_player.play_media` or `music_assistant.play_media`) to the mapped streaming player.
 
 ---
 
@@ -159,3 +166,17 @@ Otis AI bridges Home Assistant's native voice stack (`assist_pipeline`, `assist_
   - Discovers active wake-word models (`openwakeword`, `wyoming`, `porcupine`, `micro_wake_word`).
 * **Natural Conversational Co-Pilot Intention**:
   - Ask Otis in the Chat tab: *"What is the voice assist status?"*, *"Duck background music"*, or *"Restore music volume"*, and Otis will execute audio ducking and status reporting instantly.
+
+---
+
+## 🎵 Agnostic Player-to-Service Platform Mapping & Unified Media Studio (v0.2.6)
+
+Otis AI Companion provides an upgraded whole-home **Media Studio** (`mode: "media_studio"`) that maps physical matrix amplifier inputs to upstream streaming players and external services dynamically:
+
+* **Zero-Hardcoding Platform & Service Discovery**: Dynamically queries Home Assistant's entity registry to resolve the underlying platform (`music_assistant` / `mass`, `alexa_media`, `vlc_telnet`, `plex`, `jellyfin`, `cast`, `yamaha_musiccast`) and available services.
+* **Music Assistant Direct In-Card Browsing**: For players backed by Music Assistant (such as `media_player.theater_yamaha_zone_2`), the card displays native capability pills (`🎵 Playlists`, `📻 Radio`, `🎤 Artists`, `💿 Albums`) allowing users to browse their Music Assistant library and trigger playback directly without leaving the dashboard or navigating to the external Music Assistant panel.
+* **Agnostic Dispatch Protocol**: Dispatches commands using the appropriate native service (`music_assistant.play_media` for MASS, `media_player.play_media` with `media_content_type: "custom"` for Alexa voice/TTS commands, and standard `media_player.play_media` for VLC, Cast, Plex, and receivers).
+* **Matrix Input-to-Player Mapping**: Physical inputs on multi-zone amplifiers (e.g. `Bridge`, `Gym Bridge`, `Server`, `Stream 1`, `TV Audio`) are mapped to upstream media players (Music Assistant, VLC Telnet, Alexa Media, Plex, or receiver zones like `Theater Yamaha Zone 2` / `Zone 3`).
+* **Universal Candidate Player Discovery**: In both Rules and Media Studio dropdowns, all available `media_player` entities across Home Assistant are accessible candidates, regardless of whether they are off, idle, or multi-zone receiver outputs.
+* **Streamlined Unified Media View**: Removed redundant legacy grids ("Room Speaker & Amplifier Zones", "Upstream Audio Streamers & Bridges", "Audio Source & Speaker Routing Controls") in favor of the all-in-one frosted glassmorphism Media Studio & Source-to-Zone Router card and Cinema & Room Displays.
+

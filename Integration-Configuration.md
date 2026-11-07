@@ -27,10 +27,15 @@ Otis AI integrates directly with Home Assistant's native `assist_pipeline` and `
   <img alt="AI Model Fallback Pipeline" src="https://raw.githubusercontent.com/wiki/OtisPresley/otis-ai-companion/images/ai-fallback-pipeline.png" width="850" />
 </p>
 
-### Configuration Parameters:
-* **Primary Conversation Agent**: Select the primary agent (e.g. `conversation.google_generative_ai` or Groq via `conversation.openai_conversation`). This agent is used for conversational intent parsing, walkthrough audio transcription, and habit routine synthesis.
-* **Fallback Cascade**: Select secondary and tertiary fallback conversation agents. If the primary provider encounters a network timeout, quota exceeded (HTTP 429), payload limits (HTTP 413), or provider service interruption (HTTP 503), Otis AI automatically re-routes the prompt to the secondary agent transparently in <200ms.
-* **Multi-Turn Context Window**: Number of conversation turns remembered in the interactive co-pilot session (default: `10`).
+### Automatic Agent Discovery & Streamlined Options Flow (`v0.2.2`):
+* **Automatic Cloud & Edge Agent Discovery**: Otis AI automatically discovers, deduplicates, and ranks all installed Home Assistant conversation agents (`google_generative_ai`, `groq`, `open_router`, `openai_conversation`) alongside the native Local Edge AI (Ollama) instance—no manual agent selection in the Options Flow is required.
+* **Streamlined Options Flow Parameters**:
+  - `reasoning_timeout`: Maximum seconds Otis waits for LLM reasoning before cascading (`10s–300s`).
+  - `local_llm_enabled`: Enable Local Edge LLM (`True` by default).
+  - `local_llm_url`: Local LLM Server URL (auto-detects `http://local-otis-ollama:11434` when the Supervisor Add-on is active).
+  - `local_llm_model`: Active Local LLM Model (e.g., `qwen2.5:3b` or `qwen2.5:1.5b`).
+  - `camera_stream_strategy`: Camera stream profile (`managed_proxy`, `high_efficiency`, `high_definition`).
+  - `audio_follow_enabled`: Enable automatic room-to-room Audio Follow-Me handoff.
 
 ### Context Window Compaction & Groq HTTP 413 Prevention:
 When using ultra-fast LLMs with tight request payload limits (such as Groq's 8k–128k context windows or free-tier rate limits), large smart home installations with hundreds of entities can exceed maximum request sizes. Otis AI implements multi-tiered context optimization:

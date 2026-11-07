@@ -177,3 +177,37 @@ Otis AI continuously audits Zigbee (ZHA and Zigbee2MQTT), Z-Wave JS, and Thread/
 ### Autonomous Remediation (`otis_ai.heal_mesh_node`)
 When dead or degraded nodes are detected, Otis AI automatically surfaces proactive healing cards in Lovelace with 1-click `📡 Heal Mesh Node` actions to trigger protocol-tailored pings, route repairs, and Z-Wave rebuilds.
 
+---
+
+## 🐙 HA Core Log Monitor & GitHub Device-Flow Issue Reporter (Phase 5)
+
+Otis AI Companion monitors Home Assistant Core logs and memory diagnostic records to distinguish between **self-healing transient network conditions** and **actionable integration bugs**:
+
+### 1. Classification & Diagnostics
+* **Self-Healing Notices**: Transient connection drops, handshake 403s, and network retry loops (e.g. `ClientConnectorError`, `TimeoutError`, device reconnection retry). These are tagged as self-healing and suppressed from bug reports.
+* **Actionable Integration Bugs**: Unhandled Python exceptions, crash traces (`Traceback`), and component setup failures (`AttributeError`, `TypeError`, `KeyError`, etc.). These are surfaced in the Proactive Feed with a **🚀 Report to GitHub** button.
+
+### 2. Privacy-First Automated Sanitization
+Before diagnostics ever leave your Home Assistant server, Otis AI strips:
+* Private internal IPv4 addresses (`10.x.x.x`, `192.168.x.x`, `172.16-31.x.x` replaced with `[LOCAL_IP]`)
+* MAC addresses (`[LOCAL_MAC]`)
+* Access tokens, API keys, and Bearer authentication tokens (`[REDACTED_TOKEN]`)
+* User passwords and secrets (`[REDACTED]`)
+* Email addresses (`[REDACTED_EMAIL]`)
+* Local filesystem usernames (`/home/<user>/...` normalized to `/config/...`)
+
+### 3. GitHub Device Flow Verification Modal
+Users authenticate directly through GitHub's standard OAuth Device Flow without managing Personal Access Tokens:
+1. User clicks **🚀 Report to GitHub** in the Proactive Feed.
+2. An interactive verification modal opens showing the target repository, title, and sanitized markdown report.
+3. User clicks **⚡ Continue to GitHub Verification**.
+4. A one-time device code (e.g., `WDJB-MJHT`) is displayed with a 1-click **📋 Copy Code** button and direct link to `github.com/login/device`.
+5. The card polls Home Assistant's authenticated `/api/otis_ai/issue_reporter` endpoint, which creates the sanitized issue immediately upon GitHub authorization.
+
+### 4. Proactive Feed Issue Status Tracking
+All reported bugs are saved to persistent storage (`.storage/otis_ai_tracked_issues`). Otis AI displays a live tracking card in the Proactive Feed:
+* Live status badges: `🟢 OPEN` or `🟣 CLOSED` (refreshed automatically from GitHub).
+* **🔗 View on GitHub** button opening the issue in a new browser tab.
+* **✕ Dismiss Tracking** button to dismiss completed issues from the feed.
+
+
