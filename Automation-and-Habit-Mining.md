@@ -131,6 +131,23 @@ When Otis Assist Co-Pilot designs scripts to elevate Smart Home Maturity (such a
 
 ---
 
+## 🛟 Autonomous Disaster Recovery & Backup Inspection Wizard
+
+When an essential script or automation is accidentally truncated, corrupted, or overwritten during manual editing or faulty integrations, Otis Assist Co-Pilot transforms into an autonomous smart home disaster recovery agent:
+
+```
+User: "I see the problem. Notify Router was overwritten! The majority of it is missing. Can you help me find the latest backup with the full script in it and restore just that one script?"
+```
+
+### 1. Zero Generic DIY Instructions
+Unlike generic voice assistants that provide passive DIY instructions (*"Download your backup file, extract to a safe directory, open in a text editor..."*), Otis directly audits your Home Assistant backup topology:
+* **Snapshot & Backup Discovery**: Scans local snapshots in `/config` (`scripts.yaml.bak*`, `automations.yaml.bak*`, `.storage/marketplace_backups`) and supervisor backup tarballs (`/backup/*.tar`) using non-blocking executor streaming and `securetar` AES decryption.
+* **Line-Count & Integrity Verification**: Analyzes line counts and character footprints (e.g., verifying a 726-line full script in snapshot `scripts.yaml.bak` against a 23-line broken stub).
+* **Prompt De-Poisoning**: When an item is flagged as overwritten or broken, Otis inspects historical backups first and replaces corrupted stubs in the conversation prompt context with the verified complete candidate configuration, preventing local and cloud LLMs from regurgitating broken snippets.
+* **1-Click Single-Item Restoration**: Presents the verified YAML block and stages it into the pending deployment wizard (`session_data["pending_items"]`). Saying *"yes"* or *"apply"* restores and reloads only that targeted item without overwriting other active scripts or requiring a full system restore.
+
+---
+
 ## 🎯 Command Center Card & Assist Co-Pilot Automation Parity
 
 A core architectural principle of Otis AI is **complete parity between visual dashboard actions and conversational requests**:
