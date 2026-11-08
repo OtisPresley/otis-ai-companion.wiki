@@ -179,4 +179,12 @@ Otis AI Companion provides an upgraded whole-home **Media Studio** (`mode: "medi
 * **Matrix Input-to-Player Mapping**: Physical inputs on multi-zone amplifiers (e.g. `Bridge`, `Gym Bridge`, `Server`, `Stream 1`, `TV Audio`) are mapped to upstream media players (Music Assistant, VLC Telnet, Alexa Media, Plex, or receiver zones like `Theater Yamaha Zone 2` / `Zone 3`).
 * **Universal Candidate Player Discovery**: In both Rules and Media Studio dropdowns, all available `media_player` entities across Home Assistant are accessible candidates, regardless of whether they are off, idle, or multi-zone receiver outputs.
 * **Streamlined Unified Media View**: Removed redundant legacy grids ("Room Speaker & Amplifier Zones", "Upstream Audio Streamers & Bridges", "Audio Source & Speaker Routing Controls") in favor of the all-in-one frosted glassmorphism Media Studio & Source-to-Zone Router card and Cinema & Room Displays.
+* **Per-User & Household Favorites with Interactive Music Assistant Picker (v0.2.8)**:
+  - Supports bookmarking stations, playlists, albums, and voice commands per user (`.storage/otis_ai.favorites`), as well as shared household favorites visible to all family profiles.
+  - When creating a favorite via **+ Add Favorite**, clicking **📂 Choose from Music Assistant** opens an intuitive in-form library browser across Playlists, Radio Stations, Artists, and Albums. Clicking any library item instantly populates the label, command URI, and media type directly into the form.
+  - Deletion of personal and shared favorites is backed by an authenticated JSON API endpoint (`/api/otis_ai/media_studio` with `action: "remove_favorite"`), providing instant deletion feedback with zero page refreshes.
+* **Direct Input Mappings Configuration (v0.2.9)**:
+  - Administrators can click **⚙️ Input Mappings** directly on the Media Studio & Source-to-Zone Router card to view and configure physical matrix amplifier input assignments, unjoin/mute inputs, and default zones with instant persistent synchronization.
+
+
 

@@ -78,12 +78,15 @@ Located directly above the main tab bar, the card organizes navigation into dedi
   * 🛡️ **Security Center** (`/otis-ai/security`): Alarm panel controls, smart locks, garage doors, live cameras, and presence sensors.
   * 🌡️ **Climate & Pool** (`/otis-ai/climate`): HVAC thermostats, ceiling fans, pool equipment telemetry, and sleep comfort.
   * 🗺️ **Floor Plan** (`/otis-ai/floorplan` & `/command-center/floorplan`): Full-page native Lovelace `picture-elements` control surface rendering the architectural blueprint with live interactive light/switch toggles, climate badges, and room navigation labels.
-  * 🎨 **Themes**: Opens the Dynamic AI Theme Studio modal for collaborative styling and 1-click theme switching, featuring Web Speech microphone input with live 5-bar animated equalizer. Supports granular **Apply Scope** targeting:
-    * **Current User**: Applies the theme to the active user's session and browser profile.
-    * **Specific User...**: Select any registered Home Assistant user or person from a dropdown to set their profile theme directly (`frontend.user_data_<uid>`) without altering other family members' themes.
-    * **All Users (Global Profile Sync)**: Sets the backend theme and broadcasts the theme across all user profiles simultaneously.
+  * 🎨 **Themes**: Opens the Dynamic AI Theme Studio modal for collaborative styling and 1-click theme switching, featuring Web Speech microphone input with live 5-bar animated equalizer.
+    * **Command Center Admin View**: Offers full multi-scope selector targeting:
+      * **Current User**: Applies the theme to the active user's session and browser profile.
+      * **Specific User...**: Select any registered Home Assistant user or person from a dropdown to set their profile theme directly (`frontend.user_data_<uid>`) without altering other family members' themes.
+      * **All Users (Global Profile Sync)**: Sets the backend theme and broadcasts the theme across all user profiles simultaneously.
+    * **Subviews & Room Pages (v0.2.10)**: Scoped strictly to the logged-in user profile to prevent non-admin dashboard users from inadvertently modifying global or household themes.
   * ⚙️ **Rules** (`⚙️ Rules`): Launches the 5-tab interactive User Behavioral Rules modal to configure Dashboard & Layout (`Modern Responsive Sections` vs. `Classic Grid`, `Sleek Touch Buttons` vs. `Standard Grid Cards`, `Agenda Daily List` vs. `Full Month Grid`, and `⚡ Regenerate Now`), persona (Concierge, Butler, Minimalist, Custom), tone, response length, autonomy safeguards, quiet hours, and custom household rules.
   * ⚡ **Regenerate** (`⚡ Regenerate`): 1-click dashboard regeneration chip in the launchpad header to cleanly rebuild the Command Center, all Studios, and Room subviews immediately using the latest styles and active entities.
+  * 🔄 **Refresh Button**: Available on the main AI Command Center card header for immediate cache-busting, and streamlined away from subview headers to reduce visual clutter.
 
 * **Glance Strip — Weather & Calendar**:
   * Seamlessly positioned between Studios and Rooms on the Command Center home view.
@@ -92,6 +95,7 @@ Located directly above the main tab bar, the card organizes navigation into dedi
 
 * **Row 2 — Dynamic Rooms**:
   * 📍 **Dynamic Room Subviews** (`/otis-ai/area_<slug>` & `/command-center/area_<slug>`): Arranged on a dedicated row beneath Studios and the glance strip, generated dynamically with contextual room icons for each registered area with active entities, categorized with high-intelligence filters into Lighting, Power & Outlets, Pool & Spa Controls, Media & Audio, Climate & Comfort, Access & Covers, Cameras (deduplicated), and Occupancy & Sensors.
+  * **Decluttered Room Subview Headers (v0.2.10)**: Redundant legacy markdown cards (e.g. `📍 {Room Name} - Room controls and live telemetry`) have been removed in favor of the integrated frosted glassmorphism Otis Companion Room View card and Navigation grid card.
 
 > [!TIP]
 > **Native Zero-Reload Back Navigation**  
