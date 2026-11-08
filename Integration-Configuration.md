@@ -34,6 +34,7 @@ Otis AI integrates directly with Home Assistant's native `assist_pipeline` and `
   - `local_llm_enabled`: Enable Local Edge LLM (`True` by default).
   - `local_llm_url`: Local LLM Server URL (auto-detects `http://local-otis-ollama:11434` when the Supervisor Add-on is active).
   - `local_llm_model`: Active Local LLM Model (e.g., `qwen2.5:3b` or `qwen2.5:1.5b`).
+  - `local_max_tokens`: Maximum tokens for local edge model generation (`256–8192 tokens`, default `2048`).
   - `camera_stream_strategy`: Camera stream profile (`managed_proxy`, `high_efficiency`, `high_definition`).
   - `audio_follow_enabled`: Enable automatic room-to-room Audio Follow-Me handoff.
 
