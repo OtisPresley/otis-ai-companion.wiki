@@ -1244,13 +1244,12 @@ response_variable: ollama_status
 
 ---
 
-## 56. Service: `otis_ai.execute_tool_plan` (v0.1.21)
+## 56. Service: `otis_ai.execute_tool_plan` (v0.3.1)
 
-Executes an explicit tool plan or lets a local LLM (Ollama or OpenAI-compatible vLLM / LocalAI) autonomously plan, execute, and verify smart home actions using standard JSON Schema definitions. Supports native Ollama v0.3+ / OpenAI function calling, as well as resilient fallback extraction for `<tool_call>` XML tags, markdown ````json ```` blocks, and inline syntax.
+Lets a local LLM (Ollama or OpenAI-compatible vLLM / LocalAI) autonomously plan, execute, and verify smart home actions using standard JSON Schema definitions and strict tool/domain allowlist boundaries. Calls pass the caller's context to enforce Home Assistant permissions.
 
 ### Parameters:
-* `prompt` *(string, optional)*: Natural language instruction for the local LLM to plan and execute tools autonomously.
-* `plan` *(list, optional)*: Explicit list of tool call objects (`[{"name": "...", "parameters": {...}}]`) to execute directly.
+* `prompt` *(string, required)*: Natural language instruction for the local LLM to plan and execute tools autonomously.
 * `auto_execute` *(boolean, optional, default: true)*: Automatically execute discovered or planned tool calls against Home Assistant.
 * `model` *(string, optional)*: Local LLM model override.
 
@@ -1259,22 +1258,6 @@ Executes an explicit tool plan or lets a local LLM (Ollama or OpenAI-compatible 
 action: otis_ai.execute_tool_plan
 data:
   prompt: "Audit system health with sentinel, auto-remediate stuck actuators, and pin any unpinned living room lights to the floorplan."
-response_variable: plan_result
-```
-
-### YAML Example (Explicit Structured Tool Plan):
-```yaml
-action: otis_ai.execute_tool_plan
-data:
-  plan:
-    - name: "pin_floorplan_entity"
-      parameters:
-        entity_id: "light.living_room_ceiling"
-        room: "living_room"
-        view_mode: "3d"
-    - name: "turn_off_stuck_actuator"
-      parameters:
-        entity_id: "switch.patio_heater"
 response_variable: plan_result
 ```
 
