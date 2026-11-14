@@ -13,9 +13,9 @@ To open the Options Flow:
 2. Locate the **Otis AI Companion** card.
 3. Click the **Configure** button.
 
-<p align="center">
-  <img width="582" height="805" alt="image" src="https://github.com/user-attachments/assets/d497201d-9b1a-40af-b37a-72ce237310b0" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — 3. Click the **Configure** button.**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 ---
 
@@ -60,9 +60,9 @@ When using ultra-fast LLMs with tight request payload limits (such as Groq's 8k�
 > * **Groq 8,000 TPM Free Limit**: Groq enforces an 8,000 Tokens Per Minute limit on its free tier. Uncheck heavy tool exposures (such as Frigate or ESPHome MCP) under *Settings → Devices & Services → Groq* to prevent `HTTP 413 (Payload Too Large)` errors.
 > * **OpenRouter**: Set API key Credit Limit to `$0` or `No Limit` (account balance can be $\$0.00$) and keep **Web Search set to "off"** to avoid pay-per-search plugin fees.
 
-<p align="center">
-  <img width="500" alt="image" src="https://github.com/user-attachments/assets/d497201d-9b1a-40af-b37a-72ce237310b0" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — > * **OpenRouter**: Set API key Credit Limit to `$0` or `No Limit` (account bala**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 ---
 
@@ -93,9 +93,9 @@ Camera streams are managed via 100% vendor-agnostic strategies in the Options Fl
 * **Robot Vacuum Map Camera Filtering**:
   - Automatically identifies and filters out robot vacuum cleaner map streams via entity-registry device domain association (`domain == "vacuum"`), preventing vacuum maps from being misclassified as perimeter cameras.
 
-<p align="center">
-  <img width="500" alt="image" src="https://github.com/user-attachments/assets/a5e20abe-464b-4b90-930a-c93adf23c276" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — Automatically identifies and filters out robot vacuum cleaner map streams via en**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 > [!NOTE]
 > **Groq & xAI Configuration**: Home Assistant does not have dedicated named integrations for Groq or xAI. Because both providers offer 100% OpenAI-compatible API specifications, they are integrated directly into Home Assistant using the native **OpenAI Conversation** integration (or the HACS **Extended OpenAI Conversation** integration) by specifying their respective Base URLs.
@@ -142,3 +142,11 @@ To maintain a responsive dashboard and prevent registry bloat:
 * **Orphan Protection**:
   - Entities belonging to installed, active config entries (`config_entry_id`) are protected from orphan pruning, even if temporarily offline or in a setup retry state.
   - Prevents accidental deletion of sleeping Zigbee/Z-Wave devices or battery sensors with long polling intervals.
+
+---
+
+### Runtime Options & Multi-Language Support (v0.4.0)
+
+* **Live Options Reload**: Updating `local_llm_url`, `local_llm_model`, `local_max_tokens`, `reasoning_timeout`, or `audio_follow_enabled` in **Settings → Devices & Services → Otis AI Companion → Configure** applies immediately via `_async_update_listener` without requiring a Home Assistant restart.
+* **Optional Gemini API Key**: Configure `gemini_api_key` directly in Options Flow for multimodal camera bounding-box and walkthrough analysis.
+* **10-Language UI Translations**: Config Flow and Options Flow strings are localized in `en`, `de`, `es`, `fr`, `it`, `nl`, `pl`, `zh`, `zh-Hans`, and `zh-Hant`.

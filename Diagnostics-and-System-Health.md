@@ -8,9 +8,9 @@ Otis AI Companion includes an autonomous system diagnostics engine that calculat
 
 The **Smart Home Maturity Score** measures how well-architected, unified, and resilient your Home Assistant installation is. It evaluates 5 core dimensions, each weighted equally:
 
-<p align="center">
-  <img width="900" alt="image" src="https://github.com/user-attachments/assets/033871c6-cb20-4c76-bb55-e86b538db1a5" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — The **Smart Home Maturity Score** measures how well-architected, unified, and re**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 | Dimension | Score | Key Metrics Evaluated |
 | :--- | :---: | :--- |
@@ -40,9 +40,9 @@ Over time, adding and removing integrations, blueprints, or testing devices leav
 ### 1-Click Cleanup:
 Orphaned entities appear in the Proactive Feed with a single **Clean Up Orphans** button (`action_type: "cleanup_orphans"`), which purges invalid registry entries cleanly without needing manual JSON edits.
 
-<p align="center">
-  <img width="900" alt="image" src="https://github.com/user-attachments/assets/012dc8ff-215c-489e-aac2-dd1c5b0a3a4e" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — Orphaned entities appear in the Proactive Feed with a single **Clean Up Orphans***  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 ---
 
@@ -127,9 +127,9 @@ Example Telemetry Response:
 }
 ```
 
-<p align="center">
-  <img width="900" alt="image" src="https://github.com/user-attachments/assets/daef2481-4589-43ce-b440-85451166676b" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — "model_ready": true**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 ### 2. Inference Benchmark (`otis_ai.benchmark_local_llm`)
 Executes a standardized smart home reasoning prompt against the local model, capturing throughput (tokens/second), generation latency, and output tokens:
@@ -153,9 +153,9 @@ Example Benchmark Metrics:
 }
 ```
 
-<p align="center">
-  <img width="900" alt="image" src="https://github.com/user-attachments/assets/83213587-502b-4eb8-a676-2a7199ae0cde" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — "eval_count": 42**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 ---
 

@@ -89,9 +89,9 @@ Returns:
 
 Modern IP cameras (e.g. Reolink, UniFi Protect, Amcrest, Tapo, Frigate) register multiple entity streams per physical device. Otis AI provides a 100% vendor-agnostic camera stream architecture configured directly in the Options Flow:
 
-<p align="center">
-  <img width="900" alt="image" src="https://github.com/user-attachments/assets/b36b0774-7a0f-48a5-be2b-cb50abab9507" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — Modern IP cameras (e.g. Reolink, UniFi Protect, Amcrest, Tapo, Frigate) register**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 ### Camera Stream Strategies:
 1. **Managed Proxy / Gateway Preferred (`managed_proxy`)**:

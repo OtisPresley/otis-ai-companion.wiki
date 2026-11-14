@@ -151,6 +151,10 @@ data:
 
 Generates a complete snapshot of your Home Assistant system: active areas, controllable actuator counts, orphan entities, Smart Home Maturity Score, and proactive recommendations.
 
+### Parameters:
+* `force_refresh` *(boolean, optional)*: Bypass the short-lived server cache and re-scan registries (default `false`).
+* `include_suggestions` *(boolean, optional)*: Set to `false` for lightweight Studio/Room card loads that skip Sentinel scans, Habit Mining, and HA News (default `true`).
+
 ### YAML Example:
 ```yaml
 action: otis_ai.get_capability_map
@@ -1729,6 +1733,50 @@ data:
   name: "Temporary Visitor"
 response_variable: remove_result
 ```
+
+---
+
+## `otis_ai.copilot_tune_rule` *(Admin)*
+
+Create or update a runtime-tunable Assist Co-Pilot prompt rule in `.storage/otis_ai.copilot_config`.
+
+### Parameters:
+* `rule_key` *(string, required)*: Identifier for the prompt rule (e.g. `sun_elevation_grounding`).
+* `rule_text` *(string, required)*: Instruction text injected into Co-Pilot system prompts.
+* `enabled` *(boolean, optional, default `true`)*: Whether the rule is active.
+
+---
+
+## `otis_ai.copilot_set_alias` *(Admin)*
+
+Bind a natural-language phrase or alias to a canonical Home Assistant `entity_id` in `.storage/otis_ai.copilot_config`.
+
+### Parameters:
+* `alias` *(string, required)*: Natural-language phrase (e.g. `"solar elevation"`).
+* `entity_id` *(string, required)*: Canonical Home Assistant entity ID.
+
+---
+
+## `otis_ai.copilot_set_condition_template` *(Admin)*
+
+Store or update a reusable Home Assistant condition template in `.storage/otis_ai.copilot_config`.
+
+### Parameters:
+* `template_key` *(string, required)*: Identifier for the condition template (e.g. `sun_elevation_below`).
+* `template` *(object, required)*: Home Assistant condition dictionary.
+
+---
+
+## `otis_ai.copilot_manage_fact` *(Admin)*
+
+List, add, or remove verified learned facts in `.storage/otis_ai.copilot_memory` (automatically injected into every conversation agent prompt and surfaced as `Applied X learned rule(s)` in the UI reasoning pill).
+
+### Parameters:
+* `action` *(string, optional, default `list`)*: `list`, `add`, or `remove`.
+* `fact` *(string, optional)*: Learned fact text (required when `action: add`).
+* `category` *(string, optional, default `user_correction`)*: Fact category (`user_correction`, `entity_status`, `entity_preference`, `yaml_preference`).
+* `fact_id` *(string, optional)*: Fact ID (required when `action: remove`).
+
 
 
 

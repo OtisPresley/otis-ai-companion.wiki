@@ -67,9 +67,9 @@ Once Home Assistant has restarted:
 2. Click **Add Integration** in the bottom right corner.
 3. Search for **Otis AI Companion** and select it.
 
-<p align="center">
-  <img width="582" height="626" alt="image" src="https://github.com/user-attachments/assets/4f484f32-b887-4d98-9546-4625ca4989b0" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — 3. Search for **Otis AI Companion** and select it.**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 4. The integration initiates its asynchronous discovery engine:
    * Discovers all configured Areas, Devices, and Entities.
@@ -77,9 +77,9 @@ Once Home Assistant has restarted:
    * Mounts the Lovelace frontend card resource at `/otis_ai_card/otis-companion-card.js`.
    * Automatically creates the Admin-only **Otis AI** dashboard at `/otis-ai`.
 
-<p align="center">
-  <img width="582" height="805" alt="image" src="https://github.com/user-attachments/assets/d497201d-9b1a-40af-b37a-72ce237310b0" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — Otis AI**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 5. Click **Finish**.
 
@@ -93,7 +93,9 @@ Once Home Assistant has restarted:
 
 To verify that all components are functioning normally:
 
-1. **Check the Sidebar**: Look for the **Otis AI** icon in your Home Assistant sidebar. Opening it will reveal the companion interface in full-width Panel Mode. <img width="60" alt="image" src="https://github.com/user-attachments/assets/4b8f2891-7748-4f59-a6d6-5ee365d83fbb" />
+1. **Check the Sidebar**: Look for the **Otis AI** icon in your Home Assistant sidebar. Opening it will reveal the companion interface in full-width Panel Mode. > [!NOTE]
+> **📸 Screenshot Placeholder — 1. **Check the Sidebar**: Look for the **Otis AI** icon in your Home Assistant s**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 
 2. **Inspect Integration Diagnostics**:

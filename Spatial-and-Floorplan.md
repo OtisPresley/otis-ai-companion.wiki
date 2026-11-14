@@ -34,9 +34,9 @@ Otis AI supports multi-clip video walkthrough ingestion. If your home walkthroug
 * Select and upload all video files simultaneously in a single batch.
 * Otis AI extracts audio tracks sequentially with FFmpeg, concatenates spoken audio segments with continuous timestamp offsets, and transcribes room transition sequences across all clips as a single unified architectural narrative.
 
-<p align="center">
-  <img width="500" alt="image" src="https://github.com/user-attachments/assets/66a660e1-9a50-4a43-b792-186f27e2d635" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — Otis AI extracts audio tracks sequentially with FFmpeg, concatenates spoken audi**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 ---
 
@@ -58,9 +58,9 @@ To ensure high-accuracy layout synthesis:
 3. If no walkthrough has been processed, click **Upload Walkthrough**.
 4. Drag and drop your video file(s) into the modal window.
 
-<p align="center">
-  <img width="500" alt="image" src="https://github.com/user-attachments/assets/66a660e1-9a50-4a43-b792-186f27e2d635" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — 4. Drag and drop your video file(s) into the modal window.**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 5. *(Optional)* Provide a spoken room order override if you wish to enforce an explicit sequence.
 6. Click **Process Walkthrough**.
@@ -71,9 +71,9 @@ To ensure high-accuracy layout synthesis:
    - `Generating contiguous vector SVG with architectural symbols...`
    - `Floor plan updated successfully!`
 
-<p align="center">
-  <img width="595" height="586" alt="image" src="https://github.com/user-attachments/assets/ff9dd556-ffef-440a-a522-cd2ae0b3d621" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — `Floor plan updated successfully!`**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 > [!TIP]
 > **Private Media Security & Disk Space Conservation**  
@@ -109,25 +109,25 @@ The floor plan layout engine organizes your home into unified, contiguous archit
 * **Driveway & Front Entry**: Aligns with front perimeter access points.
 * **Backyard Deck, Patio & Pool**: Stylized water basin styling for pools and spas with perimeter lighting badges.
 
-<p align="center">
-  <img width="900" alt="image" src="https://github.com/user-attachments/assets/6bdfa297-415b-449c-b1b6-1c25089398b4" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — Backyard Deck, Patio & Pool**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 ---
 
 ## 🎛️ Interactive SVG & Lovelace YAML Export
 
-<p align="center">
-  <img width="900" alt="image" src="https://github.com/user-attachments/assets/34ba34e4-0a0c-40f7-9b50-cb437f7a47c9" />
-</p> 
+> [!NOTE]
+> **📸 Screenshot Placeholder — 🎛️ Interactive SVG & Lovelace YAML Export**  
+> *Replace with an updated v0.4.0 screenshot of this view.* 
 
 The generated SVG is fully interactive:
 * **Interactive Badges**: Light and switch entities rendered as clickable glowing badges. Tapping a badge toggles the physical entity immediately.
 * **Room Inspection Drawers**: Clicking any room boundary opens an inspection drawer showing all active devices, sensors, temperature readings, and occupancy states for that area.
 
-<p align="center">
-  <img width="900" alt="image" src="https://github.com/user-attachments/assets/6adc8bbb-12d2-4da8-a66c-87ef9d29d8db" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — Room Inspection Drawers**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 * **Copy Lovelace YAML**: Click the **Lovelace YAML** button in the card toolbar to copy a ready-to-paste `picture-elements` card definition for any custom dashboard.
 
@@ -241,3 +241,14 @@ Otis AI Companion v0.1.26 upgrades the 3D isometric canvas from a planar project
   - A dedicated `🏢 3D Walls` toggle pill allows toggling the glass walls on or off, with a continuous `0px`–`60px` wall height slider.
   - Near and far 3D glass walls support full hover and click-through room inspection (`transform-style: flat; pointer-events: none` on `.floorplan-3d-stage` with `pointer-events: auto` on `.floorplan-3d-wall` and `.room-group`).
   - Clicking **`💾 Save 3D to Dashboard`** on the Command Center Floor Plan tab persists your 3D view mode, azimuth, pitch, wall height, and zone to `user_rules` and synchronizes them directly to the dedicated **Floor Plan** dashboard subview.
+
+---
+
+### Interactive Floor Plan Editor & Live Walkthrough Progress (v0.4.0)
+
+* **Dynamic Area-Driven Layout**: Floor plans synthesize dynamically from your Home Assistant areas, device registries, and walkthrough features (zero hardcoded blueprints or personal room assumptions).
+* **Editable Room Labels & Sub-Labels**: Edit, add, or clear room titles and sub-zone bullets directly in the Floor Plan Room Inspector while in Edit Mode; changes persist across **Save Layout** and **Recalculate**.
+* **Independent Top-Layer Architectural Features**: Stairs, Pool, Front Porch, and custom features render inside a top-level `.room-features-overlay` layer so they are never clipped when dragged across room boundaries.
+* **Custom Stairs & Labeled Boxes**: Use **🪜 + Stairs** and **⬜ + Box** in Edit Mode to place independent draggable stairs and custom dashed label boxes anywhere on the floor plan (double-click to remove).
+* **Live Walkthrough Regeneration Progress**: Opening or returning to the Floor Plan tab automatically checks `GET /api/otis_ai/upload_walkthrough` and resumes the live progress bar and auto-refresh whenever background regeneration (`max_frames=24`) is active.
+* **Automatic Spatial Adjacency Synchronization**: Layout edits, recalculations, and pin updates automatically trigger `SpatialManager.async_reevaluate_from_floorplan()` in the background so the Capabilities Spatial Adjacency Graph stays synchronized.

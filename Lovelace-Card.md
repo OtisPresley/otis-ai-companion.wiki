@@ -1,10 +1,10 @@
 # 🎛️ Otis Companion Lovelace Card
 
-<p align="center">
-  <img width="900" alt="image" src="https://github.com/user-attachments/assets/a6b91801-013b-463e-ac5d-6417b35a3cf4" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — 🎛️ Otis Companion Lovelace Card**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
-The **Otis Companion Lovelace Card** (`otis-companion-card.js`) is an interactive dashboard interface featuring frosted glassmorphism, responsive navigation tabs, real-time voice speech streaming, and vector SVG floor plan inspection.
+The **Otis Companion Lovelace Card** (`otis-companion-card.js`) is an interactive dashboard interface featuring consolidated single-pass frosted glassmorphism, instant `sessionStorage` + module-cached Studio/Room loading with background refresh, responsive navigation (`sleek_buttons`, `standard_grid`, `compact_pills`), layout density modes (`modern_sections`, `compact`, `classic`), real-time voice speech streaming, and vector SVG floor plan inspection.
 
 ---
 
@@ -22,13 +22,27 @@ The card features 6 curated theme presets designed for different dashboard aesth
 | **`light_frost`** | Crisp pearl white frosted glass. | Elegant frosted white glass with high readability for daytime wall tablets. |
 
 <p align="center">
-  <img width="250" alt="image" src="https://github.com/user-attachments/assets/ac34c382-c98c-4cf0-9967-2bc0aa34e463" />
-  <img width="250" alt="image" src="https://github.com/user-attachments/assets/3bd3c178-f3f4-4013-88fd-e44490e9de81" />
-  <img width="250" alt="image" src="https://github.com/user-attachments/assets/d9d509f2-b688-4ec9-8a52-44a034f23d6d" />
-  <img width="250" alt="image" src="https://github.com/user-attachments/assets/c1fc251a-4e0c-45d7-897f-00557c10985d" />
-  <img width="250" alt="image" src="https://github.com/user-attachments/assets/0c7a9909-82e2-4bb9-aa7e-acdb2ecc4bbe" />
-  <img width="250" alt="image" src="https://github.com/user-attachments/assets/d22c4bab-214a-4d70-936c-00cfefd6a1d8" />
-  <img width="250" alt="image" src="https://github.com/user-attachments/assets/a754f45e-a453-49c1-8902-072305059522" />
+  > [!NOTE]
+> **📸 Screenshot Placeholder — | **`light_frost`** | Crisp pearl white frosted glass. | Elegant frosted white g**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
+  > [!NOTE]
+> **📸 Screenshot Placeholder — | **`light_frost`** | Crisp pearl white frosted glass. | Elegant frosted white g**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
+  > [!NOTE]
+> **📸 Screenshot Placeholder — | **`light_frost`** | Crisp pearl white frosted glass. | Elegant frosted white g**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
+  > [!NOTE]
+> **📸 Screenshot Placeholder — | **`light_frost`** | Crisp pearl white frosted glass. | Elegant frosted white g**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
+  > [!NOTE]
+> **📸 Screenshot Placeholder — | **`light_frost`** | Crisp pearl white frosted glass. | Elegant frosted white g**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
+  > [!NOTE]
+> **📸 Screenshot Placeholder — | **`light_frost`** | Crisp pearl white frosted glass. | Elegant frosted white g**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
+  > [!NOTE]
+> **📸 Screenshot Placeholder — | **`light_frost`** | Crisp pearl white frosted glass. | Elegant frosted white g**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 </p>
 
 ---
@@ -76,7 +90,8 @@ Located directly above the main tab bar, the card organizes navigation into dedi
 * **Row 1 — Studios & Rules**:
   * 🎵 **Media Studio** (`/otis-ai/media`): Multi-zone matrix amplifier routing, upstream audio streamer bridges, and cinema displays.
   * 🛡️ **Security Center** (`/otis-ai/security`): Alarm panel controls, smart locks, garage doors, live cameras, and presence sensors.
-  * 🌡️ **Climate & Pool** (`/otis-ai/climate`): HVAC thermostats, ceiling fans, pool equipment telemetry, and sleep comfort.
+  * 🏠 **Home Command Center** (`/command-center/home`): Dynamic **People & Pets** presence cards (with profile photos), **Studios** launchpad, **Schedule & Glance**, **Active Rooms** (presence-conditional), and **Rooms** grid, ordered by `primary_content_focus`.
+  * 🌡️ **Climate & Pool** (`/otis-ai/climate`): HVAC thermostats, ceiling fans, dynamic pool water chemistry (WaterGuru, Sutro, iopool, pH/chlorine/alkalinity/CYA), chlorinator controls, pool equipment/cleaner, dedicated Spa & Hot Tub controls, and sleep comfort.
   * 🗺️ **Floor Plan** (`/otis-ai/floorplan` & `/command-center/floorplan`): Full-page native Lovelace `picture-elements` control surface rendering the architectural blueprint with live interactive light/switch toggles, climate badges, and room navigation labels.
   * 🎨 **Themes**: Opens the Dynamic AI Theme Studio modal for collaborative styling and 1-click theme switching, featuring Web Speech microphone input with live 5-bar animated equalizer.
     * **Command Center Admin View**: Offers full multi-scope selector targeting:
@@ -106,9 +121,9 @@ Located directly above the main tab bar, the card organizes navigation into dedi
 * **System Vital Statistics**: Active areas, controllable actuators, active automations, and orphan alerts.
 * **AI Provider Health Chip**: Live connection status to primary and secondary LLM agents.
 
-<p align="center">
-  <img width="900" alt="image" src="https://github.com/user-attachments/assets/ff4d8220-4304-44e9-a12c-ad3bafe94586" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — AI Provider Health Chip**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 ### 2. ⚡ Proactive Suggestions Feed
 * **Category Filter Pills**: Filter recommendations by `All`, `Habits & Routines`, `Lighting & Auto`, `Media`, `Security`, `Energy`, `Dashboards`, `Cleanup`, or `System`.
@@ -120,9 +135,9 @@ Located directly above the main tab bar, the card organizes navigation into dedi
   * Toggling "Show Ignored" reveals dismissed suggestions with an `Ignored` badge, subtle muted opacity, and a 1-click `↺ Restore` button.
   * Card Editor and Rules Modal (`⚙️ Rules` -> `Dashboard & Layout`) also provide global toggles and reset controls to manage ignored recommendations.
 
-<p align="center">
-  <img width="900" alt="image" src="https://github.com/user-attachments/assets/8b787ad8-38d2-4e90-b991-4b0fda39cf40" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — Card Editor and Rules Modal (`⚙️ Rules` -> `Dashboard & Layout`) also provide gl**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 ### 3. 💬 Assist Co-Pilot Chat
 * **Direct Web Speech Voice Input**: Tap the microphone button to stream voice directly from your browser.
@@ -136,9 +151,9 @@ Located directly above the main tab bar, the card organizes navigation into dedi
 * **Live Markdown Preview**: A responsive live preview pane (`.chat-live-preview`) renders headings, lists, bold text, and code blocks before you send your message.
 * **Multi-Turn Memory**: Maintains conversation context across multiple turns for interactive wizards.
 
-<p align="center">
-  <img width="900" alt="image" src="https://github.com/user-attachments/assets/9f6f1373-a696-4839-9a23-abccc2aff42a" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — Multi-Turn Memory**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 ### 4. 🗺️ Interactive SVG Floor Plan
 * **2D Blueprint vs Multi-Floor 3D Isometric View (v0.1.19)**:
@@ -152,11 +167,13 @@ Located directly above the main tab bar, the card organizes navigation into dedi
 * **Pin Inspector Modal & Drag-and-Drop Repositioning**: Admins can drag pins across the canvas or click them to open the Pin Inspector for coordinate nudging or removal.
 * **Room Inspection Drawers & Live Presence (v0.1.20)**: Click room boundaries to inspect devices, environmental metrics, and live occupancy status (`🟢 Active (N%)` vs `⚪ Vacant`) dynamically driven by fused room presence.
 * **Contextual Presence Elevation**: Active rooms automatically surface to the top of the `/command-center` dashboard, showing quick tiles for lighting, climate, and media control.
-* **Walkthrough Modal**: Drag-and-drop video upload to re-transcribe or re-generate floor plans.
+* **Walkthrough Modal**: Drag-and-drop video upload to re-transcribe or re-generate floor plans, with automatic progress bar resumption when returning to the Floor Plan tab.
+* **Modular ES Module Frontend (v0.4.0)**: The Lovelace card is split into clean native ES modules under `frontend/` (`otis-companion-card.js`, `card-styles.js`, `floorplan-3d.js`, `card-modals.js`, `card-tabs.js`) with `?v=<version>` cache-busting imports.
+* **Floor Plan Edit Mode Controls (v0.4.0)**: Includes **🪜 + Stairs**, **⬜ + Box**, editable Room Label & Sub-Labels in the Room Inspector, and top-layer draggable architectural features.
 
-<p align="center">
-  <img width="900" alt="image" src="https://github.com/user-attachments/assets/280aee4a-7d1d-4978-8031-bfc21073c925" />
-</p>
+> [!NOTE]
+> **📸 Screenshot Placeholder — Walkthrough Modal**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 ### 5. 🏗️ Capabilities & System Architecture Tab
 * **Active Integration Subsystems**: Real-time health, latency, and status monitoring across Local/Cloud LLMs, RAG Vector Search, Sentinel Watchdog, Multi-Room Audio Routing, and Energy Orchestration.

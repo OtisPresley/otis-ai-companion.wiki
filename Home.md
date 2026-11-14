@@ -1,11 +1,17 @@
 # 🤖 Otis AI Companion Documentation
 
 <div align="center">
-  <img width="250" alt="image" src="https://github.com/user-attachments/assets/130799df-68c6-473e-9ce0-23ace664d392" />
+  > [!NOTE]
+> **📸 Screenshot Placeholder — 🤖 Otis AI Companion Documentation**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
   
-  <img width="250" alt="image" src="https://github.com/user-attachments/assets/6ac90d43-a2d4-48f6-b9a2-4797e49086d1" />
+  > [!NOTE]
+> **📸 Screenshot Placeholder — 🤖 Otis AI Companion Documentation**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
   
-  <img width="250" alt="image" src="https://github.com/user-attachments/assets/284cd924-0840-4f2a-bd2d-fd737070816b" />
+  > [!NOTE]
+> **📸 Screenshot Placeholder — 🤖 Otis AI Companion Documentation**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 </div>
 
@@ -55,9 +61,9 @@ Otis AI Companion replaces fragile Jinja2 templates, hardcoded entity mappings, 
 * 🐙 **HA Core Log Monitor & GitHub Device-Flow Issue Reporter (`v0.3.0`)**: Continuous in-memory log watchdog distinguishing self-healing transient drops from actionable integration bugs, automated multi-layered privacy sanitization (redacting private IPs, tokens, secrets, emails, paths), zero-token GitHub OAuth Device Flow modal verification (`github.com/login/device`), and live issue status tracking cards (`🟢 OPEN` / `🟣 CLOSED`) in the Proactive Feed.
 * 🎵 **Agnostic Player-to-Service Platform Mapping & Media Studio (`v0.3.0`)**: Flexible physical input-to-upstream-player mapping with universal candidate player discovery (supporting Music Assistant, Alexa Media Player, VLC Telnet, Yamaha MusicCast Zone 2/3, Plex, Jellyfin, and all Home Assistant media players), in-card Music Assistant library browsing (Playlists, Radio, Artists, Albums), interactive station picker in Add Favorite, and unified frosted glassmorphism across all Command Center views.
 
-<div align="center">
-  <img width="900" alt="image" src="https://github.com/user-attachments/assets/4e3ea034-e244-456f-8822-be7f3e1700f3" />
-</div>
+> [!NOTE]
+> **📸 Screenshot Placeholder — Agnostic Player-to-Service Platform Mapping & Media Studio (`v0.3.0`)**  
+> *Replace with an updated v0.4.0 screenshot of this view.*
 
 ---
 
@@ -104,3 +110,4 @@ Otis AI Companion is architected as an asynchronous, non-blocking pipeline divid
 - **Auto-Commissioning & Federation**: Setup rooms and satellite nodes in [Autonomous Commissioning & Federation](Autonomous-Commissioning-and-Federation).
 - **Master the Card**: Customize themes and visual properties in the [Otis Companion Lovelace Card](Lovelace-Card) guide.
 - **Automate with Services**: Integrate Otis into scripts with the complete [Services Reference](Services).
+- **What's New in v0.4.0**: 100% HACS Default Catalog compliance, 10-language UI translations, ES module Lovelace card architecture, dynamic area-driven floor plans, editable room labels/sub-labels, custom **🪜 + Stairs** / **⬜ + Box** features, and live walkthrough regeneration progress.
