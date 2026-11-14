@@ -210,4 +210,8 @@ All reported bugs are saved to persistent storage (`.storage/otis_ai_tracked_iss
 * **🔗 View on GitHub** button opening the issue in a new browser tab.
 * **✕ Dismiss Tracking** button to dismiss completed issues from the feed.
 
+### 5. Assist Co-Pilot Live System Log Audit
+Administrators can ask Otis directly in the **Assist Co-Pilot** chat (e.g., *"Look at my current HA logs and let me know what items need to be addressed"* or *"Analyze my home assistant logs for any issues that need to be fixed"*). Otis verifies administrator permissions, inspects the live `system_log` buffer via `LogMonitor.async_summarize_logs_for_copilot()`, and returns a sanitized breakdown of integration bugs, errors/warnings, and transient self-healing notices.
+
+
 
