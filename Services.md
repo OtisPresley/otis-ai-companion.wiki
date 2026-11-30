@@ -114,7 +114,7 @@ This page is the definitive technical reference for all **55 services** register
 | `otis_ai.test_local_llm` | Test local Ollama or OpenAI-compatible server connectivity, model readiness, and roundtrip ping. | Server status, latency (ms), discovered models. |
 | `otis_ai.benchmark_local_llm` | Benchmark local LLM inference throughput (tokens/sec), generation latency, and output tokens. | Throughput (t/s), generation duration, token metrics. |
 | `otis_ai.pull_local_llm_model` | Pull and download an LLM model onto the local Ollama instance and set active. | Pull status, active model confirmation. |
-| `otis_ai.manage_local_llm_addon` | Manage the Otis Edge AI (Ollama) Supervisor Add-on lifecycle (status, install, start, stop, restart, pull_model, set_model, delete_model) and hardware suitability telemetry. | Add-on operational status, hardware metrics, running models. |
+| `otis_ai.manage_local_llm_addon` | Query local Ollama endpoint status, host hardware suitability, and model management (`status`, `suitability`, `pull_model`, `set_model`, `delete_model`). | Endpoint operational status, hardware metrics, running models, and Add-on Store deep links. |
 | `otis_ai.execute_tool_plan` | Autonomous multi-step function calling execution using local Ollama or vLLM models with tool schema validation and fallback parsing. | Plan execution status, executed tool calls, LLM reasoning trace. |
 | `otis_ai.index_document` | Ingest user manuals, setup guides, and markdown notes into the persistent local RAG vector store with automatic semantic chunking. | Document ID, chunk count, category. |
 | `otis_ai.query_knowledge_base` | Hybrid semantic vector and lexical keyword search across indexed smart home documentation and event logs. | Ranked knowledge snippets, relevance scores, metadata. |
@@ -1223,16 +1223,12 @@ data:
 
 ## 55b. Service: `otis_ai.manage_local_llm_addon` (v0.2.7)
 
-Inspects host hardware suitability, manages Supervisor Add-on lifecycle (`local_otis_ollama`), and controls model downloads and activations.
+Inspects host hardware suitability, checks local Ollama endpoint readiness, and controls model downloads and activations (returning Home Assistant Add-on Store deep links for container lifecycle actions without invoking Supervisor container APIs).
 
 ### Parameters:
 * `action` *(string, optional, default: status)*: Action to execute. Allowed options:
-  - `status`: Return full operational status, loaded memory models (`/api/ps`), and Supervisor CPU/RAM stats.
+  - `status`: Return full operational status and loaded memory models (`/api/ps`).
   - `suitability`: Assess host CPU cores, RAM, free storage, and GPU acceleration.
-  - `install`: Install and start the bundled Otis Edge AI (Ollama) add-on.
-  - `start`: Start the add-on container.
-  - `stop`: Stop the add-on container.
-  - `restart`: Restart the add-on container.
   - `pull_model`: Download a model (e.g. `qwen2.5:3b`) and activate it.
   - `set_model`: Switch active model without redownloading.
   - `delete_model`: Remove a model from persistent storage.

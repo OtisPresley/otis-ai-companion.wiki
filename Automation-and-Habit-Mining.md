@@ -77,16 +77,12 @@ response_variable: circadian_curves
 
 ---
 
-## 🛠️ Scoped Multiline YAML Repair
+## 🛠️ Scoped Multiline YAML Synthesis & Repair
 
-When upgrading or repairing existing automations, `automation_manager.py` enforces surgical precision:
+When proposing upgrades or repairs for existing automations, `automation_manager.py` inspects configurations read-only and synthesizes clean, alias-free YAML blocks (`SafeNoAliasDumper`) ready to paste into **Settings → Automations & Scenes → Edit in YAML**:
 
-<p align="center">
-  <img alt="YAML Repair Block Scoping" src="https://raw.githubusercontent.com/wiki/OtisPresley/otis-ai-companion/images/yaml-repair-scoping.png" width="850" />
-</p>
-
-### 1. Scoped Target Block Replacement
-All replacements in `async_improve_automation()` are bound strictly between the target automation's `- id:` marker and the subsequent automation's start. This guarantees that repairs to one automation never inadvertently modify another.
+### 1. Scoped Target Block Synthesis
+Repaired automation blocks are scoped strictly to the target automation without altering unrelated automations or modifying `automations.yaml` on disk.
 
 ### 2. Multiline String Normalization
 Home Assistant's YAML dumper frequently breaks long strings across indented lines:
@@ -116,46 +112,46 @@ Automations with multiple triggers configured in default `mode: single` risk dro
 
 All discovered routines, entity typo fixes, and automation repairs appear as interactive cards in the **Proactive Suggestions Feed**:
 * Each card shows the exact rationale, affected entities, and a one-click **Apply** button.
-* When clicked, Home Assistant invokes `otis_ai.apply_suggestion`.
-* The YAML file is updated atomically, a timestamped pre-flight backup is stored, and the Home Assistant automation engine reloads the file dynamically with zero downtime.
+* When clicked, Home Assistant invokes `otis_ai.apply_suggestion` (restricted to integration-tracked suggestion IDs).
+* For automation and script recommendations, Otis generates clean, alias-free YAML snippets ready to paste in **Settings → Automations & Scenes → Edit in YAML** without modifying raw user YAML files on disk.
 
 ---
 
 ## 🤖 Assist Co-Pilot Cohesive Multi-Item Orchestration
 
 When Otis Assist Co-Pilot designs scripts to elevate Smart Home Maturity (such as a matrix audio router, multi-zone lighting coordinator, or perimeter lockdown flow):
-* **Automatic Existing Automation Updates**: The agent inspects `Existing Automations` and `Existing Scripts` to identify existing rules that should trigger or call the new script.
+* **Automatic Existing Automation Inspection**: The agent inspects `Existing Automations` and `Existing Scripts` read-only to identify existing rules that can trigger or call the new script.
 * **Multi-YAML Bundling**: Proposes both the coordinator script and any caller/trigger automations together across discrete YAML blocks.
-* **1-Click Atomic Storage Deployment**: When confirmed with "yes" or "apply", Otis persists integration-managed scripts, automations, and blueprints safely into Home Assistant storage (`.storage/otis_ai.managed_configs`) without modifying raw user YAML files (`configuration.yaml`, `automations.yaml`, `scripts.yaml`, or `/config/blueprints/`), and reloads the automation and script engines dynamically.
+* **Ready-to-Import YAML Presentation**: When confirmed with "yes" or "apply", Otis presents clean, alias-free YAML blocks with direct instructions to paste in **Settings → Automations & Scenes → Edit in YAML**, never mutating raw user YAML files (`configuration.yaml`, `automations.yaml`, `scripts.yaml`, or `/config/blueprints/`).
 * **Multi-Turn Conversational Memory**: The Co-Pilot maintains rolling conversation history across turns, keeping conversation threads strictly on task without topic drift or lost context.
 
 ---
 
-## 🛟 Autonomous Disaster Recovery & Backup Inspection Wizard
+## 🛟 Autonomous Disaster Recovery & Snapshot Inspection Wizard
 
-When an essential script or automation is accidentally truncated, corrupted, or overwritten during manual editing or faulty integrations, Otis Assist Co-Pilot transforms into an autonomous smart home disaster recovery agent:
+When an essential script or automation is accidentally truncated, corrupted, or overwritten during manual editing, Otis Assist Co-Pilot helps administrators inspect local snapshots:
 
 ```
 User: "I see the problem. Notify Router was overwritten! The majority of it is missing. Can you help me find the latest backup with the full script in it and restore just that one script?"
 ```
 
-### 1. Zero Generic DIY Instructions
-Unlike generic voice assistants that provide passive DIY instructions (*"Download your backup file, extract to a safe directory, open in a text editor..."*), Otis directly audits your Home Assistant backup topology:
-* **Snapshot & Backup Discovery**: Scans local snapshots in `/config` (`scripts.yaml.bak*`, `automations.yaml.bak*`, `.storage/marketplace_backups`) and supervisor backup tarballs (`/backup/*.tar`) using non-blocking executor streaming and `securetar` AES decryption.
+### 1. Local Snapshot Inspection
+For administrator sessions, Otis inspects local YAML backup snapshots in `/config`:
+* **Local Snapshot Discovery**: Scans local snapshots in `/config` (`scripts.yaml.bak*`, `scripts.yaml_*`, `scripts_backup*.yaml`, `automations.yaml.bak*`, `automations.yaml_*`, `automations_backup*.yaml`) via non-blocking executor I/O without touching Home Assistant Core `.storage` or `/backup` archives.
 * **Line-Count & Integrity Verification**: Analyzes line counts and character footprints (e.g., verifying a 726-line full script in snapshot `scripts.yaml.bak` against a 23-line broken stub).
-* **Prompt De-Poisoning**: When an item is flagged as overwritten or broken, Otis inspects historical backups first and replaces corrupted stubs in the conversation prompt context with the verified complete candidate configuration, preventing local and cloud LLMs from regurgitating broken snippets.
-* **1-Click Single-Item Restoration**: Presents the verified YAML block and stages it into the pending deployment wizard (`session_data["pending_items"]`). Saying *"yes"* or *"apply"* restores and reloads only that targeted item without overwriting other active scripts or requiring a full system restore.
+* **Prompt De-Poisoning**: When an item is flagged as overwritten or broken, Otis inspects local snapshots first and replaces corrupted stubs in the conversation prompt context with the verified complete candidate configuration, preventing local and cloud LLMs from regurgitating broken snippets.
+* **Ready-to-Import Single-Item YAML**: Presents the verified YAML block so the administrator can paste it directly into **Settings → Automations & Scenes → Edit in YAML** without overwriting other active scripts or requiring a full system restore.
 
 ---
 
 ## 🎯 Command Center Card & Assist Co-Pilot Automation Parity
 
 A core architectural principle of Otis AI is **complete parity between visual dashboard actions and conversational requests**:
-* **Exact Same Vetted YAML Payloads**: Whether a user clicks **"Apply with 1-Click"** on a recommendation card (e.g., Cinema Mode Lighting, Security Multi-Mode Coordinator, Room Occupancy Lighting, Load Shedding, or Mined Habit Routines) or asks Assist Co-Pilot conversationally (*"apply suggestion 1"*, *"create cinema mode lighting automation"*), the exact same vetted Home Assistant YAML triggers, conditions, and actions are synthesized, formatted without YAML anchors (`_NoAliasSafeDumper`), and persisted in `.storage/otis_ai.managed_configs` (or presented as copyable YAML snippets for user-managed files).
+* **Exact Same Vetted YAML Payloads**: Whether a user clicks **"Apply"** on a recommendation card (e.g., Cinema Mode Lighting, Security Multi-Mode Coordinator, Room Occupancy Lighting, Load Shedding, or Mined Habit Routines) or asks Assist Co-Pilot conversationally (*"apply suggestion 1"*, *"create cinema mode lighting automation"*), the exact same vetted Home Assistant YAML triggers, conditions, and actions are synthesized, formatted without YAML anchors (`SafeNoAliasDumper`), and presented as copyable YAML snippets for **Settings → Automations & Scenes → Edit in YAML**.
 * **Conversational Discovery & Commands**:
   * *"What suggestions do you have?"* / *"List recommendations"*: Returns an interactive numbered catalog of active recommendations with their titles, descriptions, and IDs.
-  * *"Apply suggestion 1"* / *"Apply recommendation cinema_lighting_shade_coordinator"*: Deploys the exact vetted automation directly to Home Assistant.
+  * *"Apply suggestion 1"* / *"Apply recommendation cinema_lighting_shade_coordinator"*: Generates the vetted YAML or executes the tracked registry/service action.
   * *"Dismiss recommendation <id/number>"*: Safely hides the recommendation across both the card and Assist feed.
-* **Autonomy Policy Compliance**:
-  * **High Autonomy**: The automation is deployed and enabled immediately with zero redundant confirmation prompts.
+* **Administrator Safeguarding**:
+  * Registry-, dashboard-, theme-, rule-, and snapshot-inspecting operations are strictly gated to Home Assistant administrators across services, WebSocket handlers, HTTP views, and Assist Co-Pilot fast-paths.
   * **Balanced / Strict Autonomy**: Assist Co-Pilot displays the complete YAML code block and requests explicit user confirmation (*"Say 'yes' or 'apply' to confirm"*) before modifying system automations.
