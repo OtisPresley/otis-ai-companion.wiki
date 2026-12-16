@@ -118,6 +118,11 @@ This page is the definitive technical reference for all **55 services** register
 | `otis_ai.execute_tool_plan` | Autonomous multi-step function calling execution using local Ollama or vLLM models with tool schema validation and fallback parsing. | Plan execution status, executed tool calls, LLM reasoning trace. |
 | `otis_ai.index_document` | Ingest user manuals, setup guides, and markdown notes into the persistent local RAG vector store with automatic semantic chunking. | Document ID, chunk count, category. |
 | `otis_ai.query_knowledge_base` | Hybrid semantic vector and lexical keyword search across indexed smart home documentation and event logs. | Ranked knowledge snippets, relevance scores, metadata. |
+
+### Unified Notification Broker (`v0.5.0`)
+| Service Name | Description | Response Data |
+| :--- | :--- | :--- |
+| `otis_ai.notify` | Unified notification broker supporting persistent notifications and mobile push targets with canonical `async_sign_path` image/SVG attachments. | Delivery status per target. |
 | `otis_ai.index_entity_history` | Ingest recent state transitions, sentinel anomaly logs, or hardware logs for an entity into searchable RAG context. | Indexing confirmation, chunk count. |
 | `otis_ai.clear_knowledge_base` | Prune or wipe knowledge store entries by category, document ID, or full reset. | Deletion count, remaining chunks and documents. |
 | `otis_ai.audit_perimeter` | Run concurrent anomaly scans across all perimeter cameras using local multimodal vision. | Scanned camera count, anomaly list, security status. |

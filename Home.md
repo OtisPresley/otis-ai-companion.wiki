@@ -34,6 +34,9 @@ This wiki is your complete documentation for:
 
 ## ✨ Core Highlights
 
+- **🧠 Local System Broker & `<50ms` Assist Fast Paths (`v0.5.0`)**: Shared permission-scoped `LocalSystemBroker` grounding & `<broker_call>` tools for local/cloud/orchestrator agents, plus `<50ms` Assist Co-Pilot fast paths (Blueprint Audit, Media Now-Playing, Idle Media Cleanup, live `device_registry` Appliance Status, Direct Area Control).
+- **🧺 Device-Centric Appliance Cards, Dashboard Restyler & Unified Canvases (`v0.5.0`)**: Discovery-driven composite `appliance_cards.py` across Room Views and Studios; `automation_architect.py`, `home_blueprint_auditor.py`, and `automation_categorizer.py`; unified `otis_ai.notify` (`notification_broker.py`) with `async_sign_path`; `dashboard_restyler.py` and unified `type: panel` canvases (`room_canvas.py`); and live `Dashboard & Layout` syncing.
+
 Otis AI Companion replaces fragile Jinja2 templates, hardcoded entity mappings, and rigid automations with a local-first, proactive intelligence engine:
 
 * 🗺️ **Zero-Hardcoding Spatial Graph & Canvas Editor (Phases 1 & 4)**: Discovers all areas, devices, and entities dynamically. Maintains a physical topological adjacency graph with Breadth-First Search (BFS) pathfinding between rooms. Full visual canvas editor (`mode: "floorplan_studio"`) with dynamic SVG matrix transforms (`getScreenCTM()`), dual `ResizeObserver`, drag-and-drop pin repositioning, interactive boundary resizing, **architectural door swing orientation arcs, and exterior window symbol synthesis**.
