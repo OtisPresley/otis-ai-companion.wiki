@@ -250,5 +250,13 @@ Otis AI Companion v0.1.26 upgrades the 3D isometric canvas from a planar project
 * **Editable Room Labels & Sub-Labels**: Edit, add, or clear room titles and sub-zone bullets directly in the Floor Plan Room Inspector while in Edit Mode; changes persist across **Save Layout** and **Recalculate**.
 * **Independent Top-Layer Architectural Features**: Stairs, Pool, Front Porch, and custom features render inside a top-level `.room-features-overlay` layer so they are never clipped when dragged across room boundaries.
 * **Custom Stairs & Labeled Boxes**: Use **🪜 + Stairs** and **⬜ + Box** in Edit Mode to place independent draggable stairs and custom dashed label boxes anywhere on the floor plan (double-click to remove).
+
+### 100% Local Video-to-Floorplan & Complete Interactive Editor (v0.6.1)
+
+* **5-Stage Local Walkthrough Engine**: Walkthrough videos are processed 100% locally via `Otis Edge AI` (`faster-whisper` `small.en` `int8` + 8-FPS optical-flow odometry + local `qwen2.5vl:3b` + constraint solver) with zero cloud media uploads.
+* **🏠 + Room**: Add a new room bound to any existing Home Assistant Area via a searchable modal (unmapped Areas listed first) with floor/zone selection.
+* **⬜ + Box & Orthogonal Polygon Merging**: Place multi-corner resizable boxes with custom label, color, and outline (`Dashed` / `Solid` / `Dotted`), and merge **Box-to-Room** or **Box-to-Box** into L-shaped `<polygon>` rooms.
+* **🪜 + Stairs, 🚪 + Door & 🪟 + Window**: Drag, resize, **↻ 90° rotate**, or delete stairs, doors, windows, and auto-wrapped existing bare openings.
+* **📐 Canvas Size (`W × H`) & 🔄 Recalculate**: Live-resize the SVG canvas with synchronized `data-viewbox` and `.plan-frame` scaling; **🔄 Recalculate** automatically flushes pending edits and preserves all added/edited/deleted rooms, polygons, custom features, and canvas dimensions.
 * **Live Walkthrough Regeneration Progress**: Opening or returning to the Floor Plan tab automatically checks `GET /api/otis_ai/upload_walkthrough` and resumes the live progress bar and auto-refresh whenever background regeneration (`max_frames=24`) is active.
 * **Automatic Spatial Adjacency Synchronization**: Layout edits, recalculations, and pin updates automatically trigger `SpatialManager.async_reevaluate_from_floorplan()` in the background so the Capabilities Spatial Adjacency Graph stays synchronized.
